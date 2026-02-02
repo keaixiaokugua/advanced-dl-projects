@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级人工智能与深度学习项目化教程 - 模块七（生成模型与创造性AI）</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js "></script>
+    <style>
+        @page {
+            size: 21cm 29.7cm;
+            margin: 2.54cm 3.17cm 2.54cm 3.17cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SimSun", "宋体", serif;
+            font-size: 12pt;
+            line-height: 1.8;
+            color: #000;
+            width: 16cm;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 24pt 0 12pt 0;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12pt;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 18pt 0 6pt 0;
+            border-left: 4px solid #000;
+            padding-left: 12pt;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        p {
+            text-indent: 2em;
+            margin-bottom: 6pt;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .no-indent {
+            text-indent: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12pt 0;
+            border: 1px solid #000;
+            font-size: 10.5pt;
+        }
+
+        th {
+            background: #e6e6e6;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #000;
+            padding: 6pt;
+        }
+
+        td {
+            border: 1px solid #000;
+            padding: 6pt;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        pre {
+            font-family: "Courier New", monospace;
+            font-size: 10pt;
+            background: #f2f2f2;
+            border-left: 3px solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            text-indent: 0;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        code {
+            font-family: "Courier New", monospace;
+            background: #f2f2f2;
+            padding: 1pt 3pt;
+            font-size: 10pt;
+        }
+
+        .highlight-box {
+            border: 1px solid #000;
+            padding: 10pt;
+            margin: 12pt 0;
+            background: #f9f9f9;
+            text-indent: 0;
+        }
+
+        .highlight-box p {
+            text-indent: 0;
+            margin-bottom: 4pt;
+        }
+
+        .case-box {
+            border-left: 3pt solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            background: #fafafa;
+            text-indent: 0;
+        }
+
+        .case-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        .formula {
+            text-align: center;
+            margin: 12pt 0;
+            font-style: italic;
+            text-indent: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        ul,
+        ol {
+            margin: 6pt 0 6pt 24pt;
+            padding-left: 24pt;
+        }
+
+        li {
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        dl {
+            margin: 8pt 0;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 6pt;
+            margin-bottom: 2pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        dd {
+            margin-left: 24pt;
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        .exercise {
+            border: 1px solid #000;
+            padding: 12pt;
+            margin: 18pt 0;
+            background: #f9f9f9;
+            page-break-inside: avoid;
+        }
+
+        .exercise-title {
+            font-weight: bold;
+            font-size: 14pt;
+            margin-bottom: 8pt;
+            text-align: center;
+            font-family: "SimHei", "黑体";
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4pt;
+        }
+
+        .question {
+            margin-bottom: 10pt;
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+        }
+
+        .tip-box {
+            border: 1px solid #0066cc;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #e6f2ff;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .warning-box {
+            border: 1px solid #cc0000;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #ffe4e1;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0066cc;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            background: #0052a3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>模块七 生成模型与创造性AI</h1>
+
+    <p>生成模型（Generative Models）代表了人工智能迈向创造性和想象力的关键一步。与判别模型（Discriminative
+        Models）专注于区分不同类别（如分类、检测）不同，生成模型致力于学习数据的内在概率分布，进而能够生成与真实数据难以区分的新样本。从逼真的图像合成到连贯的文本创作，从音乐作曲到药物分子设计，生成模型正在重新定义机器创造力的边界。特别是近年来，以生成对抗网络（GAN）、变分自编码器（VAE）、扩散模型（Diffusion
+        Models）以及大规模预训练模型（如GPT-4、Stable Diffusion、Sora）为代表的生成式AI技术，已经在艺术创作、内容生产、科学发现等领域展现出惊人的潜力。</p>
+
+    <p>本模块将系统阐述生成模型的理论基础与技术演进。我们将从最简单的自编码器（Autoencoder）出发，理解数据压缩与重建的基本机制；深入变分自编码器（VAE），探索概率生成模型与隐变量推断的数学之美；剖析生成对抗网络（GAN），理解对抗训练这一独特的博弈优化框架；详解扩散模型（Diffusion
+        Model），掌握当前图像生成领域最先进技术（如Stable Diffusion、DALL-E 3）的核心原理；探讨流模型（Flow-based Models）和一致性模型（Consistency
+        Models）等新兴技术；最终探讨多模态生成技术，实现文本到图像、文本到视频、文本到3D的跨模态创造。通过本模块学习，读者将掌握构建创造性AI系统的完整技术栈，理解从传统生成模型到大规模预训练生成模型的演进逻辑，并具备解决实际生成任务的能力。
+    </p>
+
+    <div class="highlight-box">
+        <p><strong>模块学习目标：</strong></p>
+        <ol>
+            <li>理解自编码器的结构与原理，掌握降维、去噪、特征学习的应用方法，熟悉欠完备与过完备自编码器的区别</li>
+            <li>深入理解VAE的变分推断框架，掌握重参数化技巧与ELBO优化，了解条件VAE与β-VAE的扩展</li>
+            <li>掌握GAN的对抗训练机制，理解模式崩溃（Mode Collapse）问题及解决方案，熟悉DCGAN、WGAN、StyleGAN等关键架构</li>
+            <li>理解扩散模型的前向加噪与反向去噪过程，掌握DDPM、DDIM、Stable Diffusion与条件生成技术</li>
+            <li>了解流模型（Normalizing Flows）和一致性模型（Consistency Models）的基本原理</li>
+            <li>了解CLIP、DALL-E 3、Sora等多模态生成模型原理，掌握文本引导图像生成与视频生成技术</li>
+            <li>完成端到端项目：基于GAN的动漫人物生成与古诗词配图生成系统</li>
+        </ol>
+    </div>
+
+    <h2>7.1 自编码器：数据压缩与特征学习基础</h2>
+
+    <p>自编码器（Autoencoder, AE）是最基础的表征学习模型（Representation Learning
+        Model），由Rumelhart等人于1986年提出，并在Hinton和Salakhutdinov于2006年的工作中重新获得关注。其核心思想是通过无监督学习训练神经网络，将输入数据压缩到低维潜在空间（Latent
+        Space），再从潜在表示重建原始数据。这一过程迫使网络学习数据的最本质特征，过滤掉噪声和冗余信息。自编码器不仅可用于降维和去噪，更重要的是，它奠定了后续生成模型（如VAE）的基础架构。</p>
+
+    <h3>7.1.1 自编码器的基本架构与数学原理</h3>
+
+    <p>自编码器由两部分组成：<strong>编码器（Encoder）</strong>和<strong>解码器（Decoder）</strong>，形成一个"沙漏"型（Hourglass）结构。给定输入数据<strong>x</strong>
+        ∈ ℝ<sup>D</sup>，其中D为输入维度。</p>
+
+    <p><strong>编码器（Encoder）</strong>：将高维输入数据<strong>x</strong>映射到低维潜在表示<strong>z</strong>（也称为编码、隐变量或瓶颈特征，Bottleneck
+        Feature）。编码器通常由多层神经网络实现：</p>
+
+    <div class="formula">
+        <strong>z</strong> = f(<strong>x</strong>) = σ(<strong>W</strong><sub>e</sub><strong>x</strong> +
+        <strong>b</strong><sub>e</sub>)
+    </div>
+
+    <p>其中<strong>W</strong><sub>e</sub> ∈ ℝ<sup>d×D</sup>和<strong>b</strong><sub>e</sub> ∈
+        ℝ<sup>d</sup>是编码器的权重矩阵和偏置向量，σ是非线性激活函数（如ReLU、Sigmoid或Tanh）。潜在维度d通常远小于输入维度D（d ≪ D），形成信息瓶颈（Information
+        Bottleneck），迫使网络学习压缩表示，捕捉数据中最本质的统计规律。</p>
+
+    <p><strong>解码器（Decoder）</strong>：将潜在表示<strong>z</strong>映射回原始数据空间，重建输入<strong>x̂</strong>。解码器结构与编码器对称：</p>
+
+    <div class="formula">
+        <strong>x̂</strong> = g(<strong>z</strong>) = σ(<strong>W</strong><sub>d</sub><strong>z</strong> +
+        <strong>b</strong><sub>d</sub>)
+    </div>
+
+    <p>其中<strong>W</strong><sub>d</sub> ∈ ℝ<sup>D×d</sup>和<strong>b</strong><sub>d</sub> ∈ ℝ<sup>D</sup>是解码器的参数。</p>
+
+    <p><strong>损失函数（重建损失）</strong>：自编码器的训练目标是最小化重建误差（Reconstruction Error），即输入与输出之间的差异。根据数据类型，常用的损失函数包括：</p>
+
+    <ul>
+        <li><strong>均方误差（Mean Squared Error, MSE）</strong>：适用于实数值数据（如图像像素归一化到[0,1]或[-1,1]）：
+            <div class="formula">
+                L(<strong>x</strong>, <strong>x̂</strong>) = ||<strong>x</strong> - <strong>x̂</strong>||² =
+                ||<strong>x</strong> - g(f(<strong>x</strong>))||²
+            </div>
+        </li>
+        <li><strong>交叉熵损失（Cross-Entropy Loss）</strong>：适用于二值数据或概率分布：
+            <div class="formula">
+                L(<strong>x</strong>, <strong>x̂</strong>) = -Σ<sub>i</sub> [x<sub>i</sub> log(x̂<sub>i</sub>) +
+                (1-x<sub>i</sub>) log(1-x̂<sub>i</sub>)]
+            </div>
+        </li>
+    </ul>
+
+    <p>通过反向传播算法（Backpropagation）优化编码器和解码器的参数θ = {<strong>W</strong><sub>e</sub>, <strong>b</strong><sub>e</sub>,
+        <strong>W</strong><sub>d</sub>, <strong>b</strong><sub>d</sub>}，使重建误差最小化。理想情况下，当潜在维度足够大时，网络可能学习到恒等映射（Identity
+        Mapping），即简单地记忆输入，但这并非我们期望的；通过严格限制潜在维度或添加正则化项，网络被迫学习捕捉数据中最显著的特征和模式。</p>
+
+    <h3>7.1.2 欠完备与过完备自编码器</h3>
+
+    <p>根据潜在维度与输入维度的相对关系，自编码器可分为两类，具有不同的学习特性和应用场景：</p>
+
+    <p><strong>欠完备自编码器（Undercomplete Autoencoder）</strong>：潜在维度d < 输入维度D。这是最常见的设计，信息瓶颈（Information
+            Bottleneck）强制网络学习数据的最重要特征，类似于主成分分析（PCA）的非线性扩展。数学上，如果编码器和解码器都是线性函数（即σ为恒等映射，无非线性激活），欠完备自编码器学习的子空间等价于PCA的主成分子空间，即<strong>
+            W</strong><sub>e</sub>的列空间与PCA的前d个主成分张成的空间相同。</p>
+
+    <p><strong>过完备自编码器（Overcomplete Autoencoder）</strong>：潜在维度d ≥
+        输入维度D。此时网络容量足够大，可能直接复制输入而不学习有用的特征表示（退化为恒等函数）。为了防止这种退化，必须引入正则化（Regularization）约束：</p>
+
+    <ul>
+        <li><strong>L1正则化（L1 Regularization）与稀疏自编码器（Sparse Autoencoder）</strong>：在损失函数中添加潜在表示的L1范数惩罚项：
+            <div class="formula">
+                L<sub>total</sub> = L(<strong>x</strong>, <strong>x̂</strong>) + λ||<strong>z</strong>||₁
+            </div>
+            其中λ是正则化系数。L1正则鼓励潜在表示<strong>z</strong>稀疏，即大多数元素为0或接近0，只有少数维度被激活。这种稀疏性模仿了生物神经系统的响应特性，有助于学习数据的离散特征（如边缘、纹理基元）。
+        </li>
+        <li><strong>去噪自编码器（Denoising Autoencoder,
+                DAE）</strong>：训练时向输入数据<strong>x</strong>添加噪声得到损坏版本<strong>x̃</strong>（如添加高斯噪声<strong>x̃</strong> =
+            <strong>x</strong> + ε, ε ~ N(0, σ²)或随机遮挡Masking），但目标仍是无噪的原始数据<strong>x</strong>：
+            <div class="formula">
+                L = ||<strong>x</strong> - g(f(<strong>x̃</strong>))||²
+            </div>
+            这迫使网络学习鲁棒的特征（Robust Features），滤除噪声，捕捉数据的真实结构。DAE可视为对数据流形（Data Manifold）的局部切空间估计。
+        </li>
+        <li><strong>收缩自编码器（Contractive Autoencoder, CAE）</strong>：在损失函数中添加编码器雅可比矩阵（Jacobian Matrix）的Frobenius范数惩罚：
+            <div class="formula">
+                L<sub>CAE</sub> = L(<strong>x</strong>, <strong>x̂</strong>) +
+                λ||<strong>J</strong><sub>f</sub>(<strong>x</strong>)||<sub>F</sub>²
+            </div>
+            其中<strong>J</strong><sub>f</sub>(<strong>x</strong>) =
+            ∂f(<strong>x</strong>)/∂<strong>x</strong>是编码器的雅可比矩阵。该惩罚使编码器对输入微小变化不敏感，学习局部稳定（Locally
+            Stable）的特征表示，有助于学习数据流形的低维结构。
+        </li>
+    </ul>
+
+    <h3>7.1.3 深度自编码器与栈式预训练</h3>
+
+    <p>在深度学习早期（2006-2012年），深度网络训练面临严重的梯度消失问题。Hinton等人提出使用自编码器进行<strong>逐层贪婪预训练（Layer-wise Greedy
+            Pre-training）</strong>：先训练一个浅层自编码器学习第一层特征，然后固定第一层，在第一层输出的基础上训练第二个自编码器学习第二层特征，依此类推。最后将所有层堆叠成深度网络，使用有标签数据进行微调（Fine-tuning）。
+    </p>
+
+    <p>这种<strong>栈式自编码器（Stacked Autoencoder）</strong>或<strong>深度自编码器（Deep
+            Autoencoder）</strong>为深度网络的训练提供了有效的初始化，在ImageNet出现前是训练深度网络的主要方法。如今，虽然大规模监督预训练（如ImageNet预训练）更为常见，但在标注数据极度稀缺的领域（如医学影像分析、工业缺陷检测），自编码器预训练仍具有重要价值。
+    </p>
+
+    <h3>7.1.4 应用：降维、去噪、异常检测与推荐系统</h3>
+
+    <p><strong>非线性降维与可视化</strong>：与PCA的线性投影不同，自编码器通过非线性编码器可以学习更复杂的流形结构。对于高度非线性分布的数据（如Swiss
+        Roll流形），深度自编码器比t-SNE、UMAP等降维方法能更好地保持数据的全局结构和局部邻域关系。通过将高维数据压缩到2维或3维潜在空间，可用于高维数据的可视化分析。</p>
+
+    <p><strong>图像去噪与修复</strong>：训练时向输入图像添加噪声（如高斯噪声、椒盐噪声、JPEG压缩伪影），目标为干净图像。训练后的去噪自编码器可作为强大的去噪滤波器使用，在医学影像处理（CT/MRI去噪）、老照片修复、视频降噪中有广泛应用。其优势在于可以针对特定噪声类型进行训练，获得比传统滤波器（如中值滤波、高斯滤波）更好的效果。
+    </p>
+
+    <p><strong>异常检测（Anomaly
+            Detection）</strong>：在仅有正常样本（正样本）的训练数据上训练自编码器。由于自编码器学习的是正常数据的流形结构，对于测试样本，如果是正常数据，重建误差应较小；如果是异常数据（偏离训练分布），编码器无法将其压缩到学习的潜在空间，导致解码器重建困难，产生较大的重建误差。因此，可通过设定重建误差阈值检测异常点。这适用于制造缺陷检测、网络入侵检测、信用卡欺诈检测等场景。
+    </p>
+
+    <p><strong>协同过滤与推荐系统</strong>：自编码器可用于学习用户-物品交互矩阵的低维表示。去噪自编码器可以处理稀疏的评分矩阵，通过重建用户的历史评分来预测缺失的评分（用户对未交互物品的偏好）。这种基于自编码器的协同过滤方法（AutoRec）在Netflix
+        Prize等推荐任务中表现出色。</p>
+
+    <h3>7.1.5 自编码器的局限性与向生成模型的过渡</h3>
+
+    <p>标准自编码器<strong>并非真正的生成模型</strong>，因为其潜在空间（Latent
+        Space）的结构是未定义的、非结构化的。编码器将训练数据映射到潜在空间，但潜在空间中的任意点（尤其是远离训练样本编码点的区域）解码后可能产生无意义的输出。潜在空间通常是不连续的、非平滑的，无法通过随机采样潜在向量来生成合理的新样本。
+    </p>
+
+    <p>例如，在MNIST数据集上训练的自编码器，编码器将手写数字映射到潜在空间，但如果在两个数字"3"和"7"的编码点之间随机取一点进行解码，结果可能是模糊的、不可识别的图像，而非有意义的过渡。为了成为生成模型，潜在空间需要具有结构化的概率分布（如高斯分布），使得采样和插值有意义。这一需求催生了<strong>变分自编码器（VAE）</strong>，通过显式建模潜在分布，使自编码器具备了真正的生成能力。
+    </p>
+
+    <h2>7.2 VAE：概率生成模型与变分推断</h2>
+
+    <p>变分自编码器（Variational Autoencoder, VAE）由Kingma和Welling于2013年提出，是生成模型领域的重要里程碑，将深度学习与概率图模型中的变分推断（Variational
+        Inference）巧妙结合。VAE在标准自编码器基础上，将确定性的编码过程改为概率性的，强迫潜在空间形成良好的概率分布（通常是高斯分布），从而能够通过采样生成新数据，并支持潜在空间的有意义插值。</p>
+
+    <h3>7.2.1 概率建模与隐变量模型框架</h3>
+
+    <p>VAE基于隐变量模型（Latent Variable Model）的框架：假设观测数据<strong>x</strong>由不可见的隐变量（Latent
+        Variable）<strong>z</strong>生成，<strong>z</strong>服从某个先验分布p(<strong>z</strong>)（通常为标准多元高斯分布N(0,
+        <strong>I</strong>)）。生成过程为两阶段：</p>
+
+    <ol>
+        <li>从先验分布采样隐变量：<strong>z</strong> ~ p(<strong>z</strong>)</li>
+        <li>通过似然函数生成观测数据：<strong>x</strong> ~ p<sub>θ</sub>(<strong>x</strong>|<strong>z</strong>)</li>
+    </ol>
+
+    <p>其中θ是生成模型（解码器）的参数。似然函数p<sub>θ</sub>(<strong>x</strong>|<strong>z</strong>)通常由神经网络参数化（如对于图像，用神经网络输出像素均值，假设像素服从高斯分布或伯努利分布）。
+    </p>
+
+    <p>我们的目标是学习模型参数θ，使得边缘似然（Marginal Likelihood）最大化：</p>
+
+    <div class="formula">
+        p<sub>θ</sub>(<strong>x</strong>) = ∫ p<sub>θ</sub>(<strong>x</strong>|<strong>z</strong>) p(<strong>z</strong>)
+        d<strong>z</strong>
+    </div>
+
+    <p>然而，这个积分通常难以计算（高维且非解析），因为需要遍历所有可能的隐变量<strong>z</strong>。此外，真实的后验分布p(<strong>z</strong>|<strong>x</strong>) =
+        p(<strong>x</strong>|<strong>z</strong>)p(<strong>z</strong>)/p(<strong>x</strong>)同样难以直接计算（分母涉及难解的积分p(<strong>x</strong>)）。
+    </p>
+
+    <p><strong>变分推断（Variational
+            Inference）</strong>：VAE引入一个可学习的近似后验分布q<sub>φ</sub>(<strong>z</strong>|<strong>x</strong>)（称为推断网络或编码器），用神经网络参数φ来近似真实的后验p(<strong>z</strong>|<strong>x</strong>)。通过优化φ，使q<sub>φ</sub>(<strong>z</strong>|<strong>x</strong>)尽可能接近p(<strong>z</strong>|<strong>x</strong>)。
+    </p>
+
+    <h3>7.2.2 证据下界（ELBO）的推导与理解</h3>
+
+    <p>由于直接优化对数似然log p(<strong>x</strong>)困难，VAE转而优化<strong>证据下界（Evidence Lower BOund, ELBO）</strong>或变分下界（Variational
+        Lower Bound）。通过Jensen不等式可以证明：</p>
+
+    <div class="formula">
+        log p(<strong>x</strong>) = log ∫ p(<strong>x</strong>, <strong>z</strong>) d<strong>z</strong> = log ∫
+        q(<strong>z</strong>|<strong>x</strong>) [p(<strong>x</strong>,
+        <strong>z</strong>)/q(<strong>z</strong>|<strong>x</strong>)] d<strong>z</strong><br>
+        ≥ ∫ q(<strong>z</strong>|<strong>x</strong>) log [p(<strong>x</strong>,
+        <strong>z</strong>)/q(<strong>z</strong>|<strong>x</strong>)] d<strong>z</strong> = E<sub>z~q(z|x)</sub>[log
+        p(<strong>x</strong>, <strong>z</strong>) - log q(<strong>z</strong>|<strong>x</strong>)]<br>
+        = E<sub>z~q(z|x)</sub>[log p(<strong>x</strong>|<strong>z</strong>)] + E<sub>z~q(z|x)</sub>[log
+        p(<strong>z</strong>) - log q(<strong>z</strong>|<strong>x</strong>)]<br>
+        = E<sub>z~q(z|x)</sub>[log p(<strong>x</strong>|<strong>z</strong>)] -
+        D<sub>KL</sub>(q(<strong>z</strong>|<strong>x</strong>) || p(<strong>z</strong>))
+    </div>
+
+    <p>右侧即为ELBO，记为L(θ, φ; <strong>x</strong>)，包含两项：</p>
+
+    <ol>
+        <li><strong>重建项（Reconstruction Term）</strong>：E<sub>z~q(z|x)</sub>[log
+            p<sub>θ</sub>(<strong>x</strong>|<strong>z</strong>)]，期望在编码分布下的对数似然，衡量解码器重建输入的能力（类似于标准自编码器的重建误差）。该项鼓励模型能够准确地从隐变量重建数据。
+        </li>
+        <li><strong>KL散度项（Regularization
+                Term）</strong>：D<sub>KL</sub>(q<sub>φ</sub>(<strong>z</strong>|<strong>x</strong>) ||
+            p(<strong>z</strong>))，衡量近似后验q与先验p的差异，作为正则化项，强迫编码分布接近标准高斯分布。该项防止编码器将不同样本编码到潜在空间的遥远角落，确保潜在空间的连续性和结构性。</li>
+    </ol>
+
+    <p>VAE的损失函数为负ELBO（因为深度学习框架通常最小化损失）：</p>
+
+    <div class="formula">
+        L(θ, φ; <strong>x</strong>) = -E<sub>z~q(z|x)</sub>[log p<sub>θ</sub>(<strong>x</strong>|<strong>z</strong>)] +
+        D<sub>KL</sub>(q<sub>φ</sub>(<strong>z</strong>|<strong>x</strong>) || p(<strong>z</strong>))
+    </div>
+
+    <p>对于高斯编码器q<sub>φ</sub>(<strong>z</strong>|<strong>x</strong>) = N(<strong>z</strong>; μ(<strong>x</strong>),
+        σ²(<strong>x</strong>))和高斯先验p(<strong>z</strong>) = N(0, <strong>I</strong>)，KL散度有解析解，无需采样估计：</p>
+
+    <div class="formula">
+        D<sub>KL</sub>(q || p) = ½ Σ<sub>j=1</sub><sup>d</sup> (1 + log(σ<sub>j</sub>²) - μ<sub>j</sub>² -
+        σ<sub>j</sub>²)
+    </div>
+
+    <p>其中μ<sub>j</sub>和σ<sub>j</sub>是编码器输出的第j维均值和标准差。重建项通常通过蒙特卡洛采样估计（采样一个<strong>z</strong>计算log
+        p(<strong>x</strong>|<strong>z</strong>)）。</p>
+
+    <h3>7.2.3 重参数化技巧（Reparameterization Trick）</h3>
+
+    <p>为了通过梯度下降优化ELBO，需要从q<sub>φ</sub>(<strong>z</strong>|<strong>x</strong>)采样<strong>z</strong>，但采样操作本身是不可导的（随机节点的梯度无法通过反向传播计算），阻碍梯度回传到编码器参数φ。重参数化技巧（Reparameterization
+        Trick）解决了这一关键问题。</p>
+
+    <p>对于<strong>z</strong> ~ N(μ, σ²)，可重写为确定性变换：</p>
+
+    <div class="formula">
+        <strong>z</strong> = μ + σ ⊙ ε，其中 ε ~ N(0, <strong>I</strong>)
+    </div>
+
+    <p>其中⊙表示逐元素乘法（Hadamard
+        Product）。这样，随机性完全从ε引入（可从标准正态分布采样，无需梯度），而μ和σ由编码器网络产生，是关于输入<strong>x</strong>的可导函数。梯度可以通过μ和σ回传到编码器网络，实现端到端训练。采样路径为：<strong>x</strong>
+        → 编码器 → (μ, σ) → 结合ε → <strong>z</strong> → 解码器 → <strong>x̂</strong>，其中只有ε是随机节点，但不对其求梯度。</p>
+
+    <h3>7.2.4 VAE的架构细节与训练策略</h3>
+
+    <p>VAE的编码器（推断网络，Inference Network）输出两个向量：均值μ和标准差σ（实际通常输出log σ²以保证数值稳定性，再通过exp得到σ）。解码器（生成网络，Generative
+        Network）从采样的<strong>z</strong>重建输入。整体架构类似自编码器，但潜在空间是概率性的。</p>
+
+    <p><strong>生成过程（Generation）</strong>：训练完成后，从先验p(<strong>z</strong>) = N(0,
+        <strong>I</strong>)采样<strong>z</strong>，输入解码器，即可生成新样本。由于潜在空间是结构化的（标准高斯分布），潜在空间中的插值（在潜在空间线性插值两个样本的编码）会产生语义上平滑过渡的样本。例如，在MNIST上，数字"3"和"8"的潜在向量之间的插值会产生从"3"逐渐变形为"8"的一系列合理数字。
+    </p>
+
+    <p><strong>β-VAE与解耦表示学习</strong>：标准VAE的KL项可能导致潜在因子与语义特征不完全对应（编码器可能利用潜在空间的非线性绕开KL约束）。β-VAE引入超参数β > 1，加重KL散度权重：</p>
+
+    <div class="formula">
+        L<sub>β</sub> = -E<sub>z~q(z|x)</sub>[log p(<strong>x</strong>|<strong>z</strong>)] + β ·
+        D<sub>KL</sub>(q(<strong>z</strong>|<strong>x</strong>) || p(<strong>z</strong>))
+    </div>
+
+    <p>更强的KL约束鼓励更因子化（Factorized）、解耦（Disentangled）的潜在表示，学习可解释性更强的隐变量（如解耦的形状、颜色、位置、尺寸等独立因子）。然而，过大的β会损害重建质量，需要在解耦性和重建精度之间权衡。
+    </p>
+
+    <p><strong>条件VAE（Conditional VAE, CVAE）</strong>：在编码器和解码器输入中拼接条件信息<strong>c</strong>（如类别标签、文本描述、部分观测），实现可控生成：</p>
+
+    <div class="formula">
+        q<sub>φ</sub>(<strong>z</strong>|<strong>x</strong>, <strong>c</strong>),
+        p<sub>θ</sub>(<strong>x</strong>|<strong>z</strong>, <strong>c</strong>)
+    </div>
+
+    <p>可生成特定类别的样本（如特定数字的手写体）或执行图像到图像的转换任务。</p>
+
+    <h3>7.2.5 VQ-VAE与离散潜在空间</h3>
+
+    <p>标准VAE使用连续的高斯潜在空间，但在某些任务（如语言建模、离散概念学习）中，离散的潜在表示更为自然。向量量化变分自编码器（Vector Quantized VAE, VQ-VAE）使用离散的潜在空间。</p>
+
+    <p>VQ-VAE维护一个可学习的码本（Codebook）<strong>E</strong> = {<strong>e</strong><sub>1</sub>, <strong>e</strong><sub>2</sub>,
+        ...,
+        <strong>e</strong><sub>K</sub>}，包含K个嵌入向量。编码器输出连续向量<strong>z</strong><sub>e</sub>(<strong>x</strong>)，然后通过最近邻查找量化到码本中的条目：
+    </p>
+
+    <div class="formula">
+        <strong>z</strong><sub>q</sub>(<strong>x</strong>) = <strong>e</strong><sub>k</sub>, where k =
+        argmin<sub>j</sub> ||<strong>z</strong><sub>e</sub>(<strong>x</strong>) - <strong>e</strong><sub>j</sub>||
+    </div>
+
+    <p>由于argmin操作不可导，VQ-VAE使用直通估计器（Straight-Through
+        Estimator）：前向传播使用量化值<strong>z</strong><sub>q</sub>，反向传播时将梯度直接复制给编码器输出<strong>z</strong><sub>e</sub>（即∂L/∂<strong>z</strong><sub>e</sub>
+        ≈ ∂L/∂<strong>z</strong><sub>q</sub>）。同时添加Commitment Loss鼓励编码器输出接近码本向量：</p>
+
+    <div class="formula">
+        L = log p(<strong>x</strong>|<strong>z</strong><sub>q</sub>) + ||sg[<strong>z</strong><sub>e</sub>] -
+        <strong>e</strong>||² + β ||<strong>z</strong><sub>e</sub> - sg[<strong>e</strong>]||²
+    </div>
+
+    <p>其中sg表示停止梯度（stop gradient）。VQ-VAE是许多大规模生成模型（如DALL-E、CogView、VideoGPT）的基础，离散潜在空间允许使用自回归模型（如Transformer）进行建模。</p>
+
+    <h2>7.3 GAN：对抗训练与零和博弈</h2>
+
+    <p>生成对抗网络（Generative Adversarial Network,
+        GAN）由Goodfellow等人于2014年提出，是深度学习领域最具革命性的思想之一。GAN摒弃了显式建模概率分布（如VAE中的对数似然）的传统方法，转而通过对抗训练（Adversarial
+        Training）让生成器（Generator）和判别器（Discriminator）在博弈中共同提升，最终使生成器能够产生以假乱真的样本。GAN在图像合成、风格迁移、超分辨率、数据增强等领域取得了令人瞩目的成果，生成的图像质量常常超越VAE。
+    </p>
+
+    <h3>7.3.1 GAN的对抗框架与数学理论</h3>
+
+    <p>GAN包含两个神经网络，形成 minimax 二人零和博弈（Zero-Sum Game）：</p>
+
+    <p><strong>生成器（Generator, G）</strong>：接收随机噪声<strong>z</strong> ~ p<sub>z</sub>(<strong>z</strong>)（通常来自简单分布如标准高斯N(0,
+        <strong>I</strong>)或均匀分布U[-1,1]），通过神经网络变换输出生成样本G(<strong>z</strong>;
+        θ<sub>g</strong>)。生成器的目标是学习映射，使得G(<strong>z</strong>)的分布逼近真实数据分布p<sub>data</sub>(<strong>x</strong>)，即"欺骗"判别器。
+    </p>
+
+    <p><strong>判别器（Discriminator, D）</strong>：接收真实样本<strong>x</strong> ~
+        p<sub>data</sub>(<strong>x</strong>)或生成样本G(<strong>z</strong>)，输出一个标量D(<strong>x</strong>; θ<sub>d</sub>) ∈
+        [0,1]，表示该样本为真实数据的概率。判别器的目标是准确区分真实样本和生成样本。</p>
+
+    <p><strong>价值函数（Value Function）</strong>：GAN的训练目标是一个双人零和博弈：</p>
+
+    <div class="formula">
+        min<sub>G</sub> max<sub>D</sub> V(D, G) = E<sub>x~p<sub>data</sub>(x)</sub>[log D(<strong>x</strong>)] +
+        E<sub>z~p<sub>z</sub>(z)</sub>[log(1 - D(G(<strong>z</strong>)))]
+    </div>
+
+    <p>判别器D试图最大化V（正确分类真实样本和生成样本，最大化log
+        D(<strong>x</strong>)和log(1-D(G(<strong>z</strong>)))），生成器G试图最小化V（使D将生成样本误判为真实，即最大化log
+        D(G(<strong>z</strong>))，等价于最小化log(1-D(G(<strong>z</strong>))))。</p>
+
+    <p><strong>理论最优解</strong>：当生成器完美复制了真实数据分布p<sub>g</sub> = p<sub>data</sub>时，判别器无法区分，对所有输入输出0.5。此时达到纳什均衡（Nash
+        Equilibrium）。Goodfellow证明了，在最优判别器D*(<strong>x</strong>) =
+        p<sub>data</sub>(<strong>x</strong>)/(p<sub>data</sub>(<strong>x</strong>) +
+        p<sub>g</sub>(<strong>x</strong>))下，生成器的最小化目标等价于最小化p<sub>data</sub>与p<sub>g</sub>之间的Jensen-Shannon散度（JSD）。</p>
+
+    <h3>7.3.2 训练过程、优化挑战与模式崩溃</h3>
+
+    <p>GAN的训练采用交替优化（Alternating Optimization）：</p>
+
+    <ol>
+        <li><strong>训练判别器（k步）</strong>：固定生成器参数，采样真实样本和生成样本，通过梯度上升最大化判别器的分类准确率（最大化E[log D(<strong>x</strong>)] +
+            E[log(1-D(G(<strong>z</strong>)))]）。通常k=1或5。</li>
+        <li><strong>训练生成器</strong>：固定判别器参数，最小化log(1-D(G(<strong>z</strong>)))，即希望D(G(<strong>z</strong>))接近1。</li>
+    </ol>
+
+    <p>然而，实践中log(1-D(G(<strong>z</strong>)))在训练初期梯度很小（因为生成样本质量差，D很容易识别为假，D(G(<strong>z</strong>))接近0，log(1-0)=0，梯度饱和）。因此通常改用<strong>非饱和损失（Non-Saturating
+            Loss）</strong>：最大化log D(G(<strong>z</strong>))（即让生成器"欺骗"判别器认为生成样本为真），这提供了更强的梯度信号。</p>
+
+    <p><strong>模式崩溃（Mode
+            Collapse）</strong>：GAN训练中最严重的问题。生成器发现某一类样本能欺骗判别器后，可能反复生成该类样本，忽略其他模式（如只生成某一种数字的手写体，而非全部10种）。这导致生成样本多样性不足。根本原因在于生成器目标与数据分布匹配之间的目标差异。
+    </p>
+
+    <p><strong>训练不稳定</strong>：GAN的训练过程敏感，容易出现振荡、不收敛。判别器过早过强会导致生成器梯度消失（梯度饱和）；判别器太弱则无法提供有效指导，生成器得不到有意义的反馈。</p>
+
+    <h3>7.3.3 GAN架构演进与关键变体</h3>
+
+    <p>为解决上述问题，研究者提出了大量改进：</p>
+
+    <p><strong>DCGAN（Deep Convolutional GAN, 2015）</strong>：首次将CNN成功应用于GAN，确立了架构设计准则：使用转置卷积（Transposed
+        Convolution，也称反卷积Deconvolution）进行上采样；使用BatchNorm稳定训练；移除全连接层（除输入和输出层）；生成器使用ReLU激活（输出层用Tanh），判别器使用LeakyReLU激活；使用Adam优化器。
+    </p>
+
+    <p><strong>CGAN（Conditional
+            GAN）</strong>：在生成器和判别器输入中拼接条件信息<strong>c</strong>（如类别标签、文本描述），实现可控生成。生成器G(<strong>z</strong>,
+        <strong>c</strong>)，判别器D(<strong>x</strong>, <strong>c</strong>)。</p>
+
+    <p><strong>WGAN（Wasserstein GAN, 2017）</strong>：使用Wasserstein距离（Earth Mover's Distance,
+        EM距离）替代Jensen-Shannon散度。EM距离衡量将一个分布变为另一个分布所需的最小"土方工作量"，相比JS散度，即使两个分布无重叠也能提供有意义的梯度。WGAN要求判别器（称为Critic）满足Lipschitz约束（通过权重裁剪Weight
+        Clipping或梯度惩罚WGAN-GP实现），训练更稳定，缓解模式崩溃。</p>
+
+    <p><strong>WGAN-GP（Gradient Penalty）</strong>：通过在随机插值样本上添加梯度惩罚项（||∇D(<strong>x̂</strong>)||₂ -
+        1)²替代权重裁剪，更好地强制执行Lipschitz约束。</p>
+
+    <p><strong>LSGAN（Least Squares GAN）</strong>：使用最小二乘损失替代对数损失，将判别器视为回归器而非分类器，缓解梯度饱和，生成更高质量样本。</p>
+
+    <p><strong>SNGAN（Spectral Normalization GAN）</strong>：对判别器的权重矩阵进行谱归一化（Spectral Normalization），严格控制Lipschitz常数，训练稳定。
+    </p>
+
+    <p><strong>CycleGAN（Zhu et al., 2017）</strong>：用于无配对数据的图像到图像转换（如马→斑马，夏天→冬天，照片→油画）。引入循环一致性损失（Cycle Consistency
+        Loss）：F(G(<strong>x</strong>)) ≈ <strong>x</strong>和G(F(<strong>y</strong>)) ≈ <strong>y</strong>，确保转换可逆且保留内容。
+    </p>
+
+    <p><strong>StyleGAN（NVIDIA, 2018-2020）</strong>：通过渐进式增长（Progressive
+        Growing，从低分辨率4×4开始，逐步增加到1024×1024）、自适应实例归一化（AdaIN, Adaptive Instance Normalization）和隐变量解耦（Mapping
+        Network将潜在代码<strong>z</strong>映射到中间潜在空间<strong>w</strong>，分离高级属性与随机变化），生成高质量人脸图像，达到照片级真实感。</p>
+
+    <p><strong>BigGAN（Brock et al., 2018）</strong>：大规模GAN训练（大批量、大网络、截断技巧Truncation
+        Trick，通过截断潜在变量分布的尾部控制样本多样性与质量的权衡），在ImageNet上生成高保真、多样性的样本。</p>
+
+    <h3>7.3.4 图像到图像翻译与超分辨率</h3>
+
+    <p><strong>Pix2Pix（Isola et al., 2017）</strong>：基于条件GAN的配对图像到图像翻译（Paired Image-to-Image
+        Translation）。使用U-Net作为生成器（带跳跃连接保留细节），PatchGAN作为判别器（在图像块级别判断真假，而非整图）。损失函数结合GAN损失和L1重建损失：</p>
+
+    <div class="formula">
+        L = E[log D(<strong>x</strong>, <strong>y</strong>)] + E[log(1-D(<strong>x</strong>, G(<strong>x</strong>)))] +
+        λ||<strong>y</strong> - G(<strong>x</strong>)||₁
+    </div>
+
+    <p>应用于语义分割→照片、线条画→照片、灰度图→彩色图等任务。</p>
+
+    <p><strong>SRGAN（Super-Resolution GAN）</strong>：使用GAN进行单图像超分辨率（Single Image
+        Super-Resolution），从低分辨率（LR）恢复高分辨率（HR）图像。引入感知损失（Perceptual
+        Loss）：在VGG特征空间而非像素空间的距离，以及对抗损失，生成具有丰富纹理细节的超分辨率图像，避免传统方法的过度平滑。</p>
+
+    <h3>7.3.5 GAN评估指标与局限性</h3>
+
+    <p>评估生成模型质量的挑战在于缺乏明确的 ground truth。</p>
+
+    <p><strong>Inception Score
+            (IS)</strong>：基于预训练Inception-v3网络，衡量生成图像的类别置信度（高表示图像质量高，类别明确，p(y|<strong>x</strong>)熵低）和多样性（生成图像覆盖多类别，p(y)熵高）。IS
+        = exp(E<sub>x</sub>[D<sub>KL</sub>(p(y|<strong>x</strong>) ||
+        p(y)))]。局限是对先验分布敏感，不能检测模式崩溃（若生成器每类只生成一个样本，IS可能仍很高）。</p>
+
+    <p><strong>Fréchet Inception Distance (FID, Heusel et al.,
+            2017)</strong>：计算真实图像和生成图像在Inception-v3特征空间中的Fréchet距离（假设特征服从高斯分布）：</p>
+
+    <div class="formula">
+        FID = ||μ<sub>r</sub> - μ<sub>g</sub>||² + Tr(Σ<sub>r</sub> + Σ<sub>g</sub> - 2(Σ<sub>r</sub>Σ<sub>g</sub>)¹/²)
+    </div>
+
+    <p>其中μ和Σ分别是真实图像和生成图像特征的均值和协方差矩阵。FID越低表示生成质量越高、多样性越好，目前最常用。</p>
+
+    <p><strong>Precision and Recall（精度和召回率）</strong>：Precision衡量生成样本中有多少是真实的（质量），Recall衡量真实样本分布被覆盖的程度（多样性），更细粒度地评估。</p>
+
+    <p><strong>GAN的局限性</strong>：训练不稳定、模式崩溃、难以生成离散数据（如文本）、缺乏显式概率模型（无法计算似然）。</p>
+
+    <h2>7.4 Diffusion Model：新一代生成范式与概率扩散</h2>
+
+    <p>扩散模型（Diffusion Model），特别是去噪扩散概率模型（Denoising Diffusion Probabilistic Model,
+        DDPM），在2020年后迅速崛起，成为图像生成领域的新SOTA（State-of-the-Art），代表模型包括OpenAI的DALL-E 2、Google的Imagen、Stability AI的Stable
+        Diffusion、Midjourney等。与GAN的对抗训练不同，扩散模型通过模拟物理扩散过程的逆过程（去噪）来生成数据，训练更稳定，生成质量更高，且支持条件生成、图像编辑等多种应用。</p>
+
+    <h3>7.4.1 前向扩散过程（Forward Process）的数学描述</h3>
+
+    <p>扩散模型定义了一个马尔可夫链（Markov Chain），逐步向原始数据<strong>x</strong>₀ ~
+        q(<strong>x</strong>₀)添加高斯噪声，经过T步（通常T=1000）后，数据几乎变成纯高斯噪声。</p>
+
+    <p>前向过程的转移概率（Diffusion Kernel）为：</p>
+
+    <div class="formula">
+        q(<strong>x</strong><sub>t</sub> | <strong>x</strong><sub>t-1</sub>) = N(<strong>x</strong><sub>t</sub>;
+        √(1-β<sub>t</sub>) <strong>x</strong><sub>t-1</sub>, β<sub>t</sub><strong>I</strong>)
+    </div>
+
+    <p>其中β<sub>t</sub> ∈ (0,1)是预设的方差调度（Variance
+        Schedule），通常随t增大（从接近0到接近1，如线性调度、余弦调度）。通过重参数化技巧，可以直接从<strong>x</strong>₀采样任意时刻t的加噪样本，无需迭代：</p>
+
+    <div class="formula">
+        <strong>x</strong><sub>t</sub> = √(ᾱ<sub>t</sub>) <strong>x</strong>₀ + √(1-ᾱ<sub>t</sub>) ε，其中 ε ~ N(0,
+        <strong>I</strong>)
+    </div>
+
+    <p>其中ᾱ<sub>t</sub> = Π<sub>s=1</sub><sup>t</sup> (1-β<sub>s</sub>)。当T足够大，ᾱ<sub>T</sub> ≈
+        0，因此<strong>x</strong><sub>T</sub> ~ N(0, <strong>I</strong>)，近似纯噪声。</p>
+
+    <h3>7.4.2 反向去噪过程（Reverse Process）与神经网络参数化</h3>
+
+    <p>如果我们能逆转扩散过程，从纯噪声<strong>x</strong><sub>T</sub> ~ N(0, <strong>I</strong>)逐步去噪，就能生成新的数据样本。反向过程也是一个马尔可夫链：</p>
+
+    <div class="formula">
+        p<sub>θ</sub>(<strong>x</strong><sub>t-1</sub> | <strong>x</strong><sub>t</sub>) =
+        N(<strong>x</strong><sub>t-1</sub>; μ<sub>θ</sub>(<strong>x</strong><sub>t</sub>, t),
+        Σ<sub>θ</sub>(<strong>x</strong><sub>t</sub>, t))
+    </div>
+
+    <p>其中均值μ<sub>θ</sub>和方差Σ<sub>θ</sub>由神经网络（通常是U-Net架构）参数化。理论上，如果前向过程是马尔可夫高斯过程，反向过程也是高斯过程。后验分布q(<strong>x</strong><sub>t-1</sub>
+        | <strong>x</strong><sub>t</sub>, <strong>x</strong>₀)有解析形式：</p>
+
+    <div class="formula">
+        q(<strong>x</strong><sub>t-1</sub> | <strong>x</strong><sub>t</sub>, <strong>x</strong>₀) =
+        N(<strong>x</strong><sub>t-1</sub>; μ̃<sub>t</sub>(<strong>x</strong><sub>t</sub>, <strong>x</strong>₀),
+        β̃<sub>t</sub><strong>I</strong>)
+    </div>
+
+    <p><strong>训练目标</strong>：DDPM发现，直接预测噪声ε比预测均值更简单稳定。神经网络ε<sub>θ</sub>(<strong>x</strong><sub>t</sub>,
+        t)接收加噪图像<strong>x</strong><sub>t</sub>和时间步t，尝试预测添加的噪声ε。损失函数为简单的均方误差：</p>
+
+    <div class="formula">
+        L = E<sub>t, <strong>x</strong>₀, ε</sub> ||ε - ε<sub>θ</sub>(<strong>x</strong><sub>t</sub>, t)||²
+    </div>
+
+    <p>也可以预测<strong>x</strong>₀或得分函数（Score Function）∇<sub>xt</sub> log
+        p(<strong>x</strong><sub>t</sub>)，这些目标通过贝叶斯规则相互转换。</p>
+
+    <h3>7.4.3 U-Net架构、注意力机制与时间步嵌入</h3>
+
+    <p>扩散模型的去噪网络通常采用U-Net架构，这是一种编码器-解码器结构，带有跳跃连接（Skip Connections）：</p>
+
+    <ul>
+        <li><strong>编码器（下采样路径）</strong>：通过卷积和池化（或步长卷积）逐步提取高层次的语义特征，同时降低空间分辨率（如从64×64到8×8）。</li>
+        <li><strong>瓶颈层（Bottleneck）</strong>：最低分辨率，包含最抽象的特征，通常使用自注意力机制捕捉全局依赖。</li>
+        <li><strong>解码器（上采样路径）</strong>：通过转置卷积或插值+卷积逐步恢复空间分辨率，同时通过跳跃连接（Skip Connections）融合编码器同层的高分辨率特征（保留细节信息）。</li>
+    </ul>
+
+    <p><strong>时间步嵌入（Time Embedding）</strong>：由于去噪网络需要在不同时间步（不同噪声水平）工作，必须将时间信息t注入网络。通常使用正弦位置编码（Sinusoidal Positional
+        Encoding）或学习嵌入，通过AdaIN（Adaptive Instance Normalization）或简单的加法/拼接注入各层：</p>
+
+    <div class="formula">
+        AdaIN(<strong>h</strong>, t) = γ(t) · (<strong>h</strong> - μ(<strong>h</strong>)) / σ(<strong>h</strong>) +
+        β(t)
+    </div>
+
+    <p>其中γ(t)和β(t)由时间嵌入经小型MLP生成。</p>
+
+    <p><strong>自注意力与交叉注意力（Self-Attention &
+            Cross-Attention）</strong>：在U-Net的深层（低分辨率层，如16×16或32×32）添加Transformer风格的自注意力模块，帮助模型捕捉全局依赖关系（如图像中远距离物体的关系），对生成复杂场景至关重要。对于条件生成，还使用交叉注意力机制引入条件信息（如文本特征）。
+    </p>
+
+    <h3>7.4.4 条件生成、分类器引导与加速采样</h3>
+
+    <p><strong>条件扩散模型（Conditional
+            Diffusion）</strong>：通过拼接或交叉注意力（Cross-Attention）引入条件信息<strong>c</strong>（如类别标签、文本描述、低分辨率图像）：</p>
+
+    <div class="formula">
+        ε<sub>θ</sub>(<strong>x</strong><sub>t</sub>, t, <strong>c</strong>)
+    </div>
+
+    <p>这使得扩散模型可用于文本到图像生成（Text-to-Image）、超分辨率（Super-Resolution）、图像修复（Inpainting）等任务。</p>
+
+    <p><strong>分类器引导（Classifier Guidance）</strong>：在采样时，使用预训练分类器（如 noisy image classifier）的梯度∇<sub>xt</sub> log
+        p(<strong>c</strong> | <strong>x</strong><sub>t</sub>)引导扩散过程，使生成样本更符合目标类别，提高样本质量和条件符合度，但可能牺牲多样性。</p>
+
+    <p><strong>无分类器引导（Classifier-Free Guidance, CFG）</strong>：更常用的技术，训练时随机丢弃条件（以10%概率将条件设为空∅），推理时结合有条件预测和无条件预测：</p>
+
+    <div class="formula">
+        ε̂ = ε<sub>unc</sub> + s · (ε<sub>cond</sub> - ε<sub>unc</sub>)
+    </div>
+
+    <p>其中s > 1是引导尺度（Guidance Scale，通常7.5-10），增强条件信号的强度，显著提高文本-图像对齐度和图像质量。当s=1时，为标准条件生成；s越大，条件控制越强，但可能过饱和或降低多样性。</p>
+
+    <p><strong>加速采样算法</strong>：原始DDPM需要T=1000步迭代生成一张图像，速度太慢（数十秒到数分钟）。改进方法包括：</p>
+
+    <ul>
+        <li><strong>DDIM（Denoising Diffusion Implicit Model）</strong>：将扩散过程视为非马尔可夫过程，允许确定性采样和跳跃式采样，将步数减少到50-100步，质量损失很小。
+        </li>
+        <li><strong>潜在扩散模型（Latent Diffusion Model, LDM/Stable
+                Diffusion）</strong>：在VAE压缩后的潜在空间（而非像素空间）进行扩散，大幅降低计算量（8倍下采样），支持高分辨率生成（512×512或1024×1024）。</li>
+        <li><strong>DPM-Solver/DPM-Solver++</strong>：基于高阶微分方程求解器，仅需10-20步即可生成高质量样本。</li>
+        <li><strong>一致性模型（Consistency Models）</strong>：学习将扩散轨迹上的任意点直接映射到数据点，实现单步或少步生成。</li>
+    </ul>
+
+    <h3>7.4.5 一致性模型与流匹配</h3>
+
+    <p><strong>一致性模型（Consistency Models, Song et al.,
+            2023）</strong>：旨在克服扩散模型多步采样的低效性。一致性模型学习将扩散过程中的任意时刻t的噪声样本<strong>x</strong><sub>t</sub>直接映射到数据流形上的<strong>x</strong>₀（或等价地，映射到一致的状态）。训练完成后，只需单步即可从噪声生成样本，同时支持多步采样以提高质量。一致性模型可通过蒸馏预训练的扩散模型训练，或从头训练。
+    </p>
+
+    <p><strong>流匹配（Flow Matching, Lipman et al., 2023）</strong>：一种训练连续归一化流（Continuous Normalizing
+        Flows）的新方法，直接回归向量场（Vector Field），避免了ODE求解器的复杂模拟。与扩散模型类似但理论框架不同，流匹配在Stable Diffusion 3、Stable
+        Audio等模型中应用，实现了更好的理论性质和生成质量。</p>
+
+    <h2>7.5 多模态生成：跨模态创造性AI</h2>
+
+    <p>多模态生成模型能够跨越不同模态（如文本、图像、音频、视频、3D）进行创造，其中最具代表性的是文本到图像（Text-to-Image）生成。这类模型结合了NLP的语言理解能力和生成模型的图像合成能力，实现了"用自然语言作画"的科幻场景。近年来，视频生成（Text-to-Video）、3D生成（Text-to-3D）和音乐生成（Text-to-Music）也取得了突破性进展。
+    </p>
+
+    <h3>7.5.1 CLIP：连接文本与图像的语义桥梁</h3>
+
+    <p>CLIP（Contrastive Language-Image Pre-training, OpenAI, 2021）是学习视觉-语言关联的基础模型，被广泛用于多模态生成中的文本编码和图像-文本对齐。</p>
+
+    <p><strong>对比学习框架</strong>：CLIP使用4亿对（图像，文本）从互联网收集的数据进行对比学习。训练时，批次内的N个图像-文本对构成N×N的相似度矩阵，对角线为正样本（匹配对），其余为负样本。目标是对比损失（InfoNCE），最大化正样本的相似度，最小化负样本的相似度：
+    </p>
+
+    <div class="formula">
+        L = -1/N Σ<sub>i=1</sub><sup>N</sup> [log(exp(sim(<strong>I</strong><sub>i</sub>,
+        <strong>T</strong><sub>i</sub>)/τ) / Σ<sub>j=1</sub><sup>N</sup> exp(sim(<strong>I</strong><sub>i</sub>,
+        <strong>T</strong><sub>j</sub>)/τ))]
+    </div>
+
+    <p>其中sim(<strong>I</strong>, <strong>T</strong>)是图像和文本嵌入的余弦相似度，τ是可学习的温度参数。</p>
+
+    <p><strong>架构</strong>：包含文本编码器（Transformer）和图像编码器（Vision Transformer或ResNet），分别将文本和图像映射到同一多模态嵌入空间（通常是512维或768维）。</p>
+
+    <p><strong>零样本分类与检索</strong>：CLIP可通过将类别标签描述为文本（如"a photo of a
+        [label]"），计算图像与各类描述文本的相似度，实现无需训练的零样本图像分类。也可用于图像-文本双向检索。</p>
+
+    <h3>7.5.2 DALL-E系列、Stable Diffusion与Imagen</h3>
+
+    <p><strong>DALL-E（OpenAI,
+            2021）</strong>：基于GPT架构的离散VAE（dVAE），将图像压缩为离散token序列（8192个图像token），与文本token拼接后由自回归Transformer生成。</p>
+
+    <p><strong>DALL-E 2（2022）</strong>：采用CLIP +
+        GLIDE架构（扩散模型）。首先使用CLIP编码文本和图像，然后通过扩散模型（Prior）将文本嵌入转换为图像嵌入，再通过扩散解码器（Decoder）生成最终图像。支持语义编辑（通过修改文本描述编辑图像）。</p>
+
+    <p><strong>DALL-E 3（2023）</strong>：改进了文本-图像对齐能力，特别是遵循复杂长文本提示（Prompt Following）的能力。使用字幕改进（Caption
+        Improvement）技术，使用高度描述性的合成字幕训练T5文本编码器，显著提升了对细节（如文字拼写、空间关系、属性绑定）的遵循能力。</p>
+
+    <p><strong>Stable Diffusion（Stability AI, 2022）</strong>：开源的潜在扩散模型（Latent Diffusion
+        Model）。核心是在VAE潜在空间（KL-f8，8倍下采样）进行扩散，大幅降低计算需求。结合CLIP文本编码器进行条件生成，通过CFG技术控制生成内容与文本提示的一致性。支持文本到图像（Txt2Img）、图像到图像（Img2Img）、修复（Inpainting）、外扩（Outpainting）等多种任务。
+    </p>
+
+    <p><strong>Imagen（Google, 2022）</strong>：使用T5-XXL（大型语言模型）而非CLIP编码文本，发现大型冻结语言模型作为文本编码器优于CLIP。使用级联扩散模型（Cascade
+        Diffusion），先生成64×64，再上采样到256×256和1024×1024。</p>
+
+    <h3>7.5.3 ControlNet与可控生成</h3>
+
+    <p><strong>ControlNet（Zhang et al., 2023）</strong>：在Stable Diffusion基础上添加条件控制，使生成过程可控，保持构图和姿态一致。ControlNet锁定Stable
+        Diffusion的参数，复制并训练编码器层作为可训练的副本（Trainable Copy），通过零卷积（Zero Convolution）与原始网络连接。</p>
+
+    <p>支持的控件包括：Canny边缘检测图、深度图（Depth）、人体姿态（OpenPose）、语义分割图（Semantic Segmentation）、HED边界、草图（Scribble）、法线贴图（Normal
+        Map）等。这使得用户可以通过涂鸦、姿态骨架或深度图精确控制生成图像的构图和内容。</p>
+
+    <h3>7.5.4 视频生成：从W.A.L.T到Sora</h3>
+
+    <p><strong>早期方法（W.A.L.T, Video LDM）</strong>：将2D扩散模型扩展到视频，通过添加时间维度层（Temporal Layers）或插值（Frame
+        Interpolation）生成短视频（通常2-4秒）。</p>
+
+    <p><strong>Sora（OpenAI, 2024）</strong>：突破性的文本到视频生成模型，能够生成高质量、长达一分钟的视频。Sora将视频视为时空 patches（Spacetime
+        Patches），使用Transformer架构（而非U-Net）处理这些patches，在视频和图像的联合数据上训练。Sora展现出对物理世界的一定理解（如物体持久性、因果关系），但仍有局限性（如物理不准确）。</p>
+
+    <p><strong>其他视频模型</strong>：Runway Gen-2、Pika Labs、Stable Video Diffusion等，支持文本到视频、图像到视频、视频编辑等功能。</p>
+
+    <h3>7.5.5 3D生成与神经辐射场</h3>
+
+    <p><strong>DreamFusion（Poole et al., 2022）</strong>：使用Score Distillation
+        Sampling（SDS）从2D扩散模型提取知识生成3D模型（NeRF）。通过优化NeRF参数，使得从随机角度渲染的2D图像在预训练扩散模型下具有低噪声分数（即像是真实图像）。</p>
+
+    <p><strong>Zero-1-to-3（Liu et al., 2023）</strong>：基于扩散模型，从单张图像生成 novel view synthesis（新视角合成），实现单图生3D。</p>
+
+    <p><strong>Point-E和Shap-E（OpenAI）</strong>：直接生成3D点云或网格的扩散模型。</p>
+
+    <h3>7.5.6 音频与音乐生成</h3>
+
+    <p><strong>MusicLM（Google）</strong>：基于AudioLM和MuLan，从文本描述生成高保真音乐（24kHz），支持长序列生成（5分钟）。</p>
+
+    <p><strong>Jukebox（OpenAI）</strong>：在原始音频级别（Raw Audio）生成音乐的VQ-VAE和Transformer模型，可生成带人声的歌曲。</p>
+
+    <p><strong>AudioLDM/Stable Audio</strong>：基于潜在扩散模型的文本到音频生成，可生成音效、音乐、环境音等。</p>
+
+    <h2>7.6 项目实践：生成模型综合应用</h2>
+
+    <h3>任务一：基于DCGAN与WGAN-GP的动漫人物生成</h3>
+
+    <p><strong>目标</strong>：使用动漫人物数据集（如Anime Face Dataset或Danbooru数据集），训练DCGAN和WGAN-GP生成64×64或128×128的动漫头像，对比不同损失函数的稳定性。
+    </p>
+
+    <h4>数据预处理与增强</h4>
+
+    <pre>
+import torch
+import torch.nn as nn
+import torchvision.transforms as transforms
+from torch.utils.data import DataLoader
+from torchvision.datasets import ImageFolder
+import torchvision.utils as vutils
+import numpy as np
+
+# 数据增强与归一化
+transform = transforms.Compose([
+    transforms.Resize(64),
+    transforms.CenterCrop(64),
+    transforms.RandomHorizontalFlip(0.5),  # 数据增强
+    transforms.ColorJitter(brightness=0.1, contrast=0.1),  # 颜色抖动
+    transforms.ToTensor(),
+    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))  # 归一化到[-1,1]
+])
+
+dataset = ImageFolder(root="path/to/anime_images", transform=transform)
+dataloader = DataLoader(dataset, batch_size=128, shuffle=True, num_workers=4, pin_memory=True)
+
+# 设备配置
+device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+
+# 权重初始化（DCGAN推荐）
+def weights_init(m):
+    classname = m.__class__.__name__
+    if classname.find('Conv') != -1:
+        nn.init.normal_(m.weight.data, 0.0, 0.02)
+    elif classname.find('BatchNorm') != -1:
+        nn.init.normal_(m.weight.data, 1.0, 0.02)
+        nn.init.constant_(m.bias.data, 0)
+</pre>
+
+    <h4>生成器与判别器定义（DCGAN）</h4>
+
+    <pre>
+class Generator(nn.Module):
+    def __init__(self, nz=100, ngf=64, nc=3):
+        super(Generator, self).__init__()
+        self.main = nn.Sequential(
+            # 输入: nz x 1 x 1
+            nn.ConvTranspose2d(nz, ngf * 8, 4, 1, 0, bias=False),
+            nn.BatchNorm2d(ngf * 8),
+            nn.ReLU(True),
+            # 状态: (ngf*8) x 4 x 4
+            nn.ConvTranspose2d(ngf * 8, ngf * 4, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(ngf * 4),
+            nn.ReLU(True),
+            # 状态: (ngf*4) x 8 x 8
+            nn.ConvTranspose2d(ngf * 4, ngf * 2, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(ngf * 2),
+            nn.ReLU(True),
+            # 状态: (ngf*2) x 16 x 16
+            nn.ConvTranspose2d(ngf * 2, ngf, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(ngf),
+            nn.ReLU(True),
+            # 状态: ngf x 32 x 32
+            nn.ConvTranspose2d(ngf, nc, 4, 2, 1, bias=False),
+            nn.Tanh()
+            # 输出: nc x 64 x 64
+        )
+
+    def forward(self, input):
+        return self.main(input)
+
+class Discriminator(nn.Module):
+    def __init__(self, nc=3, ndf=64):
+        super(Discriminator, self).__init__()
+        self.main = nn.Sequential(
+            # 输入: nc x 64 x 64
+            nn.Conv2d(nc, ndf, 4, 2, 1, bias=False),
+            nn.LeakyReLU(0.2, inplace=True),
+            # 状态: ndf x 32 x 32
+            nn.Conv2d(ndf, ndf * 2, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(ndf * 2),
+            nn.LeakyReLU(0.2, inplace=True),
+            # 状态: (ndf*2) x 16 x 16
+            nn.Conv2d(ndf * 2, ndf * 4, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(ndf * 4),
+            nn.LeakyReLU(0.2, inplace=True),
+            # 状态: (ndf*4) x 8 x 8
+            nn.Conv2d(ndf * 4, ndf * 8, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(ndf * 8),
+            nn.LeakyReLU(0.2, inplace=True),
+            # 状态: (ndf*8) x 4 x 4
+            nn.Conv2d(ndf * 8, 1, 4, 1, 0, bias=False),
+        )
+
+    def forward(self, input):
+        return self.main(input).view(-1, 1).squeeze(1)
+</pre>
+
+    <h4>WGAN-GP训练循环（带梯度惩罚）</h4>
+
+    <pre>
+# WGAN-GP设置
+lambda_gp = 10  # 梯度惩罚系数
+n_critic = 5    # 每训练1次生成器，训练5次判别器
+
+def compute_gradient_penalty(D, real_samples, fake_samples):
+    """计算梯度惩罚"""
+    alpha = torch.rand(real_samples.size(0), 1, 1, 1, device=device)
+    interpolates = (alpha * real_samples + ((1 - alpha) * fake_samples)).requires_grad_(True)
+    d_interpolates = D(interpolates)
+    fake = torch.ones(real_samples.size(0), device=device)
+    
+    gradients = torch.autograd.grad(
+        outputs=d_interpolates,
+        inputs=interpolates,
+        grad_outputs=fake,
+        create_graph=True,
+        retain_graph=True,
+        only_inputs=True,
+    )[0]
+    
+    gradients = gradients.view(gradients.size(0), -1)
+    gradient_penalty = ((gradients.norm(2, dim=1) - 1) ** 2).mean()
+    return gradient_penalty
+
+# 初始化
+netG = Generator().to(device)
+netD = Discriminator().to(device)
+netG.apply(weights_init)
+netD.apply(weights_init)
+
+optimizerD = torch.optim.Adam(netD.parameters(), lr=0.0001, betas=(0.0, 0.9))
+optimizerG = torch.optim.Adam(netG.parameters(), lr=0.0001, betas=(0.0, 0.9))
+
+# 训练循环
+for epoch in range(100):
+    for i, data in enumerate(dataloader, 0):
+        real_cpu = data[0].to(device)
+        batch_size = real_cpu.size(0)
+        
+        # 训练判别器
+        for _ in range(n_critic):
+            optimizerD.zero_grad()
+            
+            # 真实样本
+            real_validity = netD(real_cpu)
+            
+            # 生成样本
+            z = torch.randn(batch_size, 100, 1, 1, device=device)
+            fake_imgs = netG(z)
+            fake_validity = netD(fake_imgs.detach())
+            
+            # Wasserstein距离
+            wasserstein_distance = -torch.mean(real_validity) + torch.mean(fake_validity)
+            
+            # 梯度惩罚
+            gp = compute_gradient_penalty(netD, real_cpu.data, fake_imgs.data)
+            
+            d_loss = wasserstein_distance + lambda_gp * gp
+            d_loss.backward()
+            optimizerD.step()
+        
+        # 训练生成器
+        optimizerG.zero_grad()
+        z = torch.randn(batch_size, 100, 1, 1, device=device)
+        gen_imgs = netG(z)
+        g_loss = -torch.mean(netD(gen_imgs))  # 最大化判别器对生成样本的输出
+        
+        g_loss.backward()
+        optimizerG.step()
+        
+        if i % 100 == 0:
+            print(f'Epoch [{epoch}/100] Batch {i}/{len(dataloader)} '
+                  f'Loss D: {d_loss.item():.4f}, Loss G: {g_loss.item():.4f}, '
+                  f'Wasserstein: {-wasserstein_distance.item():.4f}')
+</pre>
+
+    <h3>任务二：基于Stable Diffusion的古诗词配图生成系统</h3>
+
+    <p><strong>目标</strong>：基于Stable Diffusion或本地部署的SD模型，构建将古诗词转化为国风图像的系统。涉及文本理解、风格控制、图像生成、超分辨率。</p>
+
+    <h4>系统架构与提示词工程</h4>
+
+    <pre>
+import torch
+from diffusers import StableDiffusionPipeline, DPMSolverMultistepScheduler, StableDiffusionUpscalePipeline
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+import gradio as gr
+from PIL import Image
+import re
+
+# 加载Stable Diffusion基础模型
+model_id = "runwayml/stable-diffusion-v1-5"
+# 或使用国风特化模型如"shouxieai/shouxieai-chinese-style"
+
+pipe = StableDiffusionPipeline.from_pretrained(
+    model_id, 
+    torch_dtype=torch.float16,
+    safety_checker=None,  # 禁用安全检测（中文场景误报多）
+    custom_pipeline="lpw_stable_diffusion"  # 支持长提示词
+)
+pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config)
+pipe = pipe.to("cuda")
+
+# 加载超分辨率模型（可选）
+upscaler = StableDiffusionUpscalePipeline.from_pretrained(
+    "stabilityai/stable-diffusion-x4-upscaler", torch_dtype=torch.float16
+)
+upscaler = upscaler.to("cuda")
+
+# 古诗词理解与提示词优化
+class PoetryProcessor:
+    def __init__(self):
+        # 可使用ChatGLM或其他中文LLM进行诗句解析
+        self.imagery_dict = {
+            '山': 'mountain, peaks, majestic cliffs',
+            '水': 'river, flowing water, stream',
+            '月': 'full moon, moonlight, lunar',
+            '柳': 'willow tree, weeping willow',
+            '梅': 'plum blossom, winter flower',
+            '竹': 'bamboo, bamboo forest',
+            '舟': 'boat, sailing boat, fishing boat',
+            '鸟': 'bird, flying bird, swallows'
+        }
+        
+    def extract_imagery(self, poem):
+        """提取意象关键词"""
+        imagery = []
+        for char, desc in self.imagery_dict.items():
+            if char in poem:
+                imagery.append(desc)
+        return ", ".join(imagery) if imagery else "traditional chinese landscape"
+    
+    def optimize_prompt(self, poem, style="水墨"):
+        """优化提示词"""
+        # 解析诗句情感（简化版）
+        has_rain = '雨' in poem
+        has_snow = '雪' in poem
+        has_sun = '晴' in poem or '日' in poem
+        
+        weather = ""
+        if has_rain: weather = "rainy, misty, drizzle"
+        elif has_snow: weather = "snowy, winter scene"
+        elif has_sun: weather = "sunny, bright, golden hour"
+        
+        imagery = self.extract_imagery(poem)
+        
+        # 风格关键词
+        style_keywords = {
+            "水墨": "ink wash painting, chinese ink art, sumi-e, monochrome",
+            "工笔画": "gongbi painting, meticulous brushwork, fine details",
+            "写意": "xieyi style, freehand brushwork, expressive",
+            "油画": "oil painting, western art style"
+        }
+        
+        style_desc = style_keywords.get(style, style_keywords["水墨"])
+        
+        # 构建提示词
+        prompt = f"((masterpiece)), ((best quality)), {style_desc}, {imagery}, {weather}, "
+        prompt += "traditional chinese art, poetic atmosphere, ancient china, "
+        prompt += "highly detailed, 8k resolution, artistic composition"
+        
+        negative_prompt = (
+            "modern building, text, watermark, signature, low quality, blurry, "
+            "western architecture, car, airplane, modern clothes, photograph, "
+            "3d render, cartoon, anime, lowres, bad anatomy"
+        )
+        
+        return prompt, negative_prompt
+
+processor = PoetryProcessor()
+
+def generate_image(poem, style="水墨", steps=30, guidance=7.5, upscaling=False):
+    """生成图像"""
+    prompt, negative_prompt = processor.optimize_prompt(poem, style)
+    
+    # 生成参数
+    image = pipe(
+        prompt,
+        negative_prompt=negative_prompt,
+        num_inference_steps=steps,
+        guidance_scale=guidance,
+        height=512,
+        width=512,
+        num_images_per_prompt=1
+    ).images[0]
+    
+    # 超分辨率（可选）
+    if upscaling:
+        image = upscaler(
+            prompt=prompt,
+            image=image,
+            num_inference_steps=20,
+            guidance_scale=0
+        ).images[0]
+    
+    return image, prompt
+
+# Gradio界面
+interface = gr.Interface(
+    fn=generate_image,
+    inputs=[
+        gr.Textbox(label="古诗词", placeholder="输入诗句，如：白日依山尽，黄河入海流", lines=3),
+        gr.Dropdown(choices=["水墨", "工笔画", "写意", "油画"], label="绘画风格", value="水墨"),
+        gr.Slider(minimum=20, maximum=50, value=30, step=1, label="推理步数"),
+        gr.Slider(minimum=1.0, maximum=15.0, value=7.5, step=0.5, label="提示词引导强度(CFG)"),
+        gr.Checkbox(label="4倍超分辨率", value=False)
+    ],
+    outputs=[
+        gr.Image(label="生成图像"),
+        gr.Textbox(label="优化后的提示词", lines=2)
+    ],
+    title="古诗词AI绘画系统",
+    description="基于Stable Diffusion的人工智能绘画系统，将古诗词意境转化为视觉艺术。支持水墨、工笔、写意等多种国风风格。"
+)
+
+interface.launch(share=True)
+</pre>
+
+    <h4>进阶：ControlNet集成实现构图控制</h4>
+
+    <pre>
+from diffusers import StableDiffusionControlNetPipeline, ControlNetModel
+from PIL import Image
+import cv2
+import numpy as np
+
+# 加载ControlNet（Canny边缘检测版）
+controlnet = ControlNetModel.from_pretrained(
+    "lllyasviel/sd-controlnet-canny", 
+    torch_dtype=torch.float16
+)
+pipe_control = StableDiffusionControlNetPipeline.from_pretrained(
+    "runwayml/stable-diffusion-v1-5",
+    controlnet=controlnet,
+    torch_dtype=torch.float16,
+    safety_checker=None
+)
+pipe_control.scheduler = DPMSolverMultistepScheduler.from_config(pipe_control.scheduler.config)
+pipe_control = pipe_control.to("cuda")
+
+def generate_with_sketch(poem, sketch_image, style="水墨"):
+    """根据手绘草图生成"""
+    # 将草图转换为Canny边缘（如果输入不是边缘图）
+    if sketch_image is not None:
+        image_np = np.array(sketch_image)
+        image_np = cv2.Canny(image_np, 100, 200)
+        image_np = cv2.dilate(image_np, None, iterations=1)  # 膨胀边缘
+        control_image = Image.fromarray(image_np)
+    else:
+        control_image = None
+    
+    prompt, negative_prompt = processor.optimize_prompt(poem, style)
+    
+    result = pipe_control(
+        prompt,
+        control_image,
+        negative_prompt=negative_prompt,
+        num_inference_steps=30,
+        controlnet_conditioning_scale=0.8,  # 控制强度：0-1，越大越遵循草图
+        guidance_scale=7.5
+    ).images[0]
+    
+    return result
+</pre>
+
+    <h3>任务三：基于VAE的异常检测系统</h3>
+
+    <pre>
+class VAEAnomalyDetector(nn.Module):
+    def __init__(self, input_dim, latent_dim):
+        super().__init__()
+        # 编码器
+        self.encoder = nn.Sequential(
+            nn.Linear(input_dim, 256),
+            nn.ReLU(),
+            nn.Linear(256, 128),
+            nn.ReLU(),
+            nn.Linear(128, latent_dim * 2)  # 输出均值和对数方差
+        )
+        # 解码器
+        self.decoder = nn.Sequential(
+            nn.Linear(latent_dim, 128),
+            nn.ReLU(),
+            nn.Linear(128, 256),
+            nn.ReLU(),
+            nn.Linear(256, input_dim),
+            nn.Sigmoid()
+        )
+        
+    def reparameterize(self, mu, logvar):
+        std = torch.exp(0.5 * logvar)
+        eps = torch.randn_like(std)
+        return mu + eps * std
+    
+    def forward(self, x):
+        # 编码
+        h = self.encoder(x)
+        mu, logvar = torch.chunk(h, 2, dim=-1)
+        z = self.reparameterize(mu, logvar)
+        # 解码
+        recon = self.decoder(z)
+        return recon, mu, logvar
+    
+    def loss_function(self, recon, x, mu, logvar):
+        # 重建损失
+        BCE = nn.functional.binary_cross_entropy(recon, x, reduction='sum')
+        # KL散度
+        KLD = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
+        return BCE + KLD
+
+# 异常检测逻辑
+def detect_anomalies(model, data, threshold=None):
+    model.eval()
+    with torch.no_grad():
+        recon, mu, logvar = model(data)
+        # 计算重建误差
+        recon_error = torch.mean((recon - data)**2, dim=1)
+        
+        # 也可以使用ELBO作为异常分数
+        elbo = -model.loss_function(recon, data, mu, logvar)
+        
+        if threshold is None:
+            # 使用验证集确定阈值（如95分位数）
+            threshold = torch.quantile(recon_error, 0.95)
+            
+    anomalies = recon_error > threshold
+    return anomalies, recon_error
+</pre>
+
+    <div class="exercise">
+        <div class="exercise-title">模块七综合练习</div>
+
+        <div class="question">
+            <div class="question-title">一、理论分析（40分）</div>
+            <ol>
+                <li>深入比较VAE和GAN的生成机制差异。从概率图模型角度解释VAE的ELBO分解，分析重建项和KL散度项分别起什么作用？为什么VAE训练稳定但生成样本通常比GAN模糊（分析原因并给出可能的改进方向）？
+                </li>
+                <li>详细解释扩散模型的前向加噪过程和反向去噪过程的数学原理。推导DDPM的训练目标（预测噪声的形式），并解释为什么扩散模型需要U-Net架构？时间步嵌入（Time
+                    Embedding）的作用是什么，如何实现？</li>
+                <li>分析GAN中的模式崩溃（Mode
+                    Collapse）现象的本质原因。比较WGAN-GP和SNGAN（谱归一化GAN）解决训练不稳定问题的不同机制。在DCGAN中，BatchNorm和LeakyReLU分别起什么作用？</li>
+                <li>在无分类器引导（Classifier-Free Guidance）中，推导为什么结合有条件预测和无条件预测可以增强文本-图像对齐？分析引导尺度（Guidance
+                    Scale）过大可能导致的负面效果（如过饱和、多样性下降）。</li>
+                <li>解释VQ-VAE与标准VAE的区别。为什么VQ-VAE适合结合自回归模型（如Transformer）进行生成？分析码本崩溃（Codebook Collapse）问题及解决方案。</li>
+            </ol>
+        </div>
+
+        <div class="question">
+            <div class="question-title">二、编程实践（60分）</div>
+            <p>选择以下任务之一完成，提交完整代码、训练曲线、生成样本展示和技术报告：</p>
+            <ol>
+                <li><strong>VAE图像生成与异常检测</strong>：在MNIST或CelebA数据集上实现VAE（使用重参数化技巧），可视化潜在空间（Latent Space
+                    Visualization），展示潜在向量插值生成的图像序列。在MNIST上实现异常检测（如识别异常数字），分析不同β值（β-VAE）对解耦表示学习的影响。</li>
+                <li><strong>条件GAN实现与评估</strong>：在MNIST上实现CGAN（Conditional GAN）或AC-GAN（Auxiliary Classifier
+                    GAN），通过输入类别标签（0-9）控制生成数字。实现生成指定数字的功能，并展示同一噪声向量在不同类别条件下的生成结果。计算生成样本的Inception Score和FID（使用预训练分类器）。
+                </li>
+                <li><strong>扩散模型微调与ControlNet应用</strong>：使用Hugging Face的diffusers库，基于Stable
+                    Diffusion基础模型，在特定风格数据集（如特定画家作品或动漫角色）上进行DreamBooth或LoRA微调，生成保持该风格的人物或物体图像。集成ControlNet，实现基于草图或姿态的条件生成。
+                </li>
+                <li><strong>多模态生成应用</strong>：基于CLIP和Stable
+                    Diffusion构建文本引导的图像编辑系统，实现局部编辑（基于mask的inpainting）和风格迁移。或使用GPT-4 API + DALL-E 3
+                    API构建自动故事配图生成系统，将长文本分段并生成连贯的图像序列。</li>
+            </ol>
+            <p>要求：提交完整代码、训练曲线、生成样本展示和技术报告（包括超参数选择依据、生成质量分析和遇到的挑战及解决方案）。</p>
+        </div>
+    </div>
+
+    <div class="highlight-box">
+        <p><strong>本章小结</strong></p>
+        <p>本模块系统阐述了生成模型的四大范式：自编码器（及其概率扩展VAE）通过隐变量建模学习数据压缩表示，适用于表征学习和异常检测；GAN通过对抗训练实现高质量样本生成，在图像合成、风格迁移等领域表现卓越，但训练不稳定；扩散模型通过逐步去噪过程达到当前最优的图像生成质量，训练稳定且支持灵活的条件控制，已成为现代生成式AI的主流技术；流模型和一致性模型为快速采样提供了新途径。
+        </p>
+        <p>从简单的数据重建到复杂的多模态创造，生成模型正在模糊人工智能与人类创造力之间的界限。特别是CLIP、DALL-E 3、Stable
+            Diffusion、Sora等大模型的出现，使得文本到图像、文本到视频的生成成为现实，极大地降低了数字内容创作的门槛。</p>
+        <p>然而，随着生成技术的进步，伦理问题也日益凸显：深度伪造（Deepfake）可能用于制造虚假信息，生成模型可能放大训练数据中的偏见，版权争议（训练数据的使用权、生成内容的著作权）亟待解决。作为AI从业者，必须在技术创新的同时，建立负责任的AI使用规范，确保生成技术造福社会，避免滥用带来的风险。未来，生成模型将向更高分辨率、更长序列、更强的可控性和逻辑一致性方向发展，最终实现通用世界模型（World
+            Model）的愿景。</p>
+    </div>
+
+    <div style="page-break-before: always; text-align: center; padding-top: 10cm; font-size: 14pt; line-height: 2;">
+        <p><strong>模块七 完</strong></p>
+    </div>
+
+    <button class="download-btn" onclick="downloadDocx()">下载为Word文档</button>
+
+    <script>
+        function downloadDocx() {
+            var blob = new Blob([document.documentElement.outerHTML], {
+                type: 'application/msword'
+            });
+            saveAs(blob, '模块七_生成模型与创造性AI.doc');
+        }
+    </script>
+
+</body>
+
+</html>

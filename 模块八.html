@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级人工智能与深度学习项目化教程 - 模块八（Transformer与注意力机制）</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js "></script>
+    <style>
+        @page {
+            size: 21cm 29.7cm;
+            margin: 2.54cm 3.17cm 2.54cm 3.17cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SimSun", "宋体", serif;
+            font-size: 12pt;
+            line-height: 1.8;
+            color: #000;
+            width: 16cm;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 24pt 0 12pt 0;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12pt;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 18pt 0 6pt 0;
+            border-left: 4px solid #000;
+            padding-left: 12pt;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        p {
+            text-indent: 2em;
+            margin-bottom: 6pt;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .no-indent {
+            text-indent: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12pt 0;
+            border: 1px solid #000;
+            font-size: 10.5pt;
+        }
+
+        th {
+            background: #e6e6e6;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #000;
+            padding: 6pt;
+        }
+
+        td {
+            border: 1px solid #000;
+            padding: 6pt;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        pre {
+            font-family: "Courier New", monospace;
+            font-size: 10pt;
+            background: #f2f2f2;
+            border-left: 3px solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            text-indent: 0;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        code {
+            font-family: "Courier New", monospace;
+            background: #f2f2f2;
+            padding: 1pt 3pt;
+            font-size: 10pt;
+        }
+
+        .highlight-box {
+            border: 1px solid #000;
+            padding: 10pt;
+            margin: 12pt 0;
+            background: #f9f9f9;
+            text-indent: 0;
+        }
+
+        .highlight-box p {
+            text-indent: 0;
+            margin-bottom: 4pt;
+        }
+
+        .case-box {
+            border-left: 3pt solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            background: #fafafa;
+            text-indent: 0;
+        }
+
+        .case-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        .formula {
+            text-align: center;
+            margin: 12pt 0;
+            font-style: italic;
+            text-indent: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        ul,
+        ol {
+            margin: 6pt 0 6pt 24pt;
+            padding-left: 24pt;
+        }
+
+        li {
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        dl {
+            margin: 8pt 0;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 6pt;
+            margin-bottom: 2pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        dd {
+            margin-left: 24pt;
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        .exercise {
+            border: 1px solid #000;
+            padding: 12pt;
+            margin: 18pt 0;
+            background: #f9f9f9;
+            page-break-inside: avoid;
+        }
+
+        .exercise-title {
+            font-weight: bold;
+            font-size: 14pt;
+            margin-bottom: 8pt;
+            text-align: center;
+            font-family: "SimHei", "黑体";
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4pt;
+        }
+
+        .question {
+            margin-bottom: 10pt;
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+        }
+
+        .tip-box {
+            border: 1px solid #0066cc;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #e6f2ff;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .warning-box {
+            border: 1px solid #cc0000;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #ffe4e1;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0066cc;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            background: #0052a3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>模块八 Transformer与注意力机制</h1>
+
+    <p>自2017年Google发布《Attention Is All You
+        Need》以来，Transformer架构彻底改变了自然语言处理（NLP）、计算机视觉（CV）乃至整个深度学习领域的格局。Transformer摒弃了循环神经网络（RNN）的序列处理范式，完全基于注意力机制（Attention
+        Mechanism）捕捉输入序列中的全局依赖关系，实现了并行化计算与长距离依赖建模的双重突破。从BERT到GPT系列，从T5到DeepSeek，基于Transformer的大规模预训练语言模型（Large Language
+        Models, LLMs）展现出强大的语义理解、知识推理和内容生成能力，将人工智能推向通用人工智能（AGI）的边界。</p>
+
+    <p>本模块将深入剖析Transformer架构的理论基础与工程实践。我们将从自注意力机制的数学原理出发，详解Scaled Dot-Product Attention与Multi-Head
+        Attention的计算过程；系统阐述Transformer的编码器-解码器结构、位置编码、前馈网络与层归一化等关键组件；重点分析BERT的双向编码范式、GPT的自回归生成范式，以及以DeepSeek为代表的国产大模型的技术创新（如混合专家架构MoE、多头潜在注意力MLA等）；并探讨大模型微调的高效参数方法（LoRA、Prompt
+        Tuning）与对齐技术（RLHF）。通过本模块学习，读者将掌握构建和应用大规模Transformer模型的核心技术，理解从预训练到微调的完整生命周期管理。</p>
+
+    <div class="highlight-box">
+        <p><strong>模块学习目标：</strong></p>
+        <ol>
+            <li>深入理解自注意力机制的数学原理，掌握Query、Key、Value的计算逻辑与复杂度分析</li>
+            <li>掌握Transformer架构的完整组成（编码器、解码器、位置编码、前馈网络），理解其相对于RNN的优势</li>
+            <li>深入分析BERT（双向编码）、GPT（自回归）、T5（编码器-解码器）的技术特点与适用场景</li>
+            <li>了解以DeepSeek为代表的前沿大模型架构创新（MoE、MLA、FP8训练等）</li>
+            <li>掌握大模型参数高效微调技术（LoRA、QLoRA、Adapter），理解Prompt Engineering与In-Context Learning</li>
+            <li>完成基于BERT的文本分类系统开发，掌握 Hugging Face Transformers 库的实战应用</li>
+        </ol>
+    </div>
+
+    <h2>8.1 自注意力机制详解</h2>
+
+    <p>注意力机制（Attention
+        Mechanism）的灵感来源于人类视觉的选择性注意——当观察复杂场景时，人类会聚焦于关键区域而非均匀处理整个视野。在深度学习语境下，注意力机制允许模型在处理序列时动态地关注不同位置的信息，并为每个位置分配不同的权重。自注意力（Self-Attention）是注意力机制的特例，其中Query、Key、Value均来自同一输入序列，使序列中的每个元素都能直接关联到其他所有元素。
+    </p>
+
+    <h3>8.1.1 从RNN到注意力：长距离依赖的突破</h3>
+
+    <p>在Transformer出现之前，RNN及其变体（LSTM、GRU）是处理序列数据的主流架构。然而，RNN的串行处理特性导致训练难以并行化，且长距离依赖问题（Long-Range
+        Dependency）始终存在——尽管LSTM通过门控机制缓解了梯度消失，但远距离信息仍需经过多个时间步的传递，信息损耗不可避免。理论上，时间步t要访问时间步1的信息，需要经过O(t)的串行计算步骤。</p>
+
+    <p>注意力机制的引入最初是为了增强Seq2Seq模型（如机器翻译）。Bahdanau等人（2014）提出的加性注意力（Additive
+        Attention）允许解码器在生成每个词时"回看"编码器的所有隐藏状态，而非仅依赖最后一个上下文向量。这解决了信息瓶颈问题，但编码器仍是RNN。Transformer的革命性在于彻底抛弃RNN，完全依赖自注意力捕捉序列内部依赖，实现了O(1)的任意距离信息访问（通过矩阵运算直接连接任意两个位置）。
+    </p>
+
+    <h3>8.1.2 Scaled Dot-Product Attention</h3>
+
+    <p>Transformer使用的核心注意力机制是<strong>缩放点积注意力（Scaled Dot-Product
+            Attention）</strong>。给定查询矩阵<strong>Q</strong>、键矩阵<strong>K</strong>和值矩阵<strong>V</strong>，注意力输出计算如下：</p>
+
+    <div class="formula">
+        Attention(<strong>Q</strong>, <strong>K</strong>, <strong>V</strong>) = softmax(<strong>QK</strong>ᵀ /
+        √d<sub>k</sub>)<strong>V</sub>
+    </div>
+
+    <p>其中，<strong>Q</strong> ∈ ℝ<sup>n×d<sub>k</sub></sup>，<strong>K</strong> ∈
+        ℝ<sup>m×d<sub>k</sub></sup>，<strong>V</strong> ∈
+        ℝ<sup>m×d<sub>v</sub></sup>，n是查询数量（通常是目标序列长度），m是键值对数量（通常是源序列长度）。对于自注意力，n=m且Q、K、V来自同一序列的不同线性投影。</p>
+
+    <p><strong>Query、Key、Value的直观解释</strong>：</p>
+
+    <ul>
+        <li><strong>Query（查询）</strong>：当前需要关注什么的表示，类比于数据库查询语句，询问"哪些键与我相关"。</li>
+        <li><strong>Key（键）</strong>：用于匹配查询的索引，决定哪些值应该被提取。每个位置都有一个键向量。</li>
+        <li><strong>Value（值）</strong>：实际要提取的内容信息。注意力权重分配给值，加权和构成输出。</li>
+    </ul>
+
+    <p>这一过程类似于信息检索系统：用户输入查询（Query），系统根据查询与文档关键词（Key）的匹配度（相似度）检索相关文档内容（Value）的加权组合。</p>
+
+    <p><strong>缩放因子√d<sub>k</sub></strong>：当d<sub>k</sub>较大时，点积的数值可能非常大，导致Softmax函数进入梯度极小的饱和区（梯度消失）。除以√d<sub>k</sub>将方差缩放到约1，保持梯度稳定。实验表明，当d<sub>k</sub>较小时（如64），缩放与否影响不大，但当d<sub>k</sub>较大时（如512、1024），缩放至关重要。
+    </p>
+
+    <h3>8.1.3 多头注意力（Multi-Head Attention）</h3>
+
+    <p>单一注意力机制可能只关注一种相关性（如语法关系）。<strong>多头注意力</strong>允许模型在不同的表示子空间（Representation Subspaces）中联合关注不同位置的信息，捕捉更丰富的语义关系。
+    </p>
+
+    <p>具体实现：使用h组不同的线性投影（投影矩阵<strong>W</strong><sup>Q</sup><sub>i</sub>、<strong>W</strong><sup>K</sup><sub>i</sub>、<strong>W</strong><sup>V</sup><sub>i</sub>，i=1,...,h），将d<sub>model</sub>维的输入投影到d<sub>k</sub>、d<sub>k</sub>、d<sub>v</sub>维（通常d<sub>k</sub>=d<sub>v</sub>=d<sub>model</sub>/h）。每组进行独立的Scaled
+        Dot-Product Attention，得到h个d<sub>v</sub>维输出，拼接后通过线性投影<strong>W</strong><sup>O</sup>：</p>
+
+    <div class="formula">
+        MultiHead(<strong>Q</strong>, <strong>K</strong>, <strong>V</strong>) = Concat(head<sub>1</sub>, ...,
+        head<sub>h</sub>)<strong>W</strong><sup>O</sup><br>
+        where head<sub>i</sub> = Attention(<strong>QW</strong><sup>Q</sup><sub>i</sub>,
+        <strong>KW</strong><sup>K</sup><sub>i</sub>, <strong>VW</strong><sup>V</sup><sub>i</sub>)
+    </div>
+
+    <p>在原始Transformer中，d<sub>model</sub>=512，h=8，因此每个头的维度d<sub>k</sub>=d<sub>v</sub>=64。多头机制的计算成本与单头全维度注意力相当（因为总维度相同），但表达能力更强。不同头可以学习不同的功能：有的头关注语法关系（主谓一致），有的头关注指代消解（代词与先行词），有的头关注语义相似性（同义词）。
+    </p>
+
+    <h3>8.1.4 注意力掩码（Attention Mask）</h3>
+
+    <p>在实际应用中，注意力机制常需要掩码（Masking）来限制某些位置的注意力：</p>
+
+    <p><strong>填充掩码（Padding
+            Mask）</strong>：处理变长序列时，短序列需要填充（Padding）到相同长度。填充位置不应参与注意力计算（否则引入无效信息）。通过在Softmax前的注意力分数（<strong>QK</strong>ᵀ）中将这些位置设为极大的负数（如-1e9），Softmax后这些位置的权重趋近于0。
+    </p>
+
+    <p><strong>因果/前瞻掩码（Look-Ahead/Causal
+            Mask）</strong>：在自回归生成任务（如GPT）中，预测位置i时只能依赖位置≤i的信息，不能"偷看"未来。通过上三角掩码（将未来位置设为-∞）实现，确保位置i只关注j≤i的位置。</p>
+
+    <p>掩码通常是一个与注意力矩阵形状相同的矩阵（n×m），有效位置为0，掩码位置为-∞（或False），在Softmax前加到分数上。</p>
+
+    <h3>8.1.5 复杂度分析：自注意力 vs. RNN/CNN</h3>
+
+    <p>对于长度为n的序列，每层计算复杂度比较：</p>
+
+    <table>
+        <tr>
+            <th>层类型</th>
+            <th>每层复杂度</th>
+            <th>顺序操作数</th>
+            <th>最大路径长度</th>
+        </tr>
+        <tr>
+            <td>Self-Attention</td>
+            <td>O(n²·d)</td>
+            <td>O(1)</td>
+            <td>O(1)</td>
+        </tr>
+        <tr>
+            <td>Recurrent (LSTM)</td>
+            <td>O(n·d²)</td>
+            <td>O(n)</td>
+            <td>O(n)</td>
+        </tr>
+        <tr>
+            <td>Convolution (k宽)</td>
+            <td>O(k·n·d²)</td>
+            <td>O(1)</td>
+            <td>O(log<sub>k</sub>n)（需多层堆叠）</td>
+        </tr>
+    </table>
+
+    <p>其中d为模型维度。自注意力的复杂度在序列长度上是平方级（O(n²)），这在长序列（如n>10⁴）时成为瓶颈（内存和计算爆炸），但每个位置的计算是完全并行的（O(1)顺序步骤），且任意两点间的信息传递路径长度为O(1)（直接连接）。RNN的复杂度是线性的O(n)，但必须串行计算（O(n)顺序步骤），且长距离信息需经过O(n)步传递。
+    </p>
+
+    <p>对于长序列处理，研究者提出了多种高效注意力变体：Sparse Attention（稀疏注意力，只关注局部或特定模式）、Linear Attention（通过核技巧将复杂度降至O(n·d²)）、Flash
+        Attention（IO感知的精确注意力算法，通过分块计算减少内存访问）。</p>
+
+    <h3>8.1.6 注意力机制的变体与演进</h3>
+
+    <p>随着Transformer架构的广泛应用，研究者提出了多种注意力机制的变体，以解决标准自注意力在长序列、计算效率、内存占用等方面的局限。</p>
+
+    <h4>稀疏注意力（Sparse Attention）</h4>
+
+    <p>标准自注意力的O(n²)复杂度在长序列（如长文档、高分辨率图像、基因组序列）时难以承受。稀疏注意力通过限制每个位置只关注部分位置，将复杂度降至O(n·log n)或O(n)。</p>
+
+    <p><strong>局部注意力（Local Attention/Sliding Window
+            Attention）</strong>：每个位置只关注其邻域内的w个位置（如左右各128个token）。这符合自然语言的局部性假设（邻近词关联更强），如Longformer使用固定大小的滑动窗口。</p>
+
+    <p><strong>全局-局部混合注意力（Global-Local
+            Attention）</strong>：设置特定的全局token（如[CLS]、句首标记）可以关注所有位置，同时被所有位置关注；其他token使用局部注意力。BigBird模型结合了随机注意力、窗口注意力和全局注意力，证明了其是图灵完备的。
+    </p>
+
+    <p><strong>因子化注意力（Factorized Attention）</strong>：将注意力分解为多个稀疏模式。如Sparse
+        Transformer使用跨步（strided）注意力，每个位置关注行和列方向上的特定位置，适用于图像生成（如Image GPT）。</p>
+
+    <h4>线性注意力（Linear Attention）与核方法</h4>
+
+    <p>标准注意力的瓶颈在于Softmax后的QK^T矩阵与V的乘积。线性注意力通过数学变换将复杂度从O(n²)降至O(n)。</p>
+
+    <p>其核心思想是利用核技巧（Kernel Trick）：Softmax(QK^T)V ≈
+        φ(Q)φ(K)^TV，其中φ是非线性特征映射。通过矩阵乘法的结合律，先计算φ(K)^TV（O(n·d²)），再与φ(Q)相乘，避免了显式计算n×n的注意力矩阵。</p>
+
+    <p>代表性工作包括Performer（使用正交随机特征近似Softmax）、Linformer（低秩近似，假设注意力矩阵是低秩的）、以及RWKV模型（将注意力转化为循环神经网络的形式，实现O(n)训练和生成）。</p>
+
+    <h4>Flash Attention：内存感知的精确加速</h4>
+
+    <p>Flash Attention（Dao et al., 2022）不改变注意力的数学定义，而是通过IO感知的分块计算（Tiling）和重计算（Recomputation）策略，大幅减少GPU高带宽内存（HBM）的读写量。
+    </p>
+
+    <p>标准注意力将n×n的注意力矩阵存储在HBM中，内存复杂度O(n²)。Flash
+        Attention将Q、K、V分块加载到快速的SRAM（静态随机存取存储器），在SRAM内完成Softmax的局部计算和归一化统计，只输出最终的O(n·d)结果，无需存储中间注意力矩阵。反向传播时，通过保存的Softmax归一化统计和输入块重新计算注意力矩阵，以计算换内存。
+    </p>
+
+    <p>Flash Attention-2进一步优化了并行度和warp占用率，在A100 GPU上相比标准实现快2-4倍，且支持更长的上下文（如64K tokens）。Flash
+        Attention已成为大模型训练的事实标准，被集成到PyTorch 2.0和各大训练框架中。</p>
+
+    <h2>8.2 Transformer架构：编码器-解码器与位置编码</h2>
+
+    <p>完整的Transformer模型采用编码器-解码器（Encoder-Decoder）架构，但BERT（仅编码器）、GPT（仅解码器）等变体证明了不同组件在特定任务上的有效性。本节详解Transformer的完整组件：位置编码、编码器层、解码器层以及整体架构设计。
+    </p>
+
+    <h3>8.2.1 位置编码（Positional Encoding）</h3>
+
+    <p>由于自注意力机制本身是完全位置不变的（Permutation Invariant）——无论序列顺序如何打乱，只要内容相同，注意力输出就相同（忽略掩码）——Transformer必须显式注入位置信息。</p>
+
+    <p>原始Transformer使用<strong>正弦位置编码（Sinusoidal Positional Encoding）</strong>：</p>
+
+    <div class="formula">
+        PE<sub>(pos, 2i)</sub> = sin(pos / 10000<sup>2i/d<sub>model</sub></sup>)<br>
+        PE<sub>(pos, 2i+1)</sub> = cos(pos / 10000<sup>2i/d<sub>model</sub></sup>)
+    </div>
+
+    <p>其中pos是位置，i是维度索引。这种编码方式的优点是：对于固定偏移k，PE<sub>pos+k</sub>可以表示为PE<sub>pos</sub>的线性函数（通过sin/cos的加法公式），这使模型容易学习相对位置关系；且编码值有界（[-1,1]），不受序列长度影响。
+    </p>
+
+    <p>另一种主流方法是<strong>可学习位置编码（Learned Positional
+            Embedding）</strong>：将位置视为词汇表，每个位置学习一个d<sub>model</sub>维向量。BERT和GPT使用此方法，简单直接，但需要设置最大序列长度（max_position_embeddings），超出部分需外推（Extrapolation）或截断。
+    </p>
+
+    <p><strong>旋转位置编码（Rotary Position Embedding,
+            RoPE）</strong>：近年来（如LLaMA、DeepSeek）流行的方法，通过旋转矩阵将位置信息融入Query和Key的点积计算中，具有更好的长文本外推性。RoPE使得注意力分数只依赖于相对位置（q<sub>m</sub>和k<sub>n</sub>的旋转角度差为(m-n)θ），符合NLP中平移不变性的先验。
+    </p>
+
+    <p><strong>相对位置编码（Relative Positional Encoding）</strong>：不直接编码绝对位置，而是在注意力分数中加入基于相对距离的偏置项（如T5、ALiBi）。ALiBi（Attention
+        with Linear Biases）通过在注意力分数上添加线性偏置（m·|i-j|，m为负斜率）实现，无需学习参数，且展现出极强的长序列外推能力。</p>
+
+    <h4>位置编码的外推性与长度泛化</h4>
+
+    <p>大语言模型面临的一个重要挑战是长度外推（Length Extrapolation）：训练时的最大序列长度（如2048）是有限的，但推理时可能需要处理更长的文本（如100K tokens）。不同的位置编码在此任务上表现各异：
+    </p>
+
+    <ul>
+        <li>可学习位置编码外推能力最差，超出训练长度的位置向量是未训练的随机值。</li>
+        <li>正弦编码通过三角函数的周期性，具备一定的外推能力，但超过一定长度后性能下降。</li>
+        <li>RoPE通过调整旋转角度的基数（base frequency），可以在较短文本上训练，在较长文本上推理（NTK-aware缩放）。</li>
+        <li>ALiBi由于只依赖相对距离的线性偏置，天然具备极强的外推能力，无需特殊处理即可处理远超训练长度的序列。</li>
+    </ul>
+
+    <p>最近的研究如YaRN（Yet another RoPE extension method）和Positional
+        Interpolation通过插值或调整RoPE的旋转频率，显著扩展了LLaMA等模型的上下文窗口（从4K扩展到128K甚至1M tokens）。</p>
+
+    <h3>8.2.2 编码器（Encoder）结构</h3>
+
+    <p>Transformer编码器由N个相同的层（Layer）堆叠而成（原始论文N=6，BERT-base N=12，BERT-large N=24）。每层包含两个子层：</p>
+
+    <ol>
+        <li><strong>多头自注意力机制（Multi-Head Self-Attention）</strong>：输入序列作为Q、K、V，计算自注意力，捕捉序列内部依赖。</li>
+        <li><strong>前馈神经网络（Position-wise Feed-Forward Network, FFN）</strong>：对注意力输出进行逐位置（Position-wise）的非线性变换。</li>
+    </ol>
+
+    <p>每个子层后都有<strong>残差连接（Residual Connection）</strong>和<strong>层归一化（Layer Normalization）</strong>：</p>
+
+    <div class="formula">
+        Output = LayerNorm(x + Sublayer(x))
+    </div>
+
+    <p>残差连接缓解梯度消失，使深层网络（数十层甚至上百层）可训练；层归一化稳定每层的输入分布，加速收敛。</p>
+
+    <p><strong>前馈网络（FFN）</strong>：虽然称为"前馈"，但实际上是两个线性变换夹一个ReLU激活（或GELU，在现代模型中更常见）：</p>
+
+    <div class="formula">
+        FFN(x) = max(0, x<strong>W</strong><sub>1</sub> + <strong>b</strong><sub>1</sub>)<strong>W</strong><sub>2</sub>
+        + <strong>b</strong><sub>2</sub>
+    </div>
+
+    <p>中间维度d<sub>ff</sub>通常设为4×d<sub>model</sub>（如d<sub>model</sub>=512时d<sub>ff</sub>=2048），先升维再降维。FFN对每个位置独立作用（无位置间交互），提供非线性变换能力，增加模型容量。研究表明，FFN占据了Transformer大部分参数（约2/3），近期有研究尝试用MoE（混合专家）替代
+        dense FFN以提高效率。</p>
+
+    <h4>归一化层的演进：从LayerNorm到RMSNorm</h4>
+
+    <p>原始Transformer使用Post-LayerNorm（残差连接后归一化），但深层模型训练不稳定。Pre-LayerNorm（先归一化再经过子层，最后残差连接）在现代大模型（如GPT-3、LLaMA）中更常见，训练更稳定，可以使用更大的学习率。
+    </p>
+
+    <p><strong>RMSNorm（Root Mean Square Layer
+            Normalization）</strong>：去除LayerNorm的均值偏移（centering），只保留缩放（scaling）。计算更简单（无需计算均值），且在实验中表现出与LayerNorm相当甚至更好的性能。LLaMA、T5等模型采用RMSNorm。
+    </p>
+
+    <div class="formula">
+        RMSNorm(x) = x / √(mean(x²) + ε) · γ
+    </div>
+
+    <p>此外，还有DeepNorm（用于深层Transformer，如1000层）和SandwichNorm等变体，专门解决超深网络的训练稳定性问题。</p>
+
+    <h3>8.2.3 解码器（Decoder）结构</h3>
+
+    <p>Transformer解码器同样由N个相同层堆叠，每层包含三个子层：</p>
+
+    <ol>
+        <li><strong>掩码多头自注意力（Masked Multi-Head Self-Attention）</strong>：与编码器类似，但使用因果掩码（Causal
+            Masking），确保位置i只能关注j≤i的位置，保持自回归特性。</li>
+        <li><strong>编码器-解码器注意力（Encoder-Decoder
+                Attention）</strong>：Q来自前一个解码器子层的输出，K和V来自编码器的最终输出。这使得解码器在生成每个词时都能"回看"源序列的所有位置，实现Seq2Seq的注意力对齐。</li>
+        <li><strong>前馈神经网络</strong>：同编码器。</li>
+    </ol>
+
+    <p>同样，每个子层后都有残差连接和层归一化。</p>
+
+    <h3>8.2.4 整体架构与输出层</h3>
+
+    <p>完整的Transformer工作流程（以机器翻译为例）：</p>
+
+    <ol>
+        <li><strong>输入嵌入（Input Embedding）</strong>：源语言词ID映射为d<sub>model</sub>维向量，加上位置编码。</li>
+        <li><strong>编码器处理</strong>：经过N层编码器，得到上下文感知的源序列表示<strong>C</strong>。</li>
+        <li><strong>解码器生成</strong>：初始时，解码器输入只有开始标记（&lt;BOS&gt;），逐步生成目标词。每一步：
+            <ul>
+                <li>已生成的目标词序列经嵌入和位置编码输入解码器。</li>
+                <li>掩码自注意力处理目标序列。</li>
+                <li>编码器-解码器注意力关注源序列表示<strong>C</strong>。</li>
+                <li>FFN处理，输出经线性层投影到词汇表大小，Softmax得到下一个词的概率分布。</li>
+                <li>采样（贪心或Beam Search）得到下一个词，拼接到输入，重复直到生成结束标记（&lt;EOS&gt;）。</li>
+            </ul>
+        </li>
+    </ol>
+
+    <p>在预训练语言模型时代，编码器-解码器架构（如T5、BART）用于理解和生成都需要强的任务（如摘要、翻译）；仅编码器架构（如BERT）用于理解任务（分类、NER）；仅解码器架构（如GPT）用于生成任务（文本续写、对话）。</p>
+
+    <h2>8.3 BERT、DeepSeek与GPT系列模型解析</h2>
+
+    <p>基于Transformer的预训练语言模型（Pre-trained Language Models, PLMs）遵循"预训练+微调"（Pre-training and
+        Fine-tuning）范式：在大规模无标注文本上预训练（学习语言知识和世界知识），在下游任务上微调（适应特定任务）。不同模型家族采用了不同的预训练目标和架构选择。</p>
+
+    <h3>8.3.1 BERT：双向编码器表示</h3>
+
+    <p>BERT（Bidirectional Encoder Representations from Transformers, Google, 2018）采用仅编码器架构（Transformer
+        Encoder），通过<strong>掩码语言模型（Masked Language Model, MLM）</strong>和<strong>下一句预测（Next Sentence Prediction,
+            NSP）</strong>进行预训练，学习深度的双向上下文表示。</p>
+
+    <p><strong>MLM预训练</strong>：随机遮蔽（Mask）输入序列中15%的词元（Token）：其中80%替换为[MASK]标记，10%替换为随机词，10%保持不变。模型需预测被遮蔽的原始词。这迫使模型基于双向上下文（被遮蔽词的左右两侧）进行预测，而非像GPT那样仅依赖左侧上下文。
+    </p>
+
+    <p><strong>NSP预训练</strong>：输入两个句子A和B，模型判断B是否是A的下一句（50%正确，50%随机采样）。学习句子级关系，对问答、推理任务重要。（后续研究发现NSP作用有限，RoBERTa等改进版去除了NSP）。
+    </p>
+
+    <p><strong>输入表示</strong>：WordPiece分词（30000词表） + 位置嵌入 + 段落嵌入（区分句子A和B）。特殊标记：[CLS]用于分类任务，[SEP]用于分隔句子，[MASK]用于遮蔽。</p>
+
+    <p><strong>模型变体</strong>：</p>
+
+    <ul>
+        <li><strong>BERT-base</strong>：12层，768维，12头，参数量1.1亿。</li>
+        <li><strong>BERT-large</strong>：24层，1024维，16头，参数量3.4亿。</li>
+    </ul>
+
+    <p><strong>微调（Fine-tuning）</strong>：对于分类任务，取[CLS]标记的最终隐藏状态，加Softmax分类器；对于序列标注（如NER），每个词元的隐藏状态输入分类层；对于问答（SQuAD），学习起始和结束位置指针。
+    </p>
+
+    <p><strong>BERT的变体与改进</strong>：</p>
+
+    <ul>
+        <li><strong>RoBERTa</strong>：更优的训练策略（更大批次、更长训练、动态掩码、去除NSP、使用更大语料）。</li>
+        <li><strong>ALBERT</strong>：参数共享和分解嵌入层，大幅减少参数量（18M vs 108M），训练更快。</li>
+        <li><strong>DistilBERT</strong>：知识蒸馏，保留BERT 97%能力，模型大小减半，推理速度提升60%。</li>
+        <li><strong>SpanBERT</strong>：遮蔽连续片段（Span）而非单Token，更适合问答和指代消解。</li>
+    </ul>
+
+    <h3>8.3.2 GPT系列：自回归语言建模</h3>
+
+    <p>GPT（Generative Pre-training）系列由OpenAI开发，采用仅解码器架构（Transformer Decoder），通过<strong>自回归语言建模（Autoregressive Language
+            Modeling）</strong>进行预训练：给定上下文，预测下一个词。这种Causal LM（因果语言模型）目标使GPT天然适合文本生成任务。</p>
+
+    <p><strong>GPT-1（2018）</strong>：12层Transformer Decoder，使用BooksCorpus数据集（800M词）预训练。确立了"生成式预训练+判别式微调"的范式。</p>
+
+    <p><strong>GPT-2（2019）</strong>：扩大规模（1.5B参数，WebText数据集40GB文本），发现零样本（Zero-Shot）能力——无需微调即可在下游任务上表现良好。引发对大规模语言模型潜在滥用的伦理讨论。
+    </p>
+
+    <p><strong>GPT-3（2020）</strong>：规模爆炸式增长（175B参数，300B Tokens训练数据），展现出<strong>少样本学习（Few-Shot
+            Learning）</strong>和<strong>涌现能力（Emergent Abilities）</strong>——通过In-Context
+        Learning（在提示中给出示例）即可适应新任务。能力包括：文本生成、代码生成、数学推理、风格迁移等。</p>
+
+    <p><strong>GPT-4（2023）</strong>：多模态能力（接受图像和文本输入），更强的推理能力，支持更长上下文（32K Tokens）。技术细节未公开，推测采用MoE（混合专家）架构。</p>
+
+    <p><strong>技术特点</strong>：使用LayerNorm前置（Pre-LayerNorm）替代原始的Post-LayerNorm，训练更稳定；使用旋转位置编码（RoPE）或ALiBi支持更长上下文；使用SwiGLU激活函数替代ReLU。
+    </p>
+
+    <h3>8.3.3 DeepSeek：国产大模型的技术突破</h3>
+
+    <p>DeepSeek（深度求索）是中国AI公司深度求索开发的大语言模型系列，以<strong>DeepSeek-V2</strong>和<strong>DeepSeek-V3</strong>为代表，在架构创新和训练效率上取得显著突破，成为开源大模型的重要力量。
+    </p>
+
+    <p><strong>DeepSeek-V2的核心创新</strong>：</p>
+
+    <ol>
+        <li><strong>MLA（Multi-head Latent Attention，多头潜在注意力）</strong>：传统MHA在推理时Key和Value的缓存（KV
+            Cache）占用大量内存，限制长上下文处理。MLA通过低秩压缩（Low-Rank Compression）将Key和Value压缩为潜在向量（Latent
+            Vectors），大幅减少缓存量（约93%），同时保持性能。这是DeepSeek-V2实现高效长上下文处理的关键。</li>
+
+        <li><strong>MoE架构（Mixture-of-Experts）</strong>：采用稀疏激活的混合专家架构，总参数量巨大（如236B），但每次前向传播仅激活部分专家（如21B），实现高效推理。DeepSeek-V2引入了<strong>共享专家隔离（Shared
+                Expert Isolation）</strong>和<strong>负载均衡损失（Load Balancing Loss）</strong>，解决MoE的训练不稳定和专家利用率不均问题。</li>
+
+        <li><strong>FP8训练</strong>：首次在大规模模型训练中成功应用FP8（8位浮点数）精度，大幅降低训练时的显存占用和计算开销，同时通过精细的量化策略（如分块量化）保持训练稳定性。</li>
+    </ol>
+
+    <p><strong>DeepSeek-V3的进一步升级</strong>：</p>
+
+    <ul>
+        <li><strong>无辅助损失的负载均衡策略（Auxiliary-Loss-Free Load
+                Balancing）</strong>：传统MoE需要辅助损失来平衡各专家的负载，这可能损害模型性能。DeepSeek-V3引入无需辅助损失的负载均衡方法，通过动态调整路由偏置（Routing
+            Bias）实现自然均衡。</li>
+        <li><strong>多Token预测（Multi-Token Prediction, MTP）</strong>：每次预测多个未来Token（如预测接下来的2个Token），提高训练信号密度和推理速度。</li>
+        <li><strong>超大规模MoE</strong>：总参数量达671B，每次激活37B，在保持推理成本可控的同时显著提升模型容量。</li>
+    </ul>
+
+    <p><strong>训练效率</strong>：DeepSeek-V3的训练成本约557.6万美元（按H800
+        GPU小时计算），远低于同等规模的GPT-4或Claude-3.5（估算数亿美元），展示了极致的工程优化（数据效率、算法效率、硬件利用率）。</p>
+
+    <h3>8.3.4 其他重要模型架构</h3>
+
+    <p><strong>T5（Text-to-Text Transfer Transformer, Google）</strong>：将所有NLP任务统一为文本到文本的格式（如翻译："Translate English to
+        German: ..."），使用标准的Encoder-Decoder架构。这种统一范式简化了多任务学习和迁移学习。</p>
+
+    <p><strong>BART（Bidirectional and Auto-Regressive Transformers,
+            Meta）</strong>：结合BERT的双向编码器和GPT的自回归解码器，通过降噪目标（如文本填充、句子置换）预训练，在生成任务（摘要、翻译）上表现优异。</p>
+
+    <p><strong>LLaMA（Large Language Model Meta
+            AI）</strong>：Meta开源的基础模型系列，采用RMSNorm、SwiGLU、RoPE等优化，以开源、可复现、高效著称，催生了大量开源微调版本（Alpaca、Vicuna等）。</p>
+
+    <h2>8.4 大模型微调与实践</h2>
+
+    <p>大规模预训练语言模型（参数从数亿到数千亿）展现出强大的通用能力，但在特定下游任务上，仍需要通过微调（Fine-Tuning）进行适配。然而，全参数微调（Full
+        Fine-Tuning）大模型计算成本极高（需存储所有参数的梯度和优化器状态，如175B模型需约1TB显存），且可能破坏预训练学到的通用知识（灾难性遗忘）。<strong>参数高效微调（Parameter-Efficient
+            Fine-Tuning, PEFT）</strong>技术应运而生，只微调少量参数（<1%）即可达到接近全参数微调的效果。< /p>
+
+            <h3>8.4.1 提示工程（Prompt Engineering）与上下文学习</h3>
+
+            <p>在微调之前，最简单的适配方法是<strong>提示工程</strong>：设计输入提示（Prompt）引导模型产生期望的输出。GPT-3展示的<strong>In-Context
+                    Learning（ICL）</strong>能力允许模型通过提示中的少量示例（Few-Shot）或指令（Zero-Shot）理解任务，无需更新参数。</p>
+
+            <p><strong>提示设计策略</strong>：</p>
+
+            <ul>
+                <li><strong>零样本（Zero-Shot）</strong>：直接描述任务，如"将以下英文翻译成中文：Hello world"。</li>
+                <li><strong>少样本（Few-Shot）</strong>：提供几个输入-输出示例，如"English: Hello → Chinese: 你好；English: World → Chinese:
+                    世界；English: Transformer → Chinese: __"。</li>
+                <li><strong>思维链（Chain-of-Thought,
+                        CoT）</strong>：在示例中包含推理过程，引导模型逐步思考，显著提升数学和逻辑推理能力。如"问题：小明有5个苹果，给了小红2个，还剩几个？答案：小明开始有5个，给出去2个，5-2=3，所以剩下3个。"
+                </li>
+            </ul>
+
+            <p><strong>指令微调（Instruction Tuning）</strong>：在混合了多种任务指令的数据集上微调（如FLAN、Alpaca数据集），使模型学会遵循指令而非单纯续写文本，提升零样本泛化能力。
+            </p>
+
+            <h3>8.4.2 LoRA与QLoRA：低秩适配</h3>
+
+            <p><strong>LoRA（Low-Rank Adaptation,
+                    2021）</strong>：核心假设是模型在微调时的参数更新是低秩的（Low-Rank）。冻结预训练权重<strong>W</strong>₀，引入低秩矩阵<strong>A</strong>（d×r）和<strong>B</strong>（r×k），其中r远小于d和k（如r=8,16）：
+            </p>
+
+            <div class="formula">
+                <strong>W</strong> = <strong>W</strong>₀ + <strong>BA</strong>
+            </div>
+
+            <p>前向传播时h = <strong>W</strong>₀x +
+                <strong>BA</strong>x。只训练<strong>A</strong>和<strong>B</strong>，参数量从d×k减少到r×(d+k)。LoRA通常应用于注意力层的投影矩阵（W<sub>q</sub>,
+                W<sub>k</sub>, W<sub>v</sub>, W<sub>o</sub>）和FFN层。</p>
+
+            <p>LoRA的优势：大幅减少可训练参数（如175B模型的0.1%），降低显存需求；训练速度快；可合并权重（推理时无额外延迟）；可针对不同任务训练不同的LoRA模块，灵活切换。</p>
+
+            <p><strong>QLoRA（Quantized LoRA, 2023）</strong>：进一步降低显存需求，将预训练权重量化到4位（NF4，Normal Float 4），使用双量化（Double
+                Quantization）和分页优化器（Paged Optimizer），使得在单张消费级GPU（如24GB显存）上微调65B参数模型成为可能。</p>
+
+            <h3>8.4.3 前缀微调与适配器</h3>
+
+            <p><strong>Prefix Tuning（前缀微调）</strong>：在输入序列前添加可训练的虚拟Token（Prefix），只优化这些Prefix的嵌入，冻结其他参数。适用于生成任务。</p>
+
+            <p><strong>Adapter</strong>：在Transformer的每个子层后插入小型的瓶颈全连接层（降维-非线性-升维），只训练这些Adapter层。Adapter-BERT在GLUE上达到接近全参数微调的性能，每个任务只增加约3%参数。
+            </p>
+
+            <p><strong>Prompt Tuning（提示微调）</strong>：与Prefix Tuning类似，但在输入层添加可训练的软提示（Soft Prompts，连续向量），而非离散Token。</p>
+
+            <h3>8.4.4 人类反馈强化学习（RLHF）</h3>
+
+            <p>为使大模型行为符合人类价值观和偏好（有用性、诚实性、无害性），OpenAI提出RLHF（Reinforcement Learning from Human
+                Feedback），成为ChatGPT、Claude等对话模型的关键技术。</p>
+
+            <p><strong>RLHF三阶段</strong>：</p>
+
+            <ol>
+                <li><strong>监督微调（SFT）</strong>：在高质量的人类标注对话数据上微调预训练模型，学习基本对话格式。</li>
+                <li><strong>奖励模型训练（Reward Model, RM）</strong>：对同一提示的多个模型输出，人工标注偏好排序（A比B好）。训练奖励模型预测人类偏好分数。</li>
+                <li><strong>强化学习优化（PPO）</strong>：使用PPO（Proximal Policy
+                    Optimization）算法，以SFT模型为策略，奖励模型为奖励函数，优化模型生成策略。加入KL散度惩罚防止模型偏离太远。</li>
+            </ol>
+
+            <p>替代方法<strong>DPO（Direct Preference Optimization）</strong>：直接用偏好数据优化策略，无需显式训练奖励模型，更稳定高效。</p>
+
+            <h2>8.5 大模型推理优化与部署</h2>
+
+            <p>随着大语言模型规模的指数级增长，推理阶段的计算效率和内存管理成为关键挑战。即使是推理（前向传播），千亿参数模型在单卡上也难以容纳，且生成速度缓慢。本节介绍大模型推理的核心优化技术。</p>
+
+            <h3>8.5.1 KV Cache机制与内存管理</h3>
+
+            <p>在自回归生成过程中，为避免重复计算，Transformer使用<strong>KV
+                    Cache（键值缓存）</strong>技术。生成第t个token时，需要计算第t个token与所有历史token（1到t-1）的注意力。由于历史token的Key和Value在之前的步骤中已经计算过，可以将其缓存起来，避免重复计算。
+            </p>
+
+            <p>然而，KV Cache的内存占用随序列长度线性增长。对于层数为L、注意力头数为h、每个头的维度为d<sub>h</sub>、批次大小为b、序列长度为s的模型，KV Cache需要的显存为：</p>
+
+            <div class="formula">
+                Memory = 2 × b × s × L × h × d<sub>h</sub> × sizeof(dtype)
+            </div>
+
+            <p>对于LLaMA-65B（L=80, h=64, d<sub>h</sub>=128），batch_size=1，序列长度4096，FP16精度下，KV
+                Cache约需80GB显存，远超模型权重本身的130GB（FP16）。这限制了长上下文处理能力和并发批次大小。</p>
+
+            <p>优化策略包括：</p>
+
+            <ul>
+                <li><strong>多查询注意力（Multi-Query Attention, MQA）</strong>：让多个头共享同一组Key和Value，将缓存量减少h倍。</li>
+                <li><strong>分组查询注意力（Grouped-Query Attention,
+                        GQA）</strong>：折中方案，将h个头分为g组，每组共享KV，缓存减少h/g倍。LLaMA-2和DeepSeek采用GQA。</li>
+                <li><strong>PageAttention（vLLM）</strong>：借鉴操作系统的虚拟内存和分页机制，将KV
+                    Cache划分为固定大小的块（Block），按需分配，避免为每个序列预分配最大长度内存，显著减少内存碎片。</li>
+            </ul>
+
+            <h3>8.5.2 量化推理与压缩</h3>
+
+            <p>模型量化（Quantization）将FP32/FP16权重压缩到INT8、INT4甚至更低精度，减少显存占用并加速计算（整数运算比浮点快）。</p>
+
+            <p><strong>训练后量化（PTQ）</strong>：在模型训练完成后进行量化，无需重新训练。常用方法包括：
+                - <strong>LLM.int8()</strong>：对离群值（Outliers）保持FP16，其余用INT8。
+                - <strong>AWQ（Activation-aware Weight Quantization）</strong>：根据激活值幅度保护重要权重通道，实现4位量化高精度。
+                - <strong>GPTQ</strong>：基于二阶信息的逐层量化，将权重量化到3-4位。
+            </p>
+
+            <p><strong>量化感知训练（QAT）</strong>：在训练过程中模拟低精度计算，使模型适应量化误差，通常比PTQ精度更高但成本也更高。</p>
+
+            <h3>8.5.3 投机采样与并行解码</h3>
+
+            <p><strong>投机采样（Speculative Decoding）</strong>：使用小型的草稿模型（Draft Model，如7B）快速生成多个候选token，再由大型目标模型（Target
+                Model，如70B）并行验证。由于草稿模型生成速度快，且大模型验证是并行的（一次前向验证多个token），整体速度可提升2-3倍，且保持输出分布不变（无损加速）。</p>
+
+            <p><strong>前瞻解码（Lookahead Decoding）</strong>：不依赖草稿模型，通过维护并行的n-gram池和雅可比迭代（Jacobi
+                Iteration）方法，在单模型内实现类似投机采样的效果。</p>
+
+            <h2>8.6 多模态Transformer与视觉基础模型</h2>
+
+            <p>Transformer架构不仅革新了NLP，也在计算机视觉和多模态领域取得主导地位。</p>
+
+            <h3>8.6.1 Vision Transformer（ViT）</h3>
+
+            <p>ViT将图像分割为固定大小的Patches（如16×16像素），将每个Patch视为一个"词元"，通过线性投影得到嵌入向量，加上位置编码后输入标准Transformer
+                Encoder。ViT在大规模数据集（如JFT-300M）上预训练后，性能超越卷积神经网络（CNN）。</p>
+
+            <p>后续改进包括Swin Transformer（层次化窗口注意力，引入局部性和平移不变性）、DeiT（知识蒸馏训练数据高效的ViT）等。</p>
+
+            <h3>8.6.2 视觉-语言基础模型</h3>
+
+            <p><strong>CLIP（Contrastive Language-Image
+                    Pre-training）</strong>：使用对比学习，将图像和文本映射到同一嵌入空间。通过大规模图像-文本对（4亿对）训练，CLIP展现出强大的零样本图像分类能力和跨模态检索能力。</p>
+
+            <p><strong>BLIP/BLIP-2</strong>：统一理解与生成，引入Captioning and Filtering（CapFilt）策略提升数据质量。BLIP-2使用轻量级的Querying
+                Transformer（Q-Former）作为视觉-语言桥梁，连接冻结的图像编码器和LLM。</p>
+
+            <p><strong>LLaVA、MiniGPT-4</strong>：将ViT与LLaMA等开源LLM连接，通过投影层对齐视觉特征和语言空间，实现多模态对话。</p>
+
+            <h2>项目实践8：基于Transformer的文本分类系统</h2>
+
+            <p>本项目将使用Hugging Face Transformers库，基于BERT实现一个高精度的中文新闻文本分类系统，涵盖数据预处理、模型微调、评估和部署的全流程。</p>
+
+            <h3>任务一：环境准备与数据预处理</h3>
+
+            <pre>
+# 安装依赖
+# pip install transformers datasets torch scikit-learn accelerate
+
+import torch
+from datasets import load_dataset, Dataset
+from transformers import (
+    BertTokenizer, 
+    BertForSequenceClassification,
+    TrainingArguments,
+    Trainer,
+    DataCollatorWithPadding,
+    EarlyStoppingCallback
+)
+import numpy as np
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support
+
+# 加载中文BERT分词器
+model_name = "bert-base-chinese"
+tokenizer = BertTokenizer.from_pretrained(model_name)
+
+# 假设使用THUCNews数据集（10类中文新闻）
+# 数据格式：{"text": "新闻内容...", "label": 0-9}
+# 标签映射：0-体育, 1-财经, 2-房产, 3-教育, 4-科技, 5-时尚, 6-时政, 7-游戏, 8-娱乐, 9-家居
+
+# 加载数据（示例使用本地CSV）
+# dataset = load_dataset("csv", data_files={"train": "train.csv", "test": "test.csv"})
+
+# 数据预处理函数
+def preprocess_function(examples):
+    # 截断和填充
+    return tokenizer(
+        examples["text"],
+        truncation=True,
+        max_length=512,
+        padding=False  # 动态填充由DataCollator处理
+    )
+
+# 应用预处理
+# tokenized_datasets = dataset.map(preprocess_function, batched=True)
+</pre>
+
+            <h3>任务二：模型构建与训练配置</h3>
+
+            <pre>
+# 加载预训练BERT，添加分类头（num_labels=10）
+model = BertForSequenceClassification.from_pretrained(
+    model_name,
+    num_labels=10,
+    hidden_dropout_prob=0.1,
+    attention_probs_dropout_prob=0.1
+)
+
+# 计算指标
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    predictions = np.argmax(logits, axis=-1)
+    
+    precision, recall, f1, _ = precision_recall_fscore_support(
+        labels, predictions, average='weighted'
+    )
+    acc = accuracy_score(labels, predictions)
+    
+    return {
+        'accuracy': acc,
+        'f1': f1,
+        'precision': precision,
+        'recall': recall
+    }
+
+# 训练参数
+training_args = TrainingArguments(
+    output_dir="./results",
+    learning_rate=2e-5,
+    per_device_train_batch_size=16,
+    per_device_eval_batch_size=32,
+    num_train_epochs=3,
+    weight_decay=0.01,
+    evaluation_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    metric_for_best_model="f1",
+    warmup_ratio=0.1,
+    logging_dir="./logs",
+    logging_steps=100,
+    fp16=True,  # 混合精度训练加速
+    gradient_accumulation_steps=2,  # 梯度累积，等效batch_size=32
+)
+
+# 数据整理器（动态填充）
+data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
+
+# 初始化Trainer
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=tokenized_datasets["train"],
+    eval_dataset=tokenized_datasets["test"],
+    tokenizer=tokenizer,
+    data_collator=data_collator,
+    compute_metrics=compute_metrics,
+    callbacks=[EarlyStoppingCallback(early_stopping_patience=2)]  # 早停
+)
+</pre>
+
+            <h3>任务三：使用LoRA进行参数高效微调</h3>
+
+            <pre>
+# 使用PEFT库进行LoRA微调
+# pip install peft
+
+from peft import LoraConfig, get_peft_model, TaskType
+
+# 配置LoRA
+peft_config = LoraConfig(
+    task_type=TaskType.SEQ_CLS,  # 序列分类任务
+    inference_mode=False,
+    r=16,  # 低秩维度
+    lora_alpha=32,  # 缩放参数
+    lora_dropout=0.1,
+    target_modules=["query", "key", "value", "dense"]  # 应用于哪些层
+)
+
+# 将LoRA应用于模型
+model = get_peft_model(model, peft_config)
+model.print_trainable_parameters()  # 查看可训练参数量（应<1%）
+
+# 使用相同的Trainer训练，但只需保存LoRA权重
+trainer.train()
+
+# 保存LoRA适配器
+model.save_pretrained("./lora_adapter")
+</pre>
+
+            <h3>任务四：模型推理与部署</h3>
+
+            <pre>
+# 推理阶段加载模型
+from transformers import pipeline
+
+# 方式1：使用Pipeline（简单）
+classifier = pipeline(
+    "text-classification",
+    model=model,
+    tokenizer=tokenizer,
+    device=0 if torch.cuda.is_available() else -1
+)
+
+result = classifier("体育新闻：中国足球队在世界杯预选赛中获胜...")
+print(result)  # [{'label': 'LABEL_0', 'score': 0.98}]
+
+# 方式2：手动推理（批量）
+def predict(texts):
+    inputs = tokenizer(
+        texts, 
+        padding=True, 
+        truncation=True, 
+        max_length=512, 
+        return_tensors="pt"
+    ).to(model.device)
+    
+    with torch.no_grad():
+        outputs = model(**inputs)
+        predictions = torch.argmax(outputs.logits, dim=-1)
+    
+    return predictions.cpu().numpy()
+
+# ONNX导出加速
+# pip install optimum[onnxruntime]
+from optimum.onnxruntime import ORTModelForSequenceClassification
+
+model.save_pretrained("./onnx_export")
+# 使用optimum-cli转换或代码导出
+</pre>
+
+            <div class="exercise">
+                <div class="exercise-title">模块八综合练习</div>
+
+                <div class="question">
+                    <div class="question-title">一、理论分析（40分）</div>
+                    <ol>
+                        <li>比较BERT的MLM目标和GPT的Causal LM目标。为什么BERT不适合直接用于文本生成任务？如果将BERT用于生成，可能需要哪些改造？</li>
+                        <li>分析多头注意力机制中"多头"的作用。如果减少头数（如从12减到6）或增加头数（如到24），会对模型性能和能力产生什么影响？</li>
+                        <li>DeepSeek-V2采用的MLA（多头潜在注意力）通过低秩压缩KV Cache。解释为什么KV Cache在推理时会成为瓶颈？MLA的低秩压缩如何在不显著损失性能的情况下减少缓存？
+                        </li>
+                        <li>比较LoRA和Prefix Tuning的异同。在什么场景下你会选择LoRA而非Prefix Tuning？QLoRA的4位量化和双量化是如何节省显存的？</li>
+                    </ol>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">二、编程实践（60分）</div>
+                    <p>选择以下任务之一完成：</p>
+                    <ol>
+                        <li><strong>自注意力机制从零实现</strong>：不调用PyTorch的MultiheadAttention，使用纯Tensor操作实现Scaled Dot-Product
+                            Attention和Multi-Head Attention。验证其与PyTorch官方实现输出的一致性（误差<1e-6），并在一个小型翻译任务上测试。< /li>
+                        <li><strong>多任务微调</strong>：使用BERT或RoBERTa，同时在三个中文NLP任务（如情感分类、命名实体识别、语义匹配）上进行多任务学习（Multi-Task
+                            Learning），设计共享层和任务特定层，比较多任务与单任务微调的性能差异。</li>
+                        <li><strong>大模型高效推理</strong>：使用vLLM或Text Generation
+                            Inference（TGI）框架部署一个开源大模型（如Qwen、ChatGLM或DeepSeek），实现连续批处理（Continuous
+                            Batching）和PagedAttention，测试在不同输入长度下的吞吐量（Tokens/秒），并与Hugging Face原生推理对比。</li>
+                    </ol>
+                    <p>要求：提交完整代码、实验结果、性能分析报告（包括显存占用和推理延迟）。</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>本章小结</strong></p>
+                <p>Transformer架构通过自注意力机制彻底改变了深度学习的格局，使模型能够并行处理序列并捕捉长距离依赖。从BERT的双向编码到GPT的自回归生成，从T5的统一框架到DeepSeek的MoE与MLA创新，基于Transformer的大语言模型展现出强大的通用智能潜力。
+                </p>
+                <p>参数高效微调技术（LoRA、QLoRA）和RLHF对齐技术，使得在资源受限环境下定制大模型成为可能，并确保模型行为符合人类价值观。随着模型规模继续增长（万亿参数级）和架构持续优化（如线性注意力、状态空间模型SSM的探索），Transformer及其变体将继续引领AI发展的浪潮，向通用人工智能迈进。
+                </p>
+            </div>
+
+            <div
+                style="page-break-before: always; text-align: center; padding-top: 10cm; font-size: 14pt; line-height: 2;">
+                <p><strong>模块八 完</strong></p>
+            </div>
+
+            <button class="download-btn" onclick="downloadDocx()">下载为Word文档</button>
+
+            <script>
+                function downloadDocx() {
+                    var blob = new Blob([document.documentElement.outerHTML], {
+                        type: 'application/msword'
+                    });
+                    saveAs(blob, '模块八_Transformer与注意力机制.doc');
+                }
+            </script>
+
+</body>
+
+</html>

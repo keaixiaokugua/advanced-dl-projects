@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级人工智能与深度学习项目化教程 - 模块四至模块十（进阶与拓展篇）</title>
+    <style>
+        @page {
+            size: 21cm 29.7cm;
+            margin: 2.54cm 3.17cm 2.54cm 3.17cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SimSun", "宋体", serif;
+            font-size: 12pt;
+            line-height: 1.8;
+            color: #000;
+            width: 16cm;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 24pt 0 12pt 0;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12pt;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 18pt 0 6pt 0;
+            border-left: 4px solid #000;
+            padding-left: 12pt;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        p {
+            text-indent: 2em;
+            margin-bottom: 6pt;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .no-indent {
+            text-indent: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12pt 0;
+            border: 1px solid #000;
+            font-size: 10.5pt;
+        }
+
+        th {
+            background: #e6e6e6;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #000;
+            padding: 6pt;
+        }
+
+        td {
+            border: 1px solid #000;
+            padding: 6pt;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        pre {
+            font-family: "Courier New", monospace;
+            font-size: 10pt;
+            background: #f2f2f2;
+            border-left: 3px solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            text-indent: 0;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        code {
+            font-family: "Courier New", monospace;
+            background: #f2f2f2;
+            padding: 1pt 3pt;
+            font-size: 10pt;
+        }
+
+        .highlight-box {
+            border: 1px solid #000;
+            padding: 10pt;
+            margin: 12pt 0;
+            background: #f9f9f9;
+            text-indent: 0;
+        }
+
+        .highlight-box p {
+            text-indent: 0;
+            margin-bottom: 4pt;
+        }
+
+        .case-box {
+            border-left: 3pt solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            background: #fafafa;
+            text-indent: 0;
+        }
+
+        .case-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        .formula {
+            text-align: center;
+            margin: 12pt 0;
+            font-style: italic;
+            text-indent: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        ul,
+        ol {
+            margin: 6pt 0 6pt 24pt;
+            padding-left: 24pt;
+        }
+
+        li {
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        dl {
+            margin: 8pt 0;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 6pt;
+            margin-bottom: 2pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        dd {
+            margin-left: 24pt;
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        .exercise {
+            border: 1px solid #000;
+            padding: 12pt;
+            margin: 18pt 0;
+            background: #f9f9f9;
+            page-break-inside: avoid;
+        }
+
+        .exercise-title {
+            font-weight: bold;
+            font-size: 14pt;
+            margin-bottom: 8pt;
+            text-align: center;
+            font-family: "SimHei", "黑体";
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4pt;
+        }
+
+        .question {
+            margin-bottom: 10pt;
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+        }
+
+        .tip-box {
+            border: 1px solid #0066cc;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #e6f2ff;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .warning-box {
+            border: 1px solid #cc0000;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #ffe4e1;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0066cc;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14pt;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            background: #0052a3;
+        }
+
+        .module-divider {
+            page-break-before: always;
+            border-top: 3px double #000;
+            margin: 30pt 0;
+            padding-top: 20pt;
+            text-align: center;
+            font-size: 18pt;
+            font-weight: bold;
+            font-family: "SimHei", "黑体";
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-left: 3px solid #666;
+            padding: 10pt;
+            margin: 10pt 0;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 9.5pt;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            text-indent: 0;
+        }
+    </style>
+    <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+</head>
+
+<body>
+
+    <button class="download-btn" onclick="exportToDocx()">下载为Word文档</button>
+
+    <div id="content-to-export">
+
+        <h1>模块四 深度学习范式与工具链</h1>
+
+        <p>本模块标志着从传统机器学习向现代深度学习的范式转换。与模块二、三奠定的基础不同，模块四将带领读者进入深度学习的工程化实践层面：不仅理解卷积神经网络、循环神经网络、生成对抗网络等架构的演进逻辑，更要掌握PyTorch、TensorFlow等主流框架的设计哲学与核心机制，同时关注昇思MindSpore、飞桨PaddlePaddle等国产框架的技术特色与适配场景。通过本模块学习，读者将建立完整的深度学习技术栈认知，具备在多框架间进行技术选型和迁移的能力，为后续计算机视觉、自然语言处理等专项模块奠定坚实的工程基础。
+        </p>
+
+        <div class="highlight-box">
+            <p><strong>模块学习目标：</strong></p>
+            <ol>
+                <li>理解从感知机到深度神经网络的范式演进脉络，掌握CNN、RNN、GAN等架构的核心创新点</li>
+                <li>深入理解静态图与动态图的计算图机制差异，掌握自动微分系统的实现原理</li>
+                <li>熟练掌握PyTorch的张量操作、自动微分、模块化设计（nn.Module）及训练流水线构建</li>
+                <li>掌握TensorFlow生态体系（Keras高层API、TFX生产流水线、TF Serving服务部署）</li>
+                <li>了解国产深度学习框架的技术特点、软硬件协同优化策略及行业适配方案</li>
+                <li>理解AI算力体系（CPU/GPU/TPU/NPU）的架构差异，掌握混合精度训练与分布式训练基础</li>
+                <li>完成跨框架对比实验，具备在实际项目中进行框架选型和模型迁移的能力</li>
+            </ol>
+        </div>
+
+        <h2>4.1 深度学习的范式演进：从感知机到大模型</h2>
+
+        <p>深度学习的演进史是一部关于"表示学习"（Representation Learning）的革命史。从 Rosenblatt 的感知机（1958）到 Hinton 的深度置信网络（2006），再到 Krizhevsky
+            的 AlexNet（2012）和 Brown 的
+            GPT-4（2023），每一次范式的跃迁都伴随着对"如何自动学习数据分层表示"这一核心问题的突破性回答。本节将系统梳理深度学习架构的演进脉络，理解不同网络结构背后的生物启发、数学原理与工程创新。</p>
+
+        <h3>4.1.1 从生物神经元到人工神经网络：历史脉络与关键转折</h3>
+
+        <p>深度学习的起源可追溯至对生物神经系统的计算建模。1943年，McCulloch 和 Pitts 提出了首个神经元数学模型（M-P
+            模型），证明通过逻辑门组合可以模拟任何计算函数，奠定了神经网络的理论基础。1958年，Rosenblatt 发明感知机（Perceptron），引入权重自适应机制，能够通过迭代调整实现二分类任务学习。然而，1969年
+            Minsky 和 Papert 在《Perceptrons》中证明单层感知机无法解决非线性可分问题（如异或 XOR 问题），导致神经网络研究进入第一次寒冬。</p>
+
+        <p>1986年，Rumelhart、Hinton 和 Williams
+            提出反向传播算法（Backpropagation），解决了多层网络的训练问题，神经网络迎来第一次复兴。此时多层感知机（MLP）已具备通用近似能力（Universal Approximation
+            Theorem，Cybenko 1989），但受限于计算资源和梯度消失问题，实际应用局限于小规模数据。1990年代，LeCun
+            将卷积神经网络（LeNet-5）成功应用于手写数字识别（MNIST），LeCun、Bengio 和 Hinton 因此获得 2018 年图灵奖。然而，由于 SVM
+            等浅层方法在中小规模数据上表现更稳定，神经网络再次沉寂。</p>
+
+        <p>2006年，Hinton 提出深度置信网络（DBN）和逐层预训练策略，首次证明深层网络可有效训练，"深度学习"（Deep Learning）概念正式确立。2012年，AlexNet 在 ImageNet
+            竞赛中以远超第二名的成绩夺冠，其成功因素包括：ReLU 激活函数缓解梯度消失、Dropout 防止过拟合、GPU 并行计算加速。这一事件标志着深度学习范式的确立，开启了人工智能的新纪元。</p>
+
+        <h4>深度学习的三大核心特征</h4>
+
+        <p>与传统机器学习方法相比，深度学习具有以下本质特征：</p>
+
+        <p><strong>端到端特征学习（End-to-End Feature Learning）</strong>：传统方法依赖手工设计特征（如
+            SIFT、HOG、词袋模型），而深度学习通过多层非线性变换自动学习从原始数据（像素、词元）到任务目标的分层表示。浅层学习边缘、纹理等低级特征，深层学习部件、物体等高级语义特征。这种分层表示（Hierarchical
+            Representation）与人脑视觉皮层的信息处理机制（V1 到 IT 区）高度一致。</p>
+
+        <p><strong>大规模参数与数据需求</strong>：深度学习模型通常包含百万至千亿级参数（如 GPT-4 约 1.8 万亿参数），需要海量数据（ImageNet 1400 万图像、GPT-3 训练数据
+            45TB）和强大算力支撑。这种"暴力美学"（Brute Force）方法建立在经验风险最小化与模型容量理论的平衡之上。</p>
+
+        <p><strong>可微分编程（Differentiable Programming）</strong>：深度学习框架本质是通用可微分编程环境，通过计算图（Computational
+            Graph）和自动微分（Automatic Differentiation）实现任意复杂模型的端到端优化。这一特性使深度学习从特定算法发展为通用方法论，可应用于任何可微分目标的优化问题。</p>
+
+        <h3>4.1.2 卷积神经网络（CNN）：空间特征提取的革命</h3>
+
+        <p>卷积神经网络（Convolutional Neural Network, CNN）是深度学习在计算机视觉领域取得突破的核心架构。与全连接网络相比，CNN
+            利用卷积操作（Convolution）的三个核心特性实现高效图像处理：<strong>局部连接</strong>（每个神经元仅连接局部区域）、<strong>权重共享</strong>（同一卷积核在全局滑动）、<strong>平移等变性</strong>（物体位置变化时特征响应相应平移）。
+        </p>
+
+        <h4>从 LeNet 到 ResNet：架构演进的关键节点</h4>
+
+        <p><strong>LeNet-5（1998）</strong>：LeCun 设计的经典架构，包含卷积层、池化层、全连接层的组合，成功应用于手写数字识别。其结构为
+            Conv→Pool→Conv→Pool→FC→FC→Output，确立了 CNN 的基本范式。然而，由于当时缺乏大规模数据集和强大算力，LeNet 未能展现深层网络的潜力。</p>
+
+        <p><strong>AlexNet（2012）</strong>：在 LeNet 基础上大幅加深加宽（8 层，60M 参数），引入 ReLU 激活、Dropout 正则化、重叠池化等技术。使用两块 GTX 580 GPU
+            训练，在 ImageNet 2012 上达到 84.7% Top-5 准确率，较传统方法提升 10.9%。AlexNet 证明了深度 CNN 在大规模图像分类任务上的绝对优势。</p>
+
+        <p><strong>VGGNet（2014）</strong>：牛津大学 Visual Geometry Group 提出，核心思想是"使用更小的卷积核（3×3）增加网络深度"。VGG-16 和 VGG-19
+            表明，通过堆叠小卷积核（两个 3×3 卷积等效于一个 5×5 的感受野，但参数更少且引入更多非线性），网络深度可提升至 16-19 层。VGG 的简洁性和可迁移性使其成为后续研究的基准架构。</p>
+
+        <p><strong>ResNet（2015）</strong>：微软亚洲研究院提出残差网络（Residual Network），通过跳跃连接（Skip
+            Connection）解决深层网络的梯度消失/爆炸和退化问题（Degradation Problem）。ResNet-152 在 ImageNet 上达到 78.57% Top-1
+            准确率，且较浅层网络更易优化。残差学习（Residual Learning）的思想——学习残差映射 F(x) = H(x) - x 而非直接映射 H(x)——成为深度学习最重要的设计模式之一，后续应用于
+            DenseNet、U-Net、Transformer 等架构。</p>
+
+        <p><strong>EfficientNet（2019）</strong>：Google 提出复合缩放（Compound
+            Scaling）方法，通过网格搜索确定网络深度、宽度、分辨率的复合系数，在参数量和计算量（FLOPs）与准确率之间取得最佳平衡。EfficientNet-B0 到 B7 系列展示了系统化的网络设计方法论，B7 在
+            ImageNet 上达到 84.4% Top-1 准确率，参数量仅为 GPipe 的 1/8。</p>
+
+        <h4>CNN 的核心机制深度解析</h4>
+
+        <p><strong>卷积操作的数学本质</strong>：卷积是线性平移不变系统（LTI）的核心运算。对于输入特征图 X 和卷积核 K，输出特征图 Y 的计算为：</p>
+
+        <div class="formula">
+            Y[i,j] = Σ<sub>m</sub>Σ<sub>n</sub> X[i+m, j+n] · K[m,n] + b
+        </div>
+
+        <p>在深度学习中，这实现为互相关（Cross-Correlation）运算。多通道卷积中，卷积核维度为 (C<sub>out</sub>, C<sub>in</sub>, K<sub>h</sub>,
+            K<sub>w</sub>)，输入 X 维度 (N, C<sub>in</sub>, H, W)，输出 Y 维度 (N, C<sub>out</sub>, H', W')，其中 N 为批量大小（Batch
+            Size）。</p>
+
+        <p><strong>感受野（Receptive Field）计算</strong>：感受野指特征图上的像素对应原始输入的区域大小。对于第 l 层，感受野 R<sub>l</sub> 的计算公式为：</p>
+
+        <div class="formula">
+            R<sub>l</sub> = R<sub>l-1</sub> + (K<sub>l</sub> - 1) × Π<sub>i=1</sub><sup>l-1</sup> S<sub>i</sub>
+        </div>
+
+        <p>其中 K<sub>l</sub> 为卷积核大小，S<sub>i</sub> 为第 i 层步长（Stride）。深层 CNN 通过堆叠小卷积核（如 3×3）或空洞卷积（Dilated
+            Convolution）扩大感受野，捕获全局上下文信息。</p>
+
+        <p><strong>批归一化（Batch Normalization, BN）</strong>：Ioffe 和 Szegedy 2015 年提出，通过对每个 mini-batch 的数据进行归一化（均值为 0，方差为
+            1），缓解内部协变量偏移（Internal Covariate Shift），允许使用更大学习率，加速收敛，并具有轻微正则化效果。BN 层的前向传播为：</p>
+
+        <div class="formula">
+            μ<sub>B</sub> = (1/m)Σ<sub>i=1</sub><sup>m</sup> x<sub>i</sub><br>
+            σ<sup>2</sup><sub>B</sub> = (1/m)Σ<sub>i=1</sub><sup>m</sup> (x<sub>i</sub> - μ<sub>B</sub>)<sup>2</sup><br>
+            x̂<sub>i</sub> = (x<sub>i</sub> - μ<sub>B</sub>) / √(σ<sup>2</sup><sub>B</sub> + ε)<br>
+            y<sub>i</sub> = γx̂<sub>i</sub> + β
+        </div>
+
+        <p>其中 γ 和 β 为可学习参数，允许网络恢复原始分布。BN 已成为 CNN 的标准组件，但需注意在推理时使用移动平均的均值/方差，且对小批量（<32）数据效果可能下降（此时可用 Group Normalization
+                替代）。</p>
+
+                <h3>4.1.3 循环神经网络（RNN）与长短期记忆网络（LSTM）：序列建模的突破</h3>
+
+                <p>与 CNN 处理空间数据不同，循环神经网络（Recurrent Neural Network, RNN）专门设计用于处理序列数据（文本、语音、时间序列）。RNN 的核心是循环连接（Recurrent
+                    Connection），允许信息在网络中循环传递，理论上可捕获任意长距离的时序依赖。</p>
+
+                <h4>RNN 的架构与局限性</h4>
+
+                <p>标准 RNN 的隐藏状态更新公式为：</p>
+
+                <div class="formula">
+                    h<sub>t</sub> = tanh(W<sub>hh</sub>h<sub>t-1</sub> + W<sub>xh</sub>x<sub>t</sub> + b)
+                </div>
+
+                <p>其中 h<sub>t</sub> 为 t 时刻隐藏状态，x<sub>t</sub> 为输入。输出层根据 h<sub>t</sub> 计算预测值。RNN 通过时间反向传播（Backpropagation
+                    Through Time, BPTT）进行训练，将序列展开为前馈网络计算梯度。</p>
+
+                <p>然而，标准 RNN 存在严重的<strong>长期依赖问题</strong>（Long-Term Dependency
+                    Problem）：随着序列长度增加，梯度在反向传播过程中呈指数级衰减（梯度消失）或增长（梯度爆炸），导致网络难以学习远距离的关联（如段落首尾的词义呼应）。Bengio 等人在 1994
+                    年严格证明了这一问题的存在。</p>
+
+                <h4>LSTM 与 GRU：门控机制的引入</h4>
+
+                <p><strong>长短期记忆网络（Long Short-Term Memory, LSTM）</strong>由 Hochreiter 和 Schmidhuber 于 1997
+                    年提出，通过引入门控机制（Gating Mechanism）和细胞状态（Cell State）解决长期依赖问题。LSTM 的核心组件包括：</p>
+
+                <ul>
+                    <li><strong>遗忘门（Forget Gate）</strong>：f<sub>t</sub> = σ(W<sub>f</sub>·[h<sub>t-1</sub>,
+                        x<sub>t</sub>] + b<sub>f</sub>)，决定从细胞状态中丢弃哪些信息</li>
+                    <li><strong>输入门（Input Gate）</strong>：i<sub>t</sub> = σ(W<sub>i</sub>·[h<sub>t-1</sub>,
+                        x<sub>t</sub>] + b<sub>i</sub>)，决定哪些新信息存入细胞状态</li>
+                    <li><strong>候选细胞状态</strong>：C̃<sub>t</sub> = tanh(W<sub>C</sub>·[h<sub>t-1</sub>, x<sub>t</sub>] +
+                        b<sub>C</sub>)</li>
+                    <li><strong>细胞状态更新</strong>：C<sub>t</sub> = f<sub>t</sub> ⊙ C<sub>t-1</sub> + i<sub>t</sub> ⊙
+                        C̃<sub>t</sub>（⊙ 表示逐元素乘积）</li>
+                    <li><strong>输出门（Output Gate）</strong>：o<sub>t</sub> = σ(W<sub>o</sub>·[h<sub>t-1</sub>,
+                        x<sub>t</sub>] + b<sub>o</sub>)，决定输出哪些信息</li>
+                    <li><strong>隐藏状态</strong>：h<sub>t</sub> = o<sub>t</sub> ⊙ tanh(C<sub>t</sub>)</li>
+                </ul>
+
+                <p>细胞状态 C<sub>t</sub> 作为"信息高速公路"，通过线性自连接（乘积和加法）传递，梯度可沿此路径稳定反向传播，有效缓解梯度消失。LSTM 及其变体（如 peephole
+                    connections）在 2013-2017 年间主导了 NLP 和语音识别任务。</p>
+
+                <p><strong>门控循环单元（GRU, Gated Recurrent Unit）</strong>：Cho 等人 2014 年提出，合并遗忘门和输入门为<strong>更新门（Update
+                        Gate）</strong>，合并细胞状态和隐藏状态，参数更少，计算更快。GRU 在许多任务上与 LSTM 性能相当，但训练速度提升约 30%，适合大规模应用。</p>
+
+                <h4>双向 RNN 与多层堆叠</h4>
+
+                <p><strong>双向 RNN（Bi-RNN）</strong>：同时训练前向和后向两个 RNN，分别捕获过去和未来的上下文信息，隐藏状态拼接后输出。Bi-LSTM
+                    是序列标注任务（命名实体识别、词性标注）的标准架构。</p>
+
+                <p><strong>多层 RNN（Deep RNN）</strong>：堆叠多层 RNN，低层提取低级特征（如字符级特征），高层提取高级语义。但深层 RNN 训练困难，通常 2-4
+                    层即可，深层网络更适合使用 Transformer。</p>
+
+                <h3>4.1.4 生成对抗网络（GAN）：对抗博弈的生成艺术</h3>
+
+                <p>生成对抗网络（Generative Adversarial Network, GAN）由 Goodfellow 等人于 2014 年提出，开启了深度学习生成模型的新纪元。GAN
+                    由<strong>生成器（Generator, G）</strong>和<strong>判别器（Discriminator, D）</strong>两个网络组成，通过二人零和博弈（Minimax
+                    Game）训练：生成器试图生成逼真样本欺骗判别器，判别器试图区分真实样本与生成样本。</p>
+
+                <h4>GAN 的理论框架与训练动力学</h4>
+
+                <p>价值函数（Value Function）定义为：</p>
+
+                <div class="formula">
+                    min<sub>G</sub> max<sub>D</sub> V(D, G) = E<sub>x~p<sub>data</sub>(x)</sub>[log D(x)] +
+                    E<sub>z~p<sub>z</sub>(z)</sub>[log(1 - D(G(z)))]
+                </div>
+
+                <p>其中 z 为潜在空间（Latent Space）噪声（通常服从标准正态分布），G(z) 为生成样本。理论上，当达到纳什均衡时，生成器学习到真实数据分布
+                    p<sub>data</sub>，判别器无法区分真伪（D(x) = 0.5）。</p>
+
+                <p>然而，实际训练面临诸多挑战：</p>
+
+                <ul>
+                    <li><strong>模式崩溃（Mode Collapse）</strong>：生成器仅生成少数几类样本，缺乏多样性</li>
+                    <li><strong>训练不稳定</strong>：生成器和判别器需要精心平衡，一方过强会导致另一方梯度消失</li>
+                    <li><strong>评估困难</strong>：缺乏明确的似然函数，难以量化生成质量</li>
+                </ul>
+
+                <h4>GAN 的架构演进</h4>
+
+                <p><strong>DCGAN（2015）</strong>：Radford 等人提出深度卷积 GAN，使用全卷积网络、批归一化、ReLU/Tanh 激活等稳定训练技巧，首次生成高质量人脸图像，确立了
+                    CNN 在 GAN 中的标准地位。</p>
+
+                <p><strong>CGAN（Conditional GAN）</strong>：Mirza 等人引入条件信息（如类别标签 c），使生成过程可控：G(z, c) 和 D(x,
+                    c)。广泛应用于图像到图像转换（Image-to-Image Translation）。</p>
+
+                <p><strong>Pix2Pix（2017）</strong>：Isola 等人提出基于 CGAN 的成对图像转换框架（如语义图→照片、线稿→彩图），引入 L1 重建损失保证像素级相似性，使用 U-Net
+                    架构和 PatchGAN 判别器。</p>
+
+                <p><strong>CycleGAN（2017）</strong>：Zhu 等人解决非成对数据（Unpaired Data）的图像转换问题，引入循环一致性损失（Cycle Consistency
+                    Loss）：F(G(x)) ≈ x 且 G(F(y)) ≈ y，实现马↔斑马、照片↔油画等风格迁移，无需对齐的训练样本。</p>
+
+                <p><strong>StyleGAN（2018-2020）</strong>：NVIDIA 提出基于风格迁移的生成器架构，引入映射网络（Mapping Network）将潜在编码 z 解耦为中间潜在空间
+                    W，通过自适应实例归一化（AdaIN）在各层注入风格信息，实现层级控制（粗糙→中等→精细特征）。StyleGAN2 和 StyleGAN3 进一步解决水滴伪影（Droplet
+                    Artifact）和纹理粘连问题，生成 1024×1024 高清人脸图像几乎无法与真实照片区分。</p>
+
+                <h4>GAN 的应用与伦理考量</h4>
+
+                <p>GAN 已广泛应用于图像超分辨率（SRGAN）、文本生成图像（StackGAN、AttnGAN）、视频生成（DVD-GAN）、数据增强等领域。然而，DeepFake
+                    技术（人脸替换）的滥用引发了严重的伦理和法律问题，包括虚假新闻传播、政治欺诈、隐私侵犯等。研究者正在开发检测伪造内容的技术（如基于眼球反射不一致、压缩伪影分析），并推动深度伪造标识法规的建立。</p>
+
+                <h3>4.1.5 从专项架构到统一范式：Transformer 的崛起</h3>
+
+                <p>2017 年，Vaswani 等人在《Attention Is All You Need》中提出 Transformer 架构，完全基于注意力机制（Attention Mechanism），摒弃了
+                    RNN 和 CNN 的循环/卷积结构，实现了并行计算和长距离依赖建模，成为 NLP 和 CV 领域的新基准。</p>
+
+                <p>Transformer 的核心创新包括：</p>
+
+                <ul>
+                    <li><strong>自注意力机制（Self-Attention）</strong>：计算序列中任意两个位置的注意力权重，捕获全局依赖，计算复杂度 O(n²) 但可高度并行</li>
+                    <li><strong>多头注意力（Multi-Head Attention）</strong>：并行计算多组注意力，学习不同子空间的依赖关系</li>
+                    <li><strong>位置编码（Positional Encoding）</strong>：注入序列位置信息，使模型感知词序</li>
+                    <li><strong>残差连接与层归一化</strong>：稳定深层网络训练</li>
+                </ul>
+
+                <p>基于 Transformer 的大语言模型（LLM）如 GPT 系列、BERT、T5，以及视觉 Transformer（ViT）将在模块八详细讨论。这里需要强调的是，Transformer
+                    代表了深度学习从"架构专业化"（不同任务设计不同网络）向"统一范式"（使用通用架构处理多模态任务）的转变，为通用人工智能（AGI）的探索奠定了基础。</p>
+
+                <div class="exercise">
+                    <div class="exercise-title">练习一：深度学习范式演进分析</div>
+
+                    <div class="question">
+                        <div class="question-title">一、理论分析（40分）</div>
+                        <ol>
+                            <li>比较 CNN 与全连接网络在图像处理中的差异。为什么卷积操作适合图像？计算一个 32×32×3 的输入经过 64 个 5×5 卷积核（步长 1，填充 2）后的输出尺寸和参数量。
+                            </li>
+                            <li>解释 ResNet 中残差连接（Skip Connection）的数学原理。为什么 F(x) + x 的形式有助于缓解梯度消失？推导反向传播时梯度如何通过残差块流动。</li>
+                            <li>比较 LSTM 的三个门（遗忘门、输入门、输出门）的功能。为什么细胞状态（Cell State）被称为"信息高速公路"？</li>
+                            <li>分析 GAN 训练中模式崩溃（Mode Collapse）的原因。为什么生成器和判别器需要平衡训练？如果判别器太强会发生什么？</li>
+                        </ol>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-title">二、架构设计（30分）</div>
+                        <ol>
+                            <li>设计一个轻量级 CNN 用于 CIFAR-10 分类（10 类，32×32 图像），要求参数量 < 100 万，绘制网络结构图并计算每层感受野。</li>
+                            <li>为时间序列预测任务设计一个 Bi-LSTM 架构，输入为过去 30 天的多变量数据（温度、湿度、风速），预测未来 7 天的温度。写出输入输出维度变化。</li>
+                        </ol>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-title">三、文献调研（30分）</div>
+                        <p>选择以下一个方向，调研近 3 年的 3 篇重要论文，撰写 1000 字综述：</p>
+                        <ul>
+                            <li>CNN 架构演进：从 ResNet 到 ConvNeXt、RepLKNet 等现代架构</li>
+                            <li>GAN 的替代方案：扩散模型（Diffusion Models）与 GAN 的对比</li>
+                            <li>RNN 的复兴：RWKV、Mamba 等线性复杂度序列模型</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>4.2 深度学习框架全景：从静态图到动态图</h2>
+
+                <p>深度学习框架是连接算法理论与工程实践的桥梁。优秀的框架不仅提供高效的自动微分和并行计算能力，更通过合理的抽象层次（Tensor
+                    操作层、计算图层、模块层、应用层）降低开发门槛。本节将深入剖析主流框架的设计哲学、核心机制与生态工具，帮助读者建立跨框架的迁移能力。</p>
+
+                <h3>4.2.1 计算图与自动微分：框架的核心机制</h3>
+
+                <p>计算图（Computational
+                    Graph）是深度学习框架的底层抽象，将数学运算表示为节点（操作）和边（数据依赖）组成的有向无环图（DAG）。前向传播时数据沿图流动计算输出，反向传播时利用链式法则计算梯度。</p>
+
+                <h4>静态图 vs 动态图</h4>
+
+                <p><strong>静态图（Static Graph，声明式编程）</strong>：先定义完整计算图，再喂入数据执行。代表：TensorFlow 1.x、Theano、MXNet（符号式）。</p>
+
+                <p>优点：图优化机会多（算子融合、内存复用、常量折叠），便于部署（可序列化为独立模型文件），分布式训练易于配置。</p>
+
+                <p>缺点：调试困难（无法使用标准 Python 调试器），控制流（if/for）处理复杂（需使用特殊语法如 tf.cond），动态网络（如可变长序列、Tree-LSTM）实现繁琐。</p>
+
+                <p><strong>动态图（Dynamic Graph，命令式编程）</strong>：运算立即执行，图结构随运行动态构建。代表：PyTorch、TensorFlow 2.x（Eager
+                    Mode）、Chainer、DyNet。</p>
+
+                <p>优点：符合 Python 编程直觉，易于调试（可用 pdb/ipdb 断点），自然支持控制流和动态结构，适合研究和快速原型。</p>
+
+                <p>缺点：优化机会较少（但可通过 JIT 如 TorchScript、@tf.function 弥补），部署相对复杂（需转换格式）。</p>
+
+                <p><strong>混合方案</strong>：TensorFlow 2.x 默认 Eager Execution，但支持 @tf.function 装饰器将 Python 函数转为计算图；PyTorch
+                    通过 TorchScript（tracing/scripting）支持部署优化；MindSpore 采用"函数式自动微分"结合图优化与动态灵活性。</p>
+
+                <h4>自动微分（Automatic Differentiation, AD）</h4>
+
+                <p>自动微分是框架的核心能力，通过记录前向运算自动计算梯度。与符号微分（解析表达式，表达式膨胀问题）和数值微分（有限差分，精度低、计算量大）不同，自动微分利用链式法则在数值计算层面分解梯度。</p>
+
+                <p><strong>前向模式（Forward Mode）</strong>：同时计算函数值和导数，适用于输入维度 < 输出维度的情况（如雅可比向量积 JVP）。计算复杂度与函数值计算同阶。</p>
+
+                        <p><strong>反向模式（Reverse Mode）</strong>：先前向计算记录中间结果，再反向传播梯度（反向累积），适用于输入维度 >>
+                            输出维度的情况（如神经网络损失函数对百万参数的梯度，即向量雅可比积 VJP）。这是深度学习的主要模式。</p>
+
+                        <p>实现机制：</p>
+
+                        <ul>
+                            <li><strong>基于追踪（Tracing）</strong>：记录张量操作序列构建计算图（如 PyTorch Autograd、TensorFlow Eager
+                                GradientTape）</li>
+                            <li><strong>基于源码转换（Source Transformation）</strong>：分析 Python AST 或字节码生成梯度代码（如
+                                Tangent、MindSpore 的函数式变换）</li>
+                        </ul>
+
+                        <p>PyTorch Autograd 实现细节：</p>
+
+                        <ol>
+                            <li>张量（Tensor）封装数据和梯度（.data 和 .grad）</li>
+                            <li>操作（Function）创建计算图节点，保存前向输入/输出用于反向计算</li>
+                            <li>调用 .backward() 时，从输出节点反向遍历图，应用链式法则计算梯度</li>
+                            <li>动态图在反向传播后立即释放中间缓存（除非 retain_graph=True）</li>
+                        </ol>
+
+                        <h3>4.2.2 PyTorch 核心机制详解</h3>
+
+                        <p>PyTorch 由 Facebook AI Research (FAIR) 于 2016 年发布，凭借动态图的易用性和优秀的 Python
+                            集成，迅速成为学术界主流框架，并逐步渗透工业界。其核心设计包括：</p>
+
+                        <h4>张量（Tensor）系统</h4>
+
+                        <p>PyTorch Tensor 是多维数组的泛化，支持 GPU 加速（CUDA）、自动微分（requires_grad）、分布式计算等。与 NumPy 数组类似但功能更强大：</p>
+
+                        <pre class="code-block">
+import torch
+import numpy as np
+
+# 创建张量
+x = torch.tensor([[1., 2.], [3., 4.]], requires_grad=True)
+y = torch.rand(2, 2, device='cuda')  # GPU 张量
+z = torch.from_numpy(np.array([1, 2, 3]))  # NumPy 桥接
+
+# 操作
+a = x + 2
+b = a * a * 3
+out = b.mean()
+
+# 反向传播
+out.backward()
+print(x.grad)  # 输出 d(out)/dx
+</pre>
+
+                        <p>关键特性：</p>
+
+                        <ul>
+                            <li><strong>设备透明</strong>：通过 .to(device) 在 CPU/GPU 间无缝迁移</li>
+                            <li><strong>内存布局</strong>：支持步长（Strided）张量、稀疏张量、内存高效型（Memory Efficient）操作</li>
+                            <li><strong>广播机制</strong>：自动扩展维度不匹配的张量（遵循 NumPy 广播规则）</li>
+                            <li><strong>视图（View）与拷贝</strong>：view()、reshape()、transpose() 等操作可能共享内存，需警惕 in-place 修改</li>
+                        </ul>
+
+                        <h4>nn.Module：模块化设计</h4>
+
+                        <p>nn.Module 是所有神经网络层的基类，提供：</p>
+
+                        <ul>
+                            <li>参数管理：自动追踪可学习参数（nn.Parameter），支持设备迁移和状态字典（state_dict）序列化</li>
+                            <li>子模块树：通过嵌套 Module 构建复杂架构，自动递归管理参数</li>
+                            <li>钩子（Hooks）：注册前向/反向钩子进行调试或修改（如特征可视化、梯度裁剪）</li>
+                        </ul>
+
+                        <pre class="code-block">
+import torch.nn as nn
+import torch.nn.functional as F
+
+class ResidualBlock(nn.Module):
+    def __init__(self, in_channels, out_channels):
+        super().__init__()
+        self.conv1 = nn.Conv2d(in_channels, out_channels, 3, padding=1)
+        self.bn1 = nn.BatchNorm2d(out_channels)
+        self.conv2 = nn.Conv2d(out_channels, out_channels, 3, padding=1)
+        self.bn2 = nn.BatchNorm2d(out_channels)
+        self.shortcut = nn.Sequential()
+        if in_channels != out_channels:
+            self.shortcut = nn.Sequential(
+                nn.Conv2d(in_channels, out_channels, 1),
+                nn.BatchNorm2d(out_channels)
+            )
+    
+    def forward(self, x):
+        out = F.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        out += self.shortcut(x)  # 残差连接
+        out = F.relu(out)
+        return out
+
+# 使用
+model = ResidualBlock(64, 128)
+print(model.parameters())  # 可迭代所有参数
+</pre>
+
+                        <h4>优化器（Optimizer）与学习率调度</h4>
+
+                        <p>PyTorch 提供 torch.optim 模块实现各种优化算法：</p>
+
+                        <pre class="code-block">
+import torch.optim as optim
+from torch.optim.lr_scheduler import StepLR, CosineAnnealingLR
+
+model = MyModel()
+optimizer = optim.Adam(model.parameters(), lr=0.001, betas=(0.9, 0.999), weight_decay=1e-4)
+scheduler = CosineAnnealingLR(optimizer, T_max=100)  # 余弦退火
+
+for epoch in range(num_epochs):
+    for data, target in dataloader:
+        optimizer.zero_grad()  # 清空梯度（重要！默认累积）
+        output = model(data)
+        loss = criterion(output, target)
+        loss.backward()
+        optimizer.step()  # 更新参数
+    scheduler.step()  # 更新学习率
+</pre>
+
+                        <p>关键技术细节：</p>
+
+                        <ul>
+                            <li><strong>梯度累积</strong>：通过缩小 batch_size 并累积多个 step 的梯度模拟大批量训练，解决显存不足问题</li>
+                            <li><strong>混合精度训练</strong>：使用 torch.cuda.amp.autocast() 和 GradScaler 自动在 FP16 和 FP32
+                                间切换，加速训练并减少显存占用</li>
+                            <li><strong>梯度裁剪</strong>：torch.nn.utils.clip_grad_norm_() 防止 RNN 中梯度爆炸</li>
+                        </ul>
+
+                        <h4>数据加载与预处理</h4>
+
+                        <p>torch.utils.data 提供 Dataset 和 DataLoader 抽象：</p>
+
+                        <pre class="code-block">
+from torch.utils.data import Dataset, DataLoader
+from torchvision import transforms
+
+class CustomDataset(Dataset):
+    def __init__(self, data_paths, labels, transform=None):
+        self.data_paths = data_paths
+        self.labels = labels
+        self.transform = transform
+    
+    def __len__(self):
+        return len(self.data_paths)
+    
+    def __getitem__(self, idx):
+        image = load_image(self.data_paths[idx])  # 自定义加载
+        label = self.labels[idx]
+        if self.transform:
+            image = self.transform(image)
+        return image, label
+
+# 数据增强流水线
+transform = transforms.Compose([
+    transforms.RandomResizedCrop(224),
+    transforms.RandomHorizontalFlip(),
+    transforms.ColorJitter(brightness=0.2, contrast=0.2),
+    transforms.ToTensor(),
+    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+])
+
+dataset = CustomDataset(paths, labels, transform)
+dataloader = DataLoader(dataset, batch_size=32, shuffle=True, num_workers=4, pin_memory=True)
+</pre>
+
+                        <p>性能优化技巧：num_workers > 0 启用多进程数据加载，pin_memory=True 加速 CPU 到 GPU 的数据传输，persistent_workers=True
+                            保持工作进程存活减少启动开销。</p>
+
+                        <h4>部署与生产工具</h4>
+
+                        <p><strong>TorchScript</strong>：将 Python 模型转换为可序列化和优化的中间表示（IR），支持 C++ 部署：</p>
+
+                        <ul>
+                            <li>Tracing：追踪张量操作记录计算图，适合静态结构（torch.jit.trace）</li>
+                            <li>Scripting：编译 Python 子集处理控制流，更通用但限制较多（torch.jit.script）</li>
+                        </ul>
+
+                        <p><strong>TorchServe / ONNX</strong>：TorchServe 是 PyTorch 原生的模型服务框架，支持多模型服务、A/B
+                            测试、指标监控；ONNX（Open Neural Network Exchange）允许模型转换为通用格式，部署到 TensorRT、OpenVINO、Core ML 等推理引擎。
+                        </p>
+
+                        <p><strong>PyTorch Lightning / Ignite</strong>：高层封装库，将训练循环、分布式训练、日志记录等样板代码抽象，使研究者专注于模型逻辑。</p>
+
+                        <h3>4.2.3 TensorFlow 生态体系解析</h3>
+
+                        <p>TensorFlow 由 Google Brain 团队 2015 年开源，凭借完善的生态系统（从研究到生产全链路支持）在工业界占据主导地位。TensorFlow 2.x（2019
+                            发布）默认启用 Eager Execution，同时保留图执行能力，融合了动态图的易用性和静态图的性能优势。</p>
+
+                        <h4>Keras：人性化的高层 API</h4>
+
+                        <p>Keras 最初是独立框架，现作为 TensorFlow 的高级 API（tf.keras）。其核心设计原则是用户友好和模块化，提供 Sequential（线性堆叠）和
+                            Functional（任意拓扑）两种模型构建方式：</p>
+
+                        <pre class="code-block">
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# Sequential 方式（简单模型）
+model = keras.Sequential([
+    layers.Conv2D(32, 3, activation='relu', input_shape=(28, 28, 1)),
+    layers.MaxPooling2D(),
+    layers.Flatten(),
+    layers.Dense(64, activation='relu'),
+    layers.Dense(10, activation='softmax')
+])
+
+# Functional API（复杂模型，多输入多输出）
+inputs = keras.Input(shape=(28, 28, 1))
+x = layers.Conv2D(32, 3, activation='relu')(inputs)
+x = layers.MaxPooling2D()(x)
+x = layers.Flatten()(x)
+outputs = layers.Dense(10, activation='softmax')(x)
+model = keras.Model(inputs, outputs)
+
+# 编译与训练
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+
+# 回调函数（早停、检查点、TensorBoard）
+callbacks = [
+    keras.callbacks.EarlyStopping(patience=5, restore_best_weights=True),
+    keras.callbacks.ModelCheckpoint('best_model.h5', save_best_only=True),
+    keras.callbacks.TensorBoard(log_dir='./logs')
+]
+
+history = model.fit(x_train, y_train, epochs=50, validation_split=0.2, callbacks=callbacks)
+</pre>
+
+                        <h4>TensorFlow Extended (TFX)：生产级 MLOps</h4>
+
+                        <p>TFX 是面向生产环境的端到端机器学习平台，标准化数据验证、转换、训练、评估、部署全流程：</p>
+
+                        <ul>
+                            <li><strong>ExampleGen</strong>：数据摄入和分割（训练/评估）</li>
+                            <li><strong>StatisticsGen</strong>：生成数据统计信息（均值、方差、缺失值）</li>
+                            <li><strong>SchemaGen</strong>：基于统计推断数据模式（类型、范围）</li>
+                            <li><strong>ExampleValidator</strong>：检测训练/服务数据偏差（Training-Serving Skew）</li>
+                            <li><strong>Transform</strong>：使用 TensorFlow Transform (TFT) 进行特征工程，确保训练和服务时转换一致</li>
+                            <li><strong>Trainer</strong>：模型训练，支持分布式（Parameter Server / AllReduce 策略）</li>
+                            <li><strong>Tuner</strong>：超参数优化（集成 KerasTuner）</li>
+                            <li><strong>Evaluator</strong>：深度模型分析（Fairness Indicators、What-If Tool）</li>
+                            <li><strong>Pusher</strong>：将验证通过的模型部署到 TF Serving</li>
+                        </ul>
+
+                        <p>TFX 基于 Apache Beam 实现大规模数据处理，通过 ML Metadata (MLMD) 追踪数据血缘和模型版本，满足企业级可审计性和可复现性要求。</p>
+
+                        <h4>TensorFlow Serving 与 Lite</h4>
+
+                        <p><strong>TF Serving</strong>：高性能模型服务系统，支持 REST/gRPC 接口、模型版本管理、A/B 测试、批处理（Batching）。通过 Docker 或
+                            Kubernetes 部署，可处理每秒数万次预测请求。</p>
+
+                        <p><strong>TF Lite</strong>：面向移动端和嵌入式设备的轻量级方案，通过量化（Quantization，将 FP32 转为
+                            INT8）和剪枝（Pruning）压缩模型，支持 iOS、Android、微控制器（MCU）。TF Lite Micro 可在仅有 KB 级内存的设备运行。</p>
+
+                        <p><strong>TF.js</strong>：浏览器端运行 TensorFlow，支持 Node.js 和浏览器 JavaScript，实现客户端推理（保护隐私、降低延迟）。</p>
+
+                        <h3>4.2.4 国产深度学习框架：昇思 MindSpore 与飞桨 PaddlePaddle</h3>
+
+                        <p>在全球深度学习框架生态中，国产框架在易用性、本土硬件适配（华为昇腾、百度昆仑）和中文支持方面具有独特优势，已成为国内 AI 基础设施建设的重要组成部分。</p>
+
+                        <h4>昇思 MindSpore：全场景协同框架</h4>
+
+                        <p>MindSpore（昇思）由华为 2020 年开源，面向端边云全场景设计，核心特性包括：</p>
+
+                        <p><strong>自动并行（Auto Parallel）</strong>：通过算子级自动微分和并行策略自动生成，简化分布式训练。开发者只需编写单机代码，框架自动切分数据（Data
+                            Parallel）和模型（Model Parallel），支持流水线并行（Pipeline Parallel）和优化器分片（Optimizer State Sharding）。</p>
+
+                        <p><strong>动态图与静态图统一</strong>：默认动态图（PyNative Mode）便于调试，通过 ms.function 装饰器切换为静态图（Graph
+                            Mode）提升性能，无需修改代码。</p>
+
+                        <p><strong>昇腾 AI 处理器原生支持</strong>：深度适配华为 Ascend 系列芯片（910/310），提供算子加速库和图编译优化，充分发挥国产 AI 芯片算力。</p>
+
+                        <p><strong>示例代码</strong>：</p>
+
+                        <pre class="code-block">
+import mindspore as ms
+from mindspore import nn, ops
+from mindspore.dataset import vision, transforms
+from mindspore.dataset import MnistDataset
+
+ms.set_context(mode=ms.GRAPH_MODE, device_target="Ascend")  # 或 GPU/CPU
+
+class Network(nn.Cell):
+    def __init__(self):
+        super().__init__()
+        self.flatten = nn.Flatten()
+        self.dense_relu_sequential = nn.SequentialCell(
+            nn.Dense(28*28, 512),
+            nn.ReLU(),
+            nn.Dense(512, 512),
+            nn.ReLU(),
+            nn.Dense(512, 10)
+        )
+    
+    def construct(self, x):
+        x = self.flatten(x)
+        logits = self.dense_relu_sequential(x)
+        return logits
+
+# 训练
+net = Network()
+loss_fn = nn.CrossEntropyLoss()
+optimizer = nn.SGD(net.trainable_params(), learning_rate=1e-3)
+
+def forward_fn(data, label):
+    logits = net(data)
+    loss = loss_fn(logits, label)
+    return loss, logits
+
+grad_fn = ms.value_and_grad(forward_fn, None, optimizer.parameters, has_aux=True)
+
+def train_step(data, label):
+    (loss, _), grads = grad_fn(data, label)
+    optimizer(grads)
+    return loss
+</pre>
+
+                        <h4>飞桨 PaddlePaddle：产业级深度学习平台</h4>
+
+                        <p>PaddlePaddle（飞桨）由百度 2016 年开源，是国内最早开源的深度学习框架，强调"源于产业实践"，提供从开发到部署的全栈工具：</p>
+
+                        <p><strong>动态图与静态图</strong>：2.0 版本后默认动态图，通过 paddle.jit.to_static 支持静态图转换。</p>
+
+                        <p><strong>高层 API（PaddlePaddle High-Level API）</strong>：类似 Keras 的简洁接口，模型封装、训练、压缩一体化。</p>
+
+                        <p><strong>端到端开发套件</strong>：</p>
+
+                        <ul>
+                            <li><strong>PaddleNLP</strong>：覆盖文本分类、情感分析、阅读理解、对话系统等 NLP 任务，集成 ERNIE、BERT、GPT 等预训练模型</li>
+                            <li><strong>PaddleCV</strong>：图像分类、目标检测（PP-YOLO）、分割（PP-LiteSeg）、OCR（PP-OCR）等 SOTA 模型</li>
+                            <li><strong>PaddleSpeech</strong>：语音识别（DeepSpeech）、语音合成（PaddleTTS）</li>
+                            <li><strong>PaddleRec</strong>：推荐系统（Wide&Deep、DIN）</li>
+                        </ul>
+
+                        <p><strong>模型压缩与部署</strong>：PaddleSlim 提供剪枝、量化、蒸馏工具；Paddle Inference 针对服务器端优化；Paddle Lite
+                            面向移动端；Paddle.js 浏览器推理。</p>
+
+                        <p><strong>特色功能</strong>：</p>
+
+                        <ul>
+                            <li><strong>大规模稀疏参数训练</strong>：支持千亿级特征规模的推荐模型训练</li>
+                            <li><strong>动静转换</strong>：动态图训练，静态图部署，无缝衔接</li>
+                            <li><strong>中文社区与文档</strong>：完善的中文教程和案例，符合国内开发者习惯</li>
+                        </ul>
+
+                        <h4>框架选型决策指南</h4>
+
+                        <table>
+                            <tr>
+                                <th>维度</th>
+                                <th>PyTorch</th>
+                                <th>TensorFlow</th>
+                                <th>MindSpore</th>
+                                <th>PaddlePaddle</th>
+                            </tr>
+                            <tr>
+                                <td>主要优势</td>
+                                <td>研究友好，动态图灵活，生态丰富</td>
+                                <td>生产工具链完善，工业部署成熟</td>
+                                <td>国产硬件适配，自动并行强大</td>
+                                <td>中文支持好，产业套件完善</td>
+                            </tr>
+                            <tr>
+                                <td>适用场景</td>
+                                <td>学术研究，快速原型，NLP/CV 前沿探索</td>
+                                <td>大规模生产系统，企业级 MLOps，移动端</td>
+                                <td>华为昇腾芯片场景，自动分布式训练</td>
+                                <td>中文 NLP，国产化替代，产业应用</td>
+                            </tr>
+                            <tr>
+                                <td>学习曲线</td>
+                                <td>平缓，Pythonic</td>
+                                <td>陡峭，但 Keras 简化入门</td>
+                                <td>中等，类似 PyTorch</td>
+                                <td>中等，文档丰富</td>
+                            </tr>
+                            <tr>
+                                <td>部署支持</td>
+                                <td>TorchServe, ONNX, C++ (LibTorch)</td>
+                                <td>TF Serving, TF Lite, TF.js, 多语言绑定</td>
+                                <td>MindSpore Serving, Lite，Ascend 芯片优化</td>
+                                <td>Paddle Inference, Lite, Serving</td>
+                            </tr>
+                            <tr>
+                                <td>国内社区</td>
+                                <td>庞大，但官方支持在境外</td>
+                                <td>庞大，Google 主导</td>
+                                <td>快速增长，华为主导，信创支持</td>
+                                <td>活跃，百度主导，中文资源丰富</td>
+                            </tr>
+                        </table>
+
+                        <div class="tip-box">
+                            <strong>框架迁移建议：</strong>对于已有 PyTorch 项目，迁移到 MindSpore 可利用其自动并行能力；TensorFlow
+                            项目若需国产化替代，PaddlePaddle 的 API 相似度较高，迁移成本相对较低。建议根据目标部署硬件（GPU/昇腾/昆仑）和团队技术栈综合选型。
+                        </div>
+
+                        <h2>4.3 硬件加速与算力瓶颈突破</h2>
+
+                        <p>深度学习的发展史也是计算架构的演进史。从 CPU 到 GPU，再到 TPU、NPU
+                            等专用芯片，硬件算力的提升直接决定了模型规模的上限。理解不同硬件架构的特性，掌握混合精度训练、分布式训练等加速技术，是深度学习工程师的核心竞争力。</p>
+
+                        <h3>4.3.1 AI 算力体系架构对比</h3>
+
+                        <p><strong>CPU（Central Processing
+                                Unit）</strong>：通用处理器，擅长复杂逻辑控制和串行计算。虽然单线程性能强，但深度学习核心操作（矩阵乘法）并行度低，算力利用率不高。主要用于数据预处理、模型编排和小规模实验。
+                        </p>
+
+                        <p><strong>GPU（Graphics Processing Unit）</strong>：最初为图形渲染设计，具有大量计算核心（如 NVIDIA A100 拥有 6912 个
+                            CUDA Core），适合并行计算。GPU 采用 SIMT（Single Instruction Multiple Threads）架构，通过 CUDA、cuDNN、TensorRT
+                            等库深度优化深度学习负载。NVIDIA 的 Tensor Core 支持混合精度矩阵乘加运算（FP16/FP32），吞吐量提升 8 倍。</p>
+
+                        <p><strong>TPU（Tensor Processing Unit）</strong>：Google 专为其 TensorFlow 框架设计的
+                            ASIC（专用集成电路），针对矩阵运算和卷积优化。TPU v4 Pod 可提供 Exascale 级算力（每秒百亿亿次操作），主要用于训练超大模型（如 PaLM、Gemini）。
+                        </p>
+
+                        <p><strong>NPU（Neural Processing Unit）/ AI 芯片</strong>：泛指神经网络专用处理器，包括华为昇腾（Ascend）、苹果 Neural
+                            Engine、高通 Hexagon、寒武纪 MLU 等。特点是通过存算一体（Computing-in-Memory）或脉动阵列（Systolic
+                            Array）架构降低数据搬运能耗，提升能效比（TOPS/W）。</p>
+
+                        <h3>4.3.2 算力瓶颈分析与优化策略</h3>
+
+                        <p>深度学习训练中的性能瓶颈通常分为三类：</p>
+
+                        <p><strong>计算瓶颈（Compute Bound）</strong>：GPU 利用率（GPU Util）持续高于 90%，计算单元饱和。解决方案：使用更高效算法（如 Winograd
+                            卷积）、混合精度训练、模型并行。</p>
+
+                        <p><strong>内存瓶颈（Memory Bound）</strong>：显存（VRAM）不足导致无法使用大批量（Batch
+                            Size）或更大模型。解决方案：梯度累积、梯度检查点（Gradient Checkpointing，以计算换内存）、模型分片（ZeRO 优化器状态分片）。</p>
+
+                        <p><strong>通信瓶颈（Communication Bound）</strong>：多卡/多机训练时，梯度同步（AllReduce）耗时占比高。解决方案：使用
+                            NVLink/NVSwitch 高速互联、梯度压缩、异步训练（但可能损失收敛性）。</p>
+
+                        <h3>4.3.3 混合精度训练（Mixed Precision Training）</h3>
+
+                        <p>混合精度训练结合 FP16（半精度浮点，16 位）和 FP32（单精度，32 位）：前向/反向传播使用 FP16 加速计算和减少显存，关键操作（损失缩放、权重更新）使用 FP32
+                            保持数值稳定性。</p>
+
+                        <p>关键技术：</p>
+
+                        <ul>
+                            <li><strong>损失缩放（Loss Scaling）</strong>：FP16 表示范围较小（6e-5 到 65504），梯度容易下溢（Underflow）为
+                                0。通过将损失乘以缩放因子（如 1024），反向传播时梯度相应放大，更新前再除以因子。</li>
+                            <li><strong>自动混合精度（AMP）</strong>：PyTorch 的 torch.cuda.amp.autocast() 自动选择适合 FP16
+                                的操作（GEMM、卷积），对敏感操作（Softmax、Loss）保持 FP32。</li>
+                        </ul>
+
+                        <p>效果：训练速度提升 1.5-3 倍，显存占用减少 30-50%，且几乎不损失精度。</p>
+
+                        <h3>4.3.4 分布式训练初步</h3>
+
+                        <p>当模型或数据量超出单卡内存时，需使用分布式训练：</p>
+
+                        <p><strong>数据并行（Data Parallelism,
+                                DP/DDP）</strong>：每卡保存完整模型副本，处理不同数据分片，反向传播后同步梯度（AllReduce）。PyTorch
+                            DDP（DistributedDataParallel）使用 Ring-AllReduce 算法高效同步。</p>
+
+                        <p><strong>模型并行（Model Parallelism）</strong>：模型分层切分到多卡，每卡存储部分层。适合超大模型（如
+                            GPT-3），但利用率较低（除当前计算层外其他卡空闲）。</p>
+
+                        <p><strong>流水线并行（Pipeline
+                                Parallelism）</strong>：将模型分为多个阶段（Stages），数据像流水线一样依次通过各阶段，通过微批次（Micro-batching）填充气泡（Bubble）。
+                        </p>
+
+                        <p><strong>张量并行（Tensor Parallelism）</strong>：将单层参数（如大矩阵）切分到多卡并行计算，如 Megatron-LM 的列并行和行并行 Linear
+                            层。</p>
+
+                        <p>实际大模型训练（如 GPT-4、PaLM）通常混合使用 3D 并行（数据+流水线+张量）和 ZeRO（零冗余优化器）技术。</p>
+
+                        <div class="exercise">
+                            <div class="exercise-title">练习二：深度学习框架与硬件实践</div>
+
+                            <div class="question">
+                                <div class="question-title">一、框架机制深度理解（30分）</div>
+                                <ol>
+                                    <li>解释 PyTorch 中 Autograd 的底层实现。什么是计算图？如果设置 loss.backward(retain_graph=True) 会有什么影响？
+                                    </li>
+                                    <li>比较 TensorFlow 1.x（静态图）与 2.x（动态图）的差异。为什么 TensorFlow 2 要转向 Eager
+                                        Execution？@tf.function 的作用是什么？</li>
+                                    <li>调研 MindSpore 的"函数式自动微分"（Functional Automatic Differentiation）与传统基于计算图的自动微分有何不同？
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <div class="question">
+                                <div class="question-title">二、编程实践（50分）</div>
+                                <ol>
+                                    <li>使用 PyTorch 实现一个带残差连接的简单 CNN，在 CIFAR-10 上训练。要求使用混合精度训练（torch.cuda.amp）和梯度裁剪。</li>
+                                    <li>将上述模型转换为 TorchScript 格式，并使用 C++ 前端加载推理（提供 CMakeLists.txt 和 C++ 代码）。</li>
+                                    <li>使用 PaddlePaddle 的高层 API 实现相同架构的模型，比较代码量和训练速度差异。</li>
+                                </ol>
+                            </div>
+
+                            <div class="question">
+                                <div class="question-title">三、性能优化（20分）</div>
+                                <ol>
+                                    <li>分析你的模型在 GPU 上的性能瓶颈：使用 PyTorch Profiler 或 NVIDIA Nsight Systems 生成性能分析报告，识别
+                                        kernel launch、内存拷贝、计算密集型操作的占比。</li>
+                                    <li>尝试使用 DataLoader 的 num_workers、pin_memory、prefetch_factor 等参数优化数据加载，记录训练速度提升。
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <h2>项目实践4：框架对比实验——同一模型在 PyTorch 与 PaddlePaddle 中的实现差异</h2>
+
+                        <h3>项目目标</h3>
+                        <ol>
+                            <li>深入理解不同框架的 API 设计理念和实现差异</li>
+                            <li>掌握跨框架模型迁移的技术要点和常见问题</li>
+                            <li>对比分析框架性能（训练速度、显存占用、收敛性）</li>
+                            <li>建立"框架即工具"的工程思维，具备快速适应新框架的能力</li>
+                        </ol>
+
+                        <h3>实验设计：ResNet-18 图像分类</h3>
+
+                        <p>选择 ResNet-18 在 CIFAR-10 数据集上进行对比实验，涵盖模型定义、数据加载、训练循环、模型保存/加载全流程。</p>
+
+                        <h4>任务一：环境准备与模型定义（25分）</h4>
+
+                        <p><strong>PyTorch 版本</strong>：</p>
+
+                        <pre class="code-block">
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class BasicBlock(nn.Module):
+    expansion = 1
+    
+    def __init__(self, in_planes, planes, stride=1):
+        super(BasicBlock, self).__init__()
+        self.conv1 = nn.Conv2d(in_planes, planes, kernel_size=3, stride=stride, padding=1, bias=False)
+        self.bn1 = nn.BatchNorm2d(planes)
+        self.conv2 = nn.Conv2d(planes, planes, kernel_size=3, stride=1, padding=1, bias=False)
+        self.bn2 = nn.BatchNorm2d(planes)
+        
+        self.shortcut = nn.Sequential()
+        if stride != 1 or in_planes != self.expansion*planes:
+            self.shortcut = nn.Sequential(
+                nn.Conv2d(in_planes, self.expansion*planes, kernel_size=1, stride=stride, bias=False),
+                nn.BatchNorm2d(self.expansion*planes)
+            )
+    
+    def forward(self, x):
+        out = F.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        out += self.shortcut(x)
+        out = F.relu(out)
+        return out
+
+class ResNet(nn.Module):
+    def __init__(self, block, num_blocks, num_classes=10):
+        super(ResNet, self).__init__()
+        self.in_planes = 64
+        
+        self.conv1 = nn.Conv2d(3, 64, kernel_size=3, stride=1, padding=1, bias=False)
+        self.bn1 = nn.BatchNorm2d(64)
+        self.layer1 = self._make_layer(block, 64, num_blocks[0], stride=1)
+        self.layer2 = self._make_layer(block, 128, num_blocks[1], stride=2)
+        self.layer3 = self._make_layer(block, 256, num_blocks[2], stride=2)
+        self.layer4 = self._make_layer(block, 512, num_blocks[3], stride=2)
+        self.linear = nn.Linear(512*block.expansion, num_classes)
+    
+    def _make_layer(self, block, planes, num_blocks, stride):
+        strides = [stride] + [1]*(num_blocks-1)
+        layers = []
+        for stride in strides:
+            layers.append(block(self.in_planes, planes, stride))
+            self.in_planes = planes * block.expansion
+        return nn.Sequential(*layers)
+    
+    def forward(self, x):
+        out = F.relu(self.bn1(self.conv1(x)))
+        out = self.layer1(out)
+        out = self.layer2(out)
+        out = self.layer3(out)
+        out = self.layer4(out)
+        out = F.avg_pool2d(out, 4)
+        out = out.view(out.size(0), -1)
+        out = self.linear(out)
+        return out
+
+def ResNet18():
+    return ResNet(BasicBlock, [2, 2, 2, 2])
+
+# 设备配置
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model = ResNet18().to(device)
+criterion = nn.CrossEntropyLoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+</pre>
+
+                        <p><strong>PaddlePaddle 版本</strong>：</p>
+
+                        <pre class="code-block">
+import paddle
+import paddle.nn as nn
+import paddle.nn.functional as F
+
+class BasicBlock(nn.Layer):
+    expansion = 1
+    
+    def __init__(self, in_planes, planes, stride=1):
+        super(BasicBlock, self).__init__()
+        self.conv1 = nn.Conv2D(in_planes, planes, kernel_size=3, stride=stride, padding=1, bias_attr=False)
+        self.bn1 = nn.BatchNorm2D(planes)
+        self.conv2 = nn.Conv2D(planes, planes, kernel_size=3, stride=1, padding=1, bias_attr=False)
+        self.bn2 = nn.BatchNorm2D(planes)
+        
+        self.shortcut = nn.Sequential()
+        if stride != 1 or in_planes != self.expansion*planes:
+            self.shortcut = nn.Sequential(
+                nn.Conv2D(in_planes, self.expansion*planes, kernel_size=1, stride=stride, bias_attr=False),
+                nn.BatchNorm2D(self.expansion*planes)
+            )
+    
+    def forward(self, x):
+        out = F.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        out += self.shortcut(x)
+        out = F.relu(out)
+        return out
+
+class ResNet(nn.Layer):
+    def __init__(self, block, num_blocks, num_classes=10):
+        super(ResNet, self).__init__()
+        self.in_planes = 64
+        
+        self.conv1 = nn.Conv2D(3, 64, kernel_size=3, stride=1, padding=1, bias_attr=False)
+        self.bn1 = nn.BatchNorm2D(64)
+        self.layer1 = self._make_layer(block, 64, num_blocks[0], stride=1)
+        self.layer2 = self._make_layer(block, 128, num_blocks[1], stride=2)
+        self.layer3 = self._make_layer(block, 256, num_blocks[2], stride=2)
+        self.layer4 = self._make_layer(block, 512, num_blocks[3], stride=2)
+        self.linear = nn.Linear(512*block.expansion, num_classes)
+    
+    def _make_layer(self, block, planes, num_blocks, stride):
+        strides = [stride] + [1]*(num_blocks-1)
+        layers = []
+        for stride in strides:
+            layers.append(block(self.in_planes, planes, stride))
+            self.in_planes = planes * block.expansion
+        return nn.Sequential(*layers)
+    
+    def forward(self, x):
+        out = F.relu(self.bn1(self.conv1(x)))
+        out = self.layer1(out)
+        out = self.layer2(out)
+        out = self.layer3(out)
+        out = self.layer4(out)
+        out = F.avg_pool2d(out, 4)
+        out = paddle.flatten(out, start_axis=1)
+        out = self.linear(out)
+        return out
+
+def ResNet18():
+    return ResNet(BasicBlock, [2, 2, 2, 2])
+
+# 设备配置（Paddle 自动检测 GPU）
+model = ResNet18()
+criterion = nn.CrossEntropyLoss()
+optimizer = paddle.optimizer.Adam(learning_rate=0.001, parameters=model.parameters())
+</pre>
+
+                        <p><strong>关键差异分析</strong>：</p>
+
+                        <ol>
+                            <li><strong>基类命名</strong>：PyTorch 使用 <code>nn.Module</code>，Paddle 使用 <code>nn.Layer</code>
+                            </li>
+                            <li><strong>维度参数</strong>：PyTorch Conv2d 参数为
+                                <code>(in_channels, out_channels, ...)</code>，Paddle Conv2D 相同但注意大小写（Conv2D 而非 Conv2d）
+                            </li>
+                            <li><strong>偏置设置</strong>：PyTorch 使用 <code>bias=False</code>，Paddle 使用
+                                <code>bias_attr=False</code>（更灵活的参数属性配置）</li>
+                            <li><strong>张量展平</strong>：PyTorch 使用 <code>view()</code> 或 <code>flatten()</code>，Paddle 使用
+                                <code>paddle.flatten()</code> 并需指定 start_axis</li>
+                            <li><strong>优化器</strong>：PyTorch <code>optimizer.step()</code> 前需
+                                <code>optimizer.zero_grad()</code>；Paddle 默认梯度清零，也可手动
+                                <code>optimizer.clear_grad()</code></li>
+                        </ol>
+
+                        <h4>任务二：数据加载与预处理对比（25分）</h4>
+
+                        <p><strong>PyTorch</strong>：</p>
+
+                        <pre class="code-block">
+import torchvision
+import torchvision.transforms as transforms
+
+transform_train = transforms.Compose([
+    transforms.RandomCrop(32, padding=4),
+    transforms.RandomHorizontalFlip(),
+    transforms.ToTensor(),
+    transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010)),
+])
+
+transform_test = transforms.Compose([
+    transforms.ToTensor(),
+    transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010)),
+])
+
+trainset = torchvision.datasets.CIFAR10(root='./data', train=True, download=True, transform=transform_train)
+trainloader = torch.utils.data.DataLoader(trainset, batch_size=128, shuffle=True, num_workers=2)
+
+testset = torchvision.datasets.CIFAR10(root='./data', train=False, download=True, transform=transform_test)
+testloader = torch.utils.data.DataLoader(testset, batch_size=100, shuffle=False, num_workers=2)
+</pre>
+
+                        <p><strong>PaddlePaddle</strong>：</p>
+
+                        <pre class="code-block">
+import paddle.vision.transforms as T
+from paddle.vision.datasets import Cifar10
+
+transform_train = T.Compose([
+    T.RandomCrop(32, padding=4),
+    T.RandomHorizontalFlip(),
+    T.ToTensor(),
+    T.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010)),
+])
+
+transform_test = T.Compose([
+    T.ToTensor(),
+    T.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010)),
+])
+
+trainset = Cifar10(mode='train', transform=transform_train, download=True)
+trainloader = paddle.io.DataLoader(trainset, batch_size=128, shuffle=True, num_workers=2)
+
+testset = Cifar10(mode='test', transform=transform_test, download=True)
+testloader = paddle.io.DataLoader(testset, batch_size=100, shuffle=False, num_workers=2)
+</pre>
+
+                        <h4>任务三：训练循环实现（30分）</h4>
+
+                        <p><strong>PyTorch 训练循环</strong>：</p>
+
+                        <pre class="code-block">
+def train(epoch):
+    model.train()
+    train_loss = 0
+    correct = 0
+    total = 0
+    for batch_idx, (inputs, targets) in enumerate(trainloader):
+        inputs, targets = inputs.to(device), targets.to(device)
+        optimizer.zero_grad()
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+        loss.backward()
+        optimizer.step()
+        
+        train_loss += loss.item()
+        _, predicted = outputs.max(1)
+        total += targets.size(0)
+        correct += predicted.eq(targets).sum().item()
+        
+        if batch_idx % 100 == 0:
+            print(f'Epoch: {epoch} [{batch_idx}/{len(trainloader)}] Loss: {train_loss/(batch_idx+1):.3f} | Acc: {100.*correct/total:.3f}%')
+
+def test(epoch):
+    model.eval()
+    test_loss = 0
+    correct = 0
+    total = 0
+    with torch.no_grad():
+        for batch_idx, (inputs, targets) in enumerate(testloader):
+            inputs, targets = inputs.to(device), targets.to(device)
+            outputs = model(inputs)
+            loss = criterion(outputs, targets)
+            
+            test_loss += loss.item()
+            _, predicted = outputs.max(1)
+            total += targets.size(0)
+            correct += predicted.eq(targets).sum().item()
+    
+    print(f'Test Epoch: {epoch} Loss: {test_loss/(batch_idx+1):.3f} | Acc: {100.*correct/total:.3f}%')
+
+# 训练 10 个 epoch
+for epoch in range(10):
+    train(epoch)
+    test(epoch)
+</pre>
+
+                        <p><strong>PaddlePaddle 训练循环</strong>：</p>
+
+                        <pre class="code-block">
+def train(epoch):
+    model.train()
+    train_loss = 0
+    correct = 0
+    total = 0
+    for batch_idx, (inputs, targets) in enumerate(trainloader()):
+        # Paddle 数据格式为 [N, H, W, C]，需转换为 [N, C, H, W]
+        inputs = paddle.transpose(inputs, [0, 3, 1, 2])
+        
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+        
+        # 反向传播和优化
+        loss.backward()
+        optimizer.step()
+        optimizer.clear_grad()  # 或根据版本使用 optimizer.clear_gradient()
+        
+        train_loss += loss.numpy()[0]
+        _, predicted = paddle.argmax(outputs, axis=1), paddle.argmax(outputs, axis=1)
+        total += targets.shape[0]
+        correct += (predicted == targets).sum().numpy()
+        
+        if batch_idx % 100 == 0:
+            print(f'Epoch: {epoch} [{batch_idx}/{len(trainloader)}] Loss: {train_loss/(batch_idx+1):.3f} | Acc: {100.*correct/total:.3f}%')
+
+def test(epoch):
+    model.eval()
+    test_loss = 0
+    correct = 0
+    total = 0
+    with paddle.no_grad():
+        for batch_idx, (inputs, targets) in enumerate(testloader()):
+            inputs = paddle.transpose(inputs, [0, 3, 1, 2])
+            outputs = model(inputs)
+            loss = criterion(outputs, targets)
+            
+            test_loss += loss.numpy()[0]
+            _, predicted = paddle.argmax(outputs, axis=1)
+            total += targets.shape[0]
+            correct += (predicted == targets).sum().numpy()
+    
+    print(f'Test Epoch: {epoch} Loss: {test_loss/(batch_idx+1):.3f} | Acc: {100.*correct/total:.3f}%')
+
+# 训练
+for epoch in range(10):
+    train(epoch)
+    test(epoch)
+</pre>
+
+                        <p><strong>关键差异</strong>：</p>
+
+                        <ol>
+                            <li><strong>数据格式</strong>：Paddle 默认图像格式为 NHWC（TensorFlow 风格），PyTorch 为 NCHW。需使用
+                                <code>paddle.transpose</code> 转换。</li>
+                            <li><strong>梯度清零</strong>：PyTorch 必须在 backward 前 zero_grad()；Paddle 在 step() 后 clear_grad()。
+                            </li>
+                            <li><strong>张量取值</strong>：PyTorch 使用 <code>.item()</code> 获取标量值；Paddle 使用
+                                <code>.numpy()[0]</code>。</li>
+                            <li><strong>推理模式</strong>：PyTorch 使用 <code>model.eval()</code> +
+                                <code>torch.no_grad()</code>；Paddle 使用 <code>model.eval()</code> +
+                                <code>paddle.no_grad()</code>。</li>
+                        </ol>
+
+                        <h4>任务四：性能基准测试与模型保存（20分）</h4>
+
+                        <p>使用相同硬件环境（如单卡 NVIDIA RTX 3090）测试两框架性能：</p>
+
+                        <pre class="code-block">
+# PyTorch 模型保存/加载
+torch.save(model.state_dict(), 'resnet18_torch.pth')
+# 加载
+model = ResNet18()
+model.load_state_dict(torch.load('resnet18_torch.pth'))
+model.eval()
+
+# Paddle 模型保存/加载（动态图）
+paddle.save(model.state_dict(), 'resnet18_paddle.pdparams')
+paddle.save(optimizer.state_dict(), 'resnet18_paddle.pdopt')
+# 加载
+state_dict = paddle.load('resnet18_paddle.pdparams')
+model.set_state_dict(state_dict)
+</pre>
+
+                        <p><strong>性能对比维度</strong>：</p>
+
+                        <ol>
+                            <li><strong>训练速度</strong>：记录每个 epoch 耗时（秒）</li>
+                            <li><strong>显存占用</strong>：使用 <code>nvidia-smi</code> 或框架 API 监测峰值显存</li>
+                            <li><strong>收敛性</strong>：绘制训练损失曲线，比较收敛速度和最终精度</li>
+                            <li><strong>易用性</strong>：统计代码行数、API 调用复杂度</li>
+                        </ol>
+
+                        <p><strong>预期结果分析</strong>：</p>
+
+                        <ul>
+                            <li>两者在精度上应无明显差异（>90% on CIFAR-10）</li>
+                            <li>Paddle 在国产硬件（如昆仑芯）上可能有优化优势</li>
+                            <li>PyTorch 社区生态更丰富（预训练模型、第三方库）</li>
+                            <li>两者 API 设计趋同，迁移成本较低</li>
+                        </ul>
+
+                        <h3>拓展任务</h3>
+                        <ol>
+                            <li>尝试将 PyTorch 模型转换为 ONNX，再用 Paddle2ONNX 工具转为 Paddle 格式，验证跨框架互操作性。</li>
+                            <li>在 MindSpore 中实现相同模型，比较自动并行与手动并行的差异（需多卡环境）。</li>
+                            <li>使用 TensorFlow/Keras 实现，比较代码简洁度（Keras Sequential API 通常代码量最少）。</li>
+                        </ol>
+
+                        <div
+                            style="page-break-before: always; text-align: center; padding-top: 10cm; font-size: 14pt; line-height: 2;">
+                            <p><strong>模块四 完</strong></p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+    </div>
+
+    <script>
+        function exportToDocx() {
+            const content = document.getElementById("content-to-export").innerHTML;
+            const html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        body { font-family: "SimSun","宋体",serif; font-size: 12pt; line-height: 1.8; }
+                    </style>
+                </head>
+                <body>${content}</body>
+                </html>`;
+            const converted = htmlDocx.asBlob(html);
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(converted);
+            link.download = "模块四 深度学习范式与工具链.docx";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }
+    </script>
+
+</body>
+
+</html>
+
+                        

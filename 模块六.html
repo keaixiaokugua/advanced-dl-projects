@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级人工智能与深度学习项目化教程 - 模块六（循环神经网络与自然语言处理）</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js "></script>
+    <style>
+        @page {
+            size: 21cm 29.7cm;
+            margin: 2.54cm 3.17cm 2.54cm 3.17cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SimSun", "宋体", serif;
+            font-size: 12pt;
+            line-height: 1.8;
+            color: #000;
+            width: 16cm;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 24pt 0 12pt 0;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12pt;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 18pt 0 6pt 0;
+            border-left: 4px solid #000;
+            padding-left: 12pt;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        p {
+            text-indent: 2em;
+            margin-bottom: 6pt;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .no-indent {
+            text-indent: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12pt 0;
+            border: 1px solid #000;
+            font-size: 10.5pt;
+        }
+
+        th {
+            background: #e6e6e6;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #000;
+            padding: 6pt;
+        }
+
+        td {
+            border: 1px solid #000;
+            padding: 6pt;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        pre {
+            font-family: "Courier New", monospace;
+            font-size: 10pt;
+            background: #f2f2f2;
+            border-left: 3px solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            text-indent: 0;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        code {
+            font-family: "Courier New", monospace;
+            background: #f2f2f2;
+            padding: 1pt 3pt;
+            font-size: 10pt;
+        }
+
+        .highlight-box {
+            border: 1px solid #000;
+            padding: 10pt;
+            margin: 12pt 0;
+            background: #f9f9f9;
+            text-indent: 0;
+        }
+
+        .highlight-box p {
+            text-indent: 0;
+            margin-bottom: 4pt;
+        }
+
+        .case-box {
+            border-left: 3pt solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            background: #fafafa;
+            text-indent: 0;
+        }
+
+        .case-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        .formula {
+            text-align: center;
+            margin: 12pt 0;
+            font-style: italic;
+            text-indent: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        ul,
+        ol {
+            margin: 6pt 0 6pt 24pt;
+            padding-left: 24pt;
+        }
+
+        li {
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        dl {
+            margin: 8pt 0;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 6pt;
+            margin-bottom: 2pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        dd {
+            margin-left: 24pt;
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        .exercise {
+            border: 1px solid #000;
+            padding: 12pt;
+            margin: 18pt 0;
+            background: #f9f9f9;
+            page-break-inside: avoid;
+        }
+
+        .exercise-title {
+            font-weight: bold;
+            font-size: 14pt;
+            margin-bottom: 8pt;
+            text-align: center;
+            font-family: "SimHei", "黑体";
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4pt;
+        }
+
+        .question {
+            margin-bottom: 10pt;
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+        }
+
+        .tip-box {
+            border: 1px solid #0066cc;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #e6f2ff;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .warning-box {
+            border: 1px solid #cc0000;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #ffe4e1;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0066cc;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            background: #0052a3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>模块六 循环神经网络（RNN）与自然语言处理</h1>
+
+    <p>自然语言处理（Natural Language Processing,
+        NLP）是人工智能领域中最具挑战性的方向之一，旨在使计算机能够理解、解释和生成人类语言。与图像数据不同，自然语言具有高度的序列性、离散性和语义复杂性：词语按特定顺序排列形成句子，离散的符号承载着丰富的上下文依赖和逻辑关系；语言中存在长期的上下文依赖、复杂的句法结构和微妙的语义隐含；同一词汇在不同语境下可能具有完全不同的含义，且语言本身随时间不断演化。传统的机器学习方法在处理序列数据时面临维度灾难和语义鸿沟的困境，而循环神经网络（Recurrent
+        Neural Network, RNN）及其变体的出现，为建模序列数据提供了强大的数学框架。</p>
+
+    <p>从早期的统计语言模型（N-gram）到神经网络语言模型（NNLM），从RNN、LSTM到Transformer架构，从Word2Vec词嵌入到BERT、GPT等预训练大模型，NLP技术在过去十年间经历了革命性的发展。现代智能系统如语音助手（Siri、Alexa、小爱同学）、机器翻译（Google
+        Translate、DeepL）、智能客服、文本生成工具（ChatGPT）等都深度依赖这些技术。本模块将系统阐述序列建模的理论基础，深入剖析RNN架构的设计原理与局限性，详解长短期记忆网络（LSTM）和门控循环单元（GRU）对长期依赖问题的解决方案，探讨从Word2Vec到BERT的词嵌入与预训练技术革命，分析注意力机制（Attention
+        Mechanism）如何革新序列建模，并最终通过新闻文本分类、命名实体识别与机器翻译的实战项目，构建完整的NLP技术体系。通过本模块学习，读者将掌握处理序列数据的核心算法，理解预训练语言模型的机制，具备开发工业级文本处理系统的能力。
+    </p>
+
+    <div class="highlight-box">
+        <p><strong>模块学习目标：</strong></p>
+        <ol>
+            <li>理解RNN的生物启发机制与数学模型，掌握序列建模的基本范式（many-to-one、many-to-many等）与参数共享原理</li>
+            <li>深入分析长期依赖问题（梯度消失与爆炸），掌握LSTM和GRU的门控机制、细胞状态与梯度流动原理</li>
+            <li>理解词嵌入技术（Word2Vec、GloVe、FastText）的数学基础，掌握分布式表示、负采样与全局统计的学习机制</li>
+            <li>掌握注意力机制（Attention Mechanism）与自注意力（Self-Attention）的原理，理解Transformer架构的革新意义</li>
+            <li>掌握预训练语言模型（BERT、GPT、ERNIE）的架构特点、预训练任务与微调策略，理解上下文相关嵌入</li>
+            <li>掌握文本分类、序列标注（NER）、机器翻译的模型设计与训练技巧，熟悉BLEU、ROUGE等评估指标</li>
+            <li>完成端到端的NLP项目：基于BERT的新闻分类、基于BiLSTM-CRF的命名实体识别与基于Seq2Seq+Attention的机器翻译</li>
+        </ol>
+    </div>
+
+    <h2>6.1 RNN简介：序列建模的生物启发与理论奠基</h2>
+
+    <p>人类认知过程本质上具有强烈的时序性和连贯性。当我们阅读一段文字、聆听一段对话或思考一个问题时，大脑并非孤立地处理每一个输入符号，而是将当前信息与过去的记忆状态相结合，形成对上下文的动态理解。这种对历史信息的保持和更新机制，正是循环神经网络设计的核心灵感来源。与卷积神经网络处理空间局部性不同，RNN专注于捕捉时间维度上的依赖关系，为序列数据建模提供了通用的计算框架。
+    </p>
+
+    <h3>6.1.1 生物神经网络的时序处理机制</h3>
+
+    <p>生物神经系统，尤其是大脑皮层和海马体，展现出对时间序列信息的卓越处理能力。神经科学研究显示，前额叶皮层（Prefrontal
+        Cortex）的神经元具有持续性的电活动，能够在刺激消失后仍保持对信息的"记忆"，这种神经延迟活动（Persistent Neural Activity）被认为是工作记忆（Working
+        Memory）的神经基础。当处理语言时，大脑并非逐词重置状态，而是维护一个动态更新的语境表征，使得多义词（如"bank"在"river bank"与"bank account"中）能够根据前文得到正确理解。</p>
+
+    <p>从计算神经科学角度，递归处理（Recurrent Processing）是大脑信息处理的基本范式。不同于前馈网络（Feedforward Network）的信息单向流动，生物神经网络存在大量的循环连接（Recurrent
+        Connections），允许信息在时间步之间传递和积累。Hopfield网络（1982）和早期的Boltzmann机尝试用数学模型描述这种循环连接的记忆存储机制，虽然这些模型在优化和扩展性上存在局限，但确立了"网络状态可作为记忆载体"的核心思想。
+    </p>
+
+    <p>具体到语言处理，大脑左半球的前语言区（Broca区）和颞叶上部（Wernicke区）协同工作，前者负责语法处理和序列生成，后者负责语义理解。功能性磁共振成像（fMRI）研究表明，处理长句时这些区域展现出持续的活动模式，暗示着对历史上下文的动态维护。RNN的隐藏状态（Hidden
+        State）正是对这种生物记忆机制的抽象数学建模。</p>
+
+    <h3>6.1.2 从感知机到RNN：架构的演进</h3>
+
+    <p>要理解RNN的诞生，需要回溯神经网络发展的历史脉络。1958年，Frank
+        Rosenblatt提出的感知机（Perceptron）只能处理静态输入，缺乏对时间维度的建模能力。1980年代，随着反向传播算法的重新发现和推广应用，多层感知机（MLP）能够学习复杂的非线性映射，但在处理变长序列时面临结构性困难：输入维度必须固定，且无法捕捉序列中的顺序信息。
+    </p>
+
+    <p>1986年，Michael Jordan提出了Jordan网络，首次引入了"状态单元"（State Units）的概念，这些单元接收输出层的反馈并影响下一时刻的处理，形成了最简单的循环结构。1990年，Jeffrey
+        Elman在Jordan网络基础上提出了Elman网络（简单循环网络，Simple Recurrent Network,
+        SRN），明确了隐藏层到自身的连接，即隐藏状态递归更新机制。Elman网络能够学习简单的语法规则（如预测单词的下一个字母），展示了RNN学习有限状态自动机（Finite State
+        Automata）的潜力，被视为现代RNN的雏形。</p>
+
+    <p>然而，早期的RNN训练面临严峻的梯度消失（Vanishing Gradient）和梯度爆炸（Exploding
+        Gradient）问题。1997年，Hochreiter和Schmidhuber提出了长短期记忆网络（LSTM），通过引入门控机制和恒定误差传送带（Constant Error Carousel,
+        CEC），从根本上解决了长期依赖问题，使RNN能够学习跨越数百时间步的关联。此后，RNN在语音识别（Tandem模型、CTC损失）、机器翻译（Encoder-Decoder框架）等领域取得突破性进展。</p>
+
+    <p>2010年后，随着大数据（如Google Billion Word Corpus）和GPU计算的普及，RNN架构快速迭代：2014年Cho等人提出GRU（Gated Recurrent
+        Unit）简化门控结构；2014年Bahdanau等人引入注意力机制（Attention
+        Mechanism），使RNN能够动态关注输入序列的不同部分；2017年Transformer架构的出现，虽然摒弃了循环结构，但继承了序列建模的核心思想，通过自注意力（Self-Attention）实现并行化计算，开启了预训练语言模型（BERT、GPT）的新时代。
+    </p>
+
+    <h3>6.1.3 序列数据的数学表征与建模范式</h3>
+
+    <p>序列数据的核心特征是元素间的顺序依赖关系。与独立同分布（i.i.d.）的静态数据不同，序列数据（文本、语音、时间序列）中当前时刻的观测值往往依赖于历史观测。数学上，一个长度为T的序列可表示为<strong>x</strong>
+        = (x₁, x₂, ..., xₜ)，其中xₜ ∈ ℝᵈ（d维特征）。序列建模的目标是学习条件概率分布：</p>
+
+    <div class="formula">
+        P(x₁, x₂, ..., xₜ) = Π<sub>t=1</sub><sup>T</sup> P(xₜ | x<sub>&lt;t</sub>)
+    </div>
+
+    <p>其中x<sub>&lt;t</sub> = (x₁, ...,
+        xₜ₋₁)表示历史信息。这种自回归（Autoregressive）建模方式要求模型能够压缩和表示历史信息，即维护一个状态（State）或上下文（Context）向量。</p>
+
+    <p>根据输入输出序列的长度关系，序列建模任务可分为四类架构：</p>
+
+    <ul>
+        <li><strong>一对一（One-to-One）</strong>：标准的前馈网络，输入输出均为固定大小，如图像分类。每个输入独立处理，无序列依赖。</li>
+        <li><strong>一对多（One-to-Many）</strong>：输入单一向量，输出序列，如图像描述生成（Image Captioning），输入图像特征，输出描述文本；或音乐生成，输入风格向量，输出音符序列。
+        </li>
+        <li><strong>多对一（Many-to-One）</strong>：输入序列，输出单一向量，如情感分析（输入句子，输出情感类别）、文本分类（垃圾邮件检测）、语音识别（输入音频帧序列，输出文本）。</li>
+        <li><strong>多对多（Many-to-Many）</strong>：输入输出均为序列，可进一步分为：
+            <ul>
+                <li>同步多对多（Many-to-Many Sync）：输入输出长度相等且对齐，如视频逐帧分类（输入输出同步），字符级语音识别。</li>
+                <li>异步多对多（Many-to-Many Async）：输入输出长度不等，如机器翻译（输入中文句子，输出英文句子，长度不同），需要Encoder-Decoder架构。</li>
+            </ul>
+        </li>
+    </ul>
+
+    <p>RNN的通用性体现在通过相同的计算单元和参数共享，处理任意长度的序列，且模型复杂度不随序列长度线性增长（得益于参数在时间步间的共享）。这种参数共享也赋予了RNN平移不变性（Shift
+        Invariance），即学习到的模式可以在序列的不同位置复用。</p>
+
+    <h2>6.2 RNN架构与序列建模</h2>
+
+    <p>循环神经网络的核心在于其循环连接结构，允许信息在时间维度上持续传递。本节详细阐述RNN的前向传播机制、通过时间反向传播（BPTT）算法，以及序列到序列（Seq2Seq）建模的基本框架。</p>
+
+    <h3>6.2.1 RNN基本结构与数学模型</h3>
+
+    <p>标准RNN（vanilla RNN或Elman RNN）在每个时间步t执行相同的计算单元，维护一个隐藏状态（Hidden State）hₜ，该状态作为"记忆"编码了直到时间t的历史信息。</p>
+
+    <p><strong>前向传播方程</strong>：</p>
+
+    <div class="formula">
+        hₜ = tanh(W<sub>hh</sub>hₜ₋₁ + W<sub>xh</sub>xₜ + b<sub>h</sub>)<br>
+        yₜ = W<sub>hy</sub>hₜ + b<sub>y</sub>
+    </div>
+
+    <p>其中：
+    <ul>
+        <li>xₜ ∈ ℝᵈ：时间步t的输入向量（如词嵌入）。</li>
+        <li>hₜ ∈ ℝʰ：时间步t的隐藏状态（h为隐藏单元数）。</li>
+        <li>yₜ ∈ ℝᵒ：时间步t的输出（如词汇表上的概率分布）。</li>
+        <li>W<sub>hh</sub> ∈ ℝʰˣʰ：隐藏层到隐藏层的权重矩阵（循环权重）。</li>
+        <li>W<sub>xh</sub> ∈ ℝʰˣᵈ：输入到隐藏层的权重矩阵。</li>
+        <li>W<sub>hy</sub> ∈ ℝᵒˣʰ：隐藏层到输出的权重矩阵。</li>
+        <li>b<sub>h</sub>, b<sub>y</sub>：偏置项。</li>
+    </ul>
+    </p>
+
+    <p>tanh作为隐藏层的激活函数，将状态压缩到(-1,1)范围，防止数值爆炸。输出层通常使用Softmax（分类任务）或线性激活（回归任务）。</p>
+
+    <p><strong>参数共享（Parameter Sharing）</strong>：RNN在每个时间步使用相同的权重矩阵（W<sub>hh</sub>, W<sub>xh</sub>,
+        W<sub>hy</sub>），这使得模型能够处理任意长度的序列，且参数量不随序列长度增加。这种权重共享也意味着RNN学习的是时间不变的转换规则，即处理序列中不同位置时遵循相同的"逻辑"。</p>
+
+    <p><strong>计算图展开（Unfolding/Rolling Out）</strong>：虽然RNN包含循环，但在计算和求导时，可将其按时间步展开为前馈网络（Unfolded
+        Network）。对于长度为T的序列，展开后的网络有T层，每层对应一个时间步，层间共享权重。这种展开视角是理解BPTT算法的关键。</p>
+
+    <h3>6.2.2 通过时间反向传播（BPTT）与梯度问题</h3>
+
+    <p>训练RNN使用基于梯度的优化方法（如SGD、Adam），需要计算损失函数对参数的梯度。由于参数在时间步间共享，梯度计算需要考虑当前时间步输出对所有历史时间步的依赖。</p>
+
+    <p>定义时间步t的损失为Lₜ（如交叉熵损失），总损失为各时间步损失之和（或平均）：</p>
+
+    <div class="formula">
+        L = Σ<sub>t=1</sub><sup>T</sup> Lₜ
+    </div>
+
+    <p>考虑隐藏层权重W<sub>hh</sub>的梯度。根据链式法则，时间步t的损失对W<sub>hh</sub>的梯度为：</p>
+
+    <div class="formula">
+        ∂Lₜ/∂W<sub>hh</sub> = ∂Lₜ/∂hₜ · ∂hₜ/∂W<sub>hh</sub>
+    </div>
+
+    <p>由于hₜ依赖于hₜ₋₁，hₜ₋₁依赖于hₜ₋₂，依此类推，需要递归应用链式法则：</p>
+
+    <div class="formula">
+        ∂hₜ/∂hₖ = Π<sub>i=k+1</sub><sup>t</sup> ∂hᵢ/∂hᵢ₋₁ = Π<sub>i=k+1</sub><sup>t</sup> W<sub>hh</sub><sup>T</sup> ·
+        diag(1 - tanh²(·))
+    </div>
+
+    <p>其中diag(1 - tanh²(·))是tanh激活的雅可比矩阵（对角阵）。这导致梯度是矩阵W<sub>hh</sub>的幂次与导数项的连乘。</p>
+
+    <p><strong>梯度消失与爆炸的数学分析</strong>：当t-k较大（长期依赖）时，梯度的行为取决于W<sub>hh</sub>的特征值。设W<sub>hh</sub>的谱半径（最大特征值绝对值）为ρ：
+    <ul>
+        <li>若ρ < 1，矩阵幂W<sub>hh</sub><sup>k</sup>随k增大指数级衰减（梯度消失），导致远距离历史信息无法影响当前更新；</li>
+        <li>若ρ > 1，矩阵幂指数级增长（梯度爆炸），导致参数更新不稳定，损失函数值剧烈震荡。</li>
+    </ul>
+    </p>
+
+    <p>由于激活函数导数（1-tanh²）最大值为1，实际衰减/增长更为严重。这使得标准RNN难以学习跨越超过10-20时间步的依赖关系。</p>
+
+    <p><strong>Truncated
+            BPTT（TBPTT）</strong>：为降低计算复杂度和缓解梯度问题，实际训练时常截断反向传播的时间深度，只回溯固定长度（如20-50步）的梯度，将更早的历史视为常量。这在实践中有效，但限制了学习超长依赖的能力。
+    </p>
+
+    <p><strong>梯度裁剪（Gradient
+            Clipping）</strong>：针对梯度爆炸，设置梯度范数的上限（如5或10），当梯度超过阈值时进行缩放，保持方向但限制步长，有效稳定训练。对于梯度消失，更根本的解决方案是改变架构（如LSTM）。</p>
+
+    <h3>6.2.3 双向RNN与深度RNN架构</h3>
+
+    <p>标准RNN只能利用过去的信息（因果性），但在许多NLP任务中（如文本分类、命名实体识别），未来的上下文对理解当前词同样重要。<strong>双向RNN（Bidirectional RNN,
+            Bi-RNN）</strong>同时维护前向和后向两个隐藏状态：</p>
+
+    <ul>
+        <li>前向层（Forward Layer）：按从左到右顺序处理序列，得到h⃗ₜ。</li>
+        <li>后向层（Backward Layer）：按从右到左顺序处理序列，得到h⃖ₜ。</li>
+    </ul>
+
+    <p>最终的隐藏状态（或输出）是两者的拼接（或求和）：hₜ = [h⃗ₜ; h⃖ₜ]（维度翻倍）。Bi-RNN能够同时捕捉过去和未来的上下文，显著提升序列标注任务的性能，但增加了计算量，且不适合实时生成任务（无法看到未来）。</p>
+
+    <p><strong>深度RNN（Deep RNN）</strong>：类似于CNN的深层堆叠，RNN也可以构建多层结构（Stacked RNN或Multi-layer
+        RNN）。第l层的隐藏状态作为第l+1层的输入。深层RNN能够学习更复杂的层次化特征（底层捕捉词汇/音素特征，高层捕捉句法/语义特征），但训练难度和计算成本显著增加。实践中，2-4层的RNN往往效果最佳，更深层的RNN容易过拟合且难以训练。
+    </p>
+
+    <h2>6.3 LSTM与GRU：解决长期依赖问题</h2>
+
+    <p>标准RNN的致命弱点在于难以捕捉长期依赖（Long-term Dependencies）。当序列长度增加时，梯度消失使得远距离的历史信息无法在隐藏状态中保留，导致模型"遗忘"早期输入。例如，在句子"The cat, which
+        already ate ..., was
+        full"中，动词"was"需要与主语"cat"保持数的一致，但中间的长从句可能使RNN忘记主语的单复数。长短期记忆网络（LSTM）和门控循环单元（GRU）通过引入门控机制（Gating
+        Mechanism）和恒定的梯度流动路径，有效解决了这一难题。</p>
+
+    <h3>6.3.1 LSTM架构与门控机制详解</h3>
+
+    <p>LSTM（Long Short-Term Memory，Hochreiter & Schmidhuber, 1997）的核心创新是引入了<strong>细胞状态（Cell
+            State）</strong>或<strong>记忆细胞（Memory
+            Cell）</strong>，记为Cₜ，作为信息的"传送带"，贯穿整个链条，仅进行线性交互（乘法和加法），易于保持长期信息。同时，通过<strong>门控（Gates）</strong>结构（Sigmoid神经网络层与逐元素乘法的组合）控制信息的流动：决定丢弃什么信息，添加什么新信息，以及输出什么信息。
+    </p>
+
+    <p><strong>LSTM的核心组件与数学表达</strong>：</p>
+
+    <ol>
+        <li><strong>遗忘门（Forget Gate）</strong>：决定从细胞状态中丢弃什么信息。<br>
+            fₜ = σ(W<sub>f</sub>·[hₜ₋₁, xₜ] + b<sub>f</sub>)<br>
+            输出0-1之间的数值（1表示"完全保留"，0表示"完全丢弃"），作用于Cₜ₋₁。例如，在处理新主题时，可能需要忘记旧主题的信息。</li>
+
+        <li><strong>输入门（Input Gate）</strong>：决定什么新信息存入细胞状态。包含两部分：<br>
+            iₜ = σ(W<sub>i</sub>·[hₜ₋₁, xₜ] + b<sub>i</sub>)（更新程度）<br>
+            C̃ₜ = tanh(W<sub>C</sub>·[hₜ₋₁, xₜ] + b<sub>C</sub>)（候选状态）</li>
+
+        <li><strong>细胞状态更新（Cell State Update）</strong>：<br>
+            Cₜ = fₜ ⊙ Cₜ₋₁ + iₜ ⊙ C̃ₜ<br>
+            其中⊙表示逐元素乘法（Hadamard积）。这是LSTM的关键：通过遗忘门和输入门的协调，细胞状态可以几乎不变地传递（若fₜ≈1, iₜ≈0），实现长期记忆。该路径上的梯度流动为常数（接近1），避免了梯度消失。
+        </li>
+
+        <li><strong>输出门（Output Gate）</strong>：决定基于细胞状态输出什么值。<br>
+            oₜ = σ(W<sub>o</sub>·[hₜ₋₁, xₜ] + b<sub>o</sub>)<br>
+            hₜ = oₜ ⊙ tanh(Cₜ)<br>
+            隐藏状态hₜ是细胞状态的过滤版本（通过tanh压缩到-1到1，再经输出门筛选）。</li>
+    </ol>
+
+    <p><strong>梯度流动分析</strong>：在反向传播时，细胞状态的梯度流为：</p>
+
+    <div class="formula">
+        ∂Cₜ/∂Cₜ₋₁ = fₜ（忽略其他门的梯度）
+    </div>
+
+    <p>若遗忘门fₜ接近1（决定保留记忆），梯度可以几乎不衰减地反向传播，解决了梯度消失问题。遗忘门可视为"恒定误差传送带"（Constant Error Carousel,
+        CEC）的控制开关。实践中，初始化遗忘门偏置为1（或0.5）有助于初始阶段保留信息。</p>
+
+    <h3>6.3.2 LSTM的变体与GRU架构</h3>
+
+    <p>LSTM有多种变体，主要区别在于门控的连接方式和细胞状态的更新逻辑。流行的变体包括：</p>
+
+    <ul>
+        <li><strong>Peephole连接</strong>：让门控层不仅看hₜ₋₁和xₜ，也看Cₜ₋₁（或Cₜ），增强对当前记忆状态的感知（如Gers & Schmidhuber, 2000）。</li>
+        <li><strong>耦合遗忘门和输入门</strong>：同时决定遗忘什么和添加什么，确保细胞状态更新是有取舍的（如遗忘0.2则输入0.2），减少冗余。</li>
+    </ul>
+
+    <p><strong>GRU（Gated Recurrent Unit，Cho et al., 2014）</strong>是LSTM的简化版，合并细胞状态和隐藏状态，将遗忘门和输入门整合为<strong>更新门（Update
+            Gate）</strong>，并引入<strong>重置门（Reset Gate）</strong>：</p>
+
+    <ul>
+        <li><strong>更新门</strong>（zₜ）：决定保留多少旧状态，引入多少新候选状态。类似于LSTM的遗忘门。</li>
+        <li><strong>重置门</strong>（rₜ）：决定计算候选状态时忽略多少过去的信息，允许模型"忘记"不相关的历史。</li>
+    </ul>
+
+    <p><strong>GRU的数学表达</strong>：</p>
+
+    <div class="formula">
+        zₜ = σ(W<sub>z</sub>·[hₜ₋₁, xₜ])<br>
+        rₜ = σ(W<sub>r</sub>·[hₜ₋₁, xₜ])<br>
+        h̃ₜ = tanh(W·[rₜ ⊙ hₜ₋₁, xₜ])<br>
+        hₜ = (1 - zₜ) ⊙ hₜ₋₁ + zₜ ⊙ h̃ₜ
+    </div>
+
+    <p>GRU参数量比LSTM少约25%（少一个门和相关的权重矩阵），计算更快，且在许多任务上表现与LSTM相当甚至更好。选择LSTM还是GRU通常基于验证集实验，GRU通常作为默认首选，除非任务需要LSTM的精细记忆控制（如需要精确控制何时遗忘/记忆的复杂序列）。
+    </p>
+
+    <h3>6.3.3 序列到序列（Seq2Seq）架构与注意力机制</h3>
+
+    <p>对于机器翻译、文本摘要等输入输出长度不等的任务，<strong>Encoder-Decoder（编码器-解码器）</strong>或<strong>Sequence-to-Sequence（Seq2Seq）</strong>架构成为标准方案。
+    </p>
+
+    <p><strong>编码器（Encoder）</strong>：通常是一个双向RNN（LSTM或GRU），将输入序列（如源语言句子）压缩为一个固定长度的上下文向量（Context
+        Vector）c，通常是最后一个时间步的隐藏状态，或所有隐藏状态的某种池化（如平均）。</p>
+
+    <p><strong>解码器（Decoder）</strong>：另一个RNN，以上下文向量c为初始隐藏状态，逐步生成输出序列（如目标语言句子）。解码器在每个时间步的输入包括：前一时刻的隐藏状态、前一时刻的预测输出（或真实标签，训练时使用Teacher
+        Forcing），以及（可选）上下文向量c。</p>
+
+    <p><strong>Teacher Forcing</strong>：训练时，解码器使用真实的前一时刻标签作为当前输入，而非自己上一时刻的预测。这加速收敛，但可能导致Exposure Bias（训练和推理时的输入分布不一致）。
+    </p>
+
+    <p><strong>注意力机制（Attention
+            Mechanism）</strong>：Bahdanau等人（2014）提出，解决固定长度上下文向量c的信息瓶颈问题。注意力允许解码器在生成每个词时"查看"编码器的所有隐藏状态，并根据相关性动态加权：</p>
+
+    <div class="formula">
+        cₜ = Σ<sub>j=1</sub><sup>T</sup> α<sub>tj</sub>h<sub>j</sub><br>
+        α<sub>tj</sub> = softmax(score(sₜ₋₁, h<sub>j</sub>))<br>
+        score(sₜ₋₁, h<sub>j</sub>) = v<sub>a</sub><sup>T</sup>tanh(W<sub>s</sub>sₜ₋₁ + W<sub>h</sub>h<sub>j</sub>)
+    </div>
+
+    <p>其中sₜ₋₁是解码器上一时刻的隐藏状态，h<sub>j</sub>是编码器第j步的隐藏状态，α<sub>tj</sub>是注意力权重。这使得模型能够建立输入输出间的软对齐（Soft Alignment），显著提升翻译质量。
+    </p>
+
+    <h2>6.4 词嵌入与分布式表示：从符号到语义空间</h2>
+
+    <p>自然语言是离散的符号系统，而神经网络需要连续的数值输入。传统的独热编码（One-Hot
+        Encoding）将词汇视为独立的原子单位，维度高（词汇表大小）且无法捕捉词间语义关系（如"king"和"queen"的相似性）。<strong>词嵌入（Word
+            Embedding）</strong>通过将词汇映射到低维连续向量空间，使语义相似的词在向量空间中邻近，且能捕捉复杂的语义和语法关系（如向量算术：King - Man + Woman ≈
+        Queen）。本节从静态词嵌入（Word2Vec、GloVe、FastText）讲到动态预训练语言模型（ELMo、BERT），阐述NLP的分布式表示学习革命。</p>
+
+    <h3>6.4.1 分布式假设与词表示学习理论基础</h3>
+
+    <p><strong>分布式假设（Distributional Hypothesis）</strong>：语言学家Zellig Harris于1954年提出"You shall know a word by the company
+        it keeps"（通过上下文了解词义）。语义相似的词往往出现在相似的上下文环境中（如"茶杯"和"咖啡杯"常伴随"喝"、"热"等词）。</p>
+
+    <p><strong>独热编码的局限</strong>：词汇表大小为|V|的独热编码将第i个词表示为|V|维向量，只有第i位为1，其余为0。其问题包括：
+    <ul>
+        <li><strong>维度灾难</strong>：|V|通常10⁴-10⁶，向量稀疏且高维，导致计算和存储开销大。</li>
+        <li><strong>正交性</strong>：任意两个不同词的向量点积为0，无法度量相似性，丢失了词汇间的语义关联。</li>
+        <li><strong>无泛化性</strong>：无法处理未登录词（OOV），无法利用语义关联进行迁移。</li>
+    </ul>
+    </p>
+
+    <p><strong>稠密向量表示（Dense Vector
+            Representation）</strong>：将每个词映射为d维实数向量（d通常50-300，远小于|V|），通过神经网络从大规模语料中学习。相似的词具有相似的向量（余弦相似度高），且向量间的线性关系编码了语义关系。
+    </p>
+
+    <h3>6.4.2 Word2Vec：预测式词嵌入模型</h3>
+
+    <p>2013年，Tomas Mikolov等人在Google提出Word2Vec，包括两种架构：CBOW（Continuous Bag of
+        Words）和Skip-gram，通过浅层神经网络学习词向量，高效且效果优异，成为NLP的里程碑。</p>
+
+    <p><strong>CBOW模型</strong>：给定上下文词（窗口大小为m，即前后各m个词），预测中心词。输入是上下文词向量的平均或求和，输出是中心词的概率分布。适合小型数据集，对罕见词效果一般。目标函数为：</p>
+
+    <div class="formula">
+        J(θ) = (1/T) Σ<sub>t=1</sub><sup>T</sup> log p(w<sub>t</sub> | w<sub>t-m</sub>, ..., w<sub>t-1</sub>,
+        w<sub>t+1</sub>, ..., w<sub>t+m</sub>)
+    </div>
+
+    <p><strong>Skip-gram模型</strong>：给定中心词，预测周围上下文词。输入是中心词向量，输出是2m个上下文词的概率分布（多分类或独立二分类）。Skip-gram在大数据集上表现更好，能更好地捕捉罕见词的语义，是目前更常用的方法。
+    </p>
+
+    <p><strong>负采样（Negative
+            Sampling）</strong>：原始Skip-gram使用Softmax输出，计算量随词汇表大小线性增长（分母需计算所有词的得分）。负采样将多分类问题转化为二分类：给定词对（中心词w，上下文词c），判断c是否真的是w的上下文（正样本，来自语料），还是随机采样的噪声词（负样本，按词频分布采样）。目标函数为：
+    </p>
+
+    <div class="formula">
+        log σ(v'<sub>w</sub>ᵀv<sub>c</sub>) + Σ<sub>i=1</sub><sup>k</sup> log σ(-v'<sub>wᵢ</sub>ᵀv<sub>c</sub>)
+    </div>
+
+    <p>其中v是输入向量（中心词），v'是输出向量（上下文词），wᵢ是负样本（通常按词频分布的三次方根采样，即高频词更可能被采样为负样本，避免停用词过度影响）。k通常取5-20，远小于|V|，大幅加速训练。</p>
+
+    <p><strong>层次Softmax（Hierarchical Softmax）</strong>：另一种加速方法，使用霍夫曼树（Huffman
+        Tree）将词汇表组织为二叉树，每个词对应一个叶节点，将Softmax计算转化为树路径上的二分类（逻辑回归），复杂度从O(|V|)降至O(log|V|)。高频词路径短，计算更快。</p>
+
+    <h3>6.4.3 GloVe：基于全局统计的词向量</h3>
+
+    <p>Word2Vec是局部上下文窗口的预测模型，而GloVe（Global Vectors for Word Representation, Stanford, 2014）结合了全局统计信息（词共现矩阵）和局部上下文的优势。
+    </p>
+
+    <p>设X<sub>ij</sub>为词j出现在词i上下文中的次数（共现次数），X<sub>i</sub> = Σ<sub>k</sub>X<sub>ik</sub>为词i的总共现次数，P<sub>ij</sub> =
+        X<sub>ij</sub>/X<sub>i</sub>为条件概率。</p>
+
+    <p>GloVe的核心思想是：词向量应能编码共现概率的比值。定义词i和j的向量分别为w<sub>i</sub>和w̃<sub>j</sub>（实际上每个词有两个向量，最终可平均），目标是使：</p>
+
+    <div class="formula">
+        w<sub>i</sub>ᵀw̃<sub>j</sub> ≈ log(X<sub>ij</sub>)
+    </div>
+
+    <p>损失函数为加权最小二乘：</p>
+
+    <div class="formula">
+        J = Σ<sub>i,j=1</sub><sup>V</sup> f(X<sub>ij</sub>)(w<sub>i</sub>ᵀw̃<sub>j</sub> + b<sub>i</sub> +
+        b̃<sub>j</sub> - logX<sub>ij</sub>)²
+    </div>
+
+    <p>其中f(X<sub>ij</sub>)是加权函数，对罕见和频繁的共现进行降权（避免"the"、"and"等高频词的过度影响），对中等频率的共现给予更高权重。</p>
+
+    <h3>6.4.4 FastText与Subword信息</h3>
+
+    <p>Word2Vec和GloVe将词汇视为原子单位，无法处理未登录词（OOV）或词形变化（如"run"和"running"被视为不同词）。FastText（Bojanowski et al.,
+        2016）通过引入子词（Subword）信息解决此问题。</p>
+
+    <p>FastText将每个词表示为字符n-gram的向量和。例如，"where"在n=3时，子词包括&lt;wh, whe, her, ere,
+        re&gt;（加边界符号&lt;和&gt;）。词的向量为这些子词向量的平均。这使得FastText能够：
+    <ul>
+        <li>生成OOV词的向量（通过其子词）</li>
+        <li>共享词形变化间的表示（如"run"和"running"共享"run"子词）</li>
+        <li>对形态丰富的语言（如德语、土耳其语）特别有效</li>
+    </ul>
+    </p>
+
+    <h2>6.5 预训练语言模型：从静态嵌入到上下文动态表示</h2>
+
+    <p>Word2Vec和GloVe是<strong>静态词嵌入</strong>（Static Embeddings），每个词对应一个固定向量，无法解决一词多义（Polysemy）问题。例如，"bank"在"river
+        bank"和"bank account"中应有不同表示，但静态嵌入给出相同向量。<strong>上下文相关嵌入（Contextualized
+            Embeddings）</strong>根据词在句子中的具体上下文动态生成向量，成为现代NLP的基石。</p>
+
+    <h3>6.5.1 ELMo：深度上下文表示</h3>
+
+    <p>ELMo（Embeddings from Language Models, Peters et al.,
+        2018）使用双向LSTM在大规模语料上训练语言模型，每个词的表示是LSTM各层隐藏状态的加权和。具体地，对于一个词，ELMo生成2L+1个向量（L层双向LSTM的各层前向和后向隐藏状态，加上词嵌入层），通过任务特定的权重组合成最终表示。
+    </p>
+
+    <p>ELMo能够区分一词多义，且能捕捉句法（底层LSTM）和语义（高层LSTM）信息，但基于RNN的架构难以并行，且上下文融合能力有限。</p>
+
+    <h3>6.5.2 BERT：双向Transformer预训练</h3>
+
+    <p>BERT（Bidirectional Encoder Representations from Transformers, Devlin et al., 2018）彻底改变了NLP范式，引入MLM（Masked
+        Language Model）和NSP（Next Sentence Prediction）预训练任务，基于Transformer架构（自注意力机制），实现真正的双向上下文建模。</p>
+
+    <p><strong>Transformer架构基础</strong>：不同于RNN的串行处理，Transformer完全基于注意力机制（Attention
+        Mechanism），允许并行计算。核心是自注意力（Self-Attention）：</p>
+
+    <div class="formula">
+        Attention(Q, K, V) = softmax(QK<sup>T</sup>/√d<sub>k</sub>)V
+    </div>
+
+    <p>其中Q（Query）、K（Key）、V（Value）是输入序列的线性投影。自注意力使每个词能够直接关注序列中所有其他词，距离为O(1)，解决了RNN的长程依赖和串行计算瓶颈。</p>
+
+    <p><strong>BERT的预训练任务</strong>：
+    <ul>
+        <li><strong>MLM（Masked Language
+                Model）</strong>：随机遮蔽（Mask）输入序列中15%的词（其中80%替换为[MASK]，10%替换为随机词，10%保持不变），要求模型预测被遮蔽的原始词。这迫使模型基于双向上下文理解词义，而非像GPT那样只能从左到右（单向）预测。
+        </li>
+        <li><strong>NSP（Next Sentence Prediction）</strong>：给定两个句子A和B，判断B是否是A的下一句（50%正确，50%随机采样）。学习句子级别的关系，对问答、推理任务至关重要。
+        </li>
+    </ul>
+    </p>
+
+    <p>BERT-base包含12层Transformer块，隐藏维度768，参数量1.1亿；BERT-large包含24层，隐藏维度1024，参数量3.4亿。</p>
+
+    <h3>6.5.3 GPT系列与生成式预训练</h3>
+
+    <p>GPT（Generative Pre-Training, Radford et al., 2018）使用Transformer
+        Decoder（单向，带掩码自注意力）进行语言模型预训练。通过给定前t-1个词预测第t个词，GPT学习生成连贯的文本。</p>
+
+    <p>GPT-2、GPT-3扩大模型规模（从1.17亿到1750亿参数），展现出强大的零样本（Zero-Shot）和少样本（Few-Shot）学习能力。GPT系列特别适合文本生成任务（故事续写、对话、代码生成）。</p>
+
+    <h3>6.5.4 微调策略与下游任务适配</h3>
+
+    <p>预训练后，在下游任务（分类、问答、NER等）上，只需在BERT顶层添加简单的输出层（如Softmax分类器），以较小学习率（通常2e-5到5e-5）微调整个网络。相比从头训练，所需标注数据大幅减少（通常只需数千样本），且精度显著提升。
+    </p>
+
+    <p>对于序列标注任务（如NER），每个词的BERT表示输入分类层；对于句子对分类（如语义相似度），将两个句子拼接（加[SEP]分隔），取[CLS]标记的表示进行分类。</p>
+
+    <h2>6.6 NLP任务实战：分类、标注与生成</h2>
+
+    <p>本节详细阐述文本分类、序列标注（命名实体识别）和机器翻译的模型设计与训练技巧，涵盖评估指标与解码策略。</p>
+
+    <h3>6.6.1 文本分类架构演进</h3>
+
+    <p>从词袋模型（Bag of Words）到深度学习，文本分类经历了显著演进：</p>
+
+    <p><strong>基于RNN的分类</strong>：使用LSTM或GRU处理文本序列，取最后一个时间步的隐藏状态（或所有隐藏状态的平均/最大池化），输入全连接层分类。能够捕捉词序信息，但串行计算慢。</p>
+
+    <p><strong>基于CNN的分类（TextCNN）</strong>：将文本视为1D信号，使用不同窗口大小的卷积核（如2-gram、3-gram、4-gram）提取局部短语特征，经最大池化后拼接，输入分类层。Kim（2014）的TextCNN在多个基准上表现出色，训练速度快。
+    </p>
+
+    <p><strong>基于BERT的分类</strong>：使用BERT获取上下文相关的句向量（通常取[CLS]标记对应的隐藏状态），经简单的全连接层分类。当前SOTA方法。</p>
+
+    <h3>6.6.2 序列标注与BiLSTM-CRF</h3>
+
+    <p>命名实体识别（Named Entity Recognition, NER）是序列标注任务，需要为每个词分配标签（如B-PER, I-PER, O）。<strong>BiLSTM-CRF</strong>是经典架构：</p>
+
+    <ul>
+        <li><strong>BiLSTM层</strong>：捕捉上下文特征，输出每个词的标签分数。</li>
+        <li><strong>CRF层（Conditional Random Field）</strong>：建模标签间的转移约束（如I-PER不能紧跟B-ORG），通过维特比算法（Viterbi
+            Algorithm）解码全局最优标签序列，而非独立解码每个词。</li>
+    </ul>
+
+    <h3>6.6.3 机器翻译与评估指标</h3>
+
+    <p>机器翻译使用Seq2Seq+Attention架构。评估指标包括：</p>
+
+    <p><strong>BLEU（Bilingual Evaluation
+            Understudy）</strong>：计算候选翻译与参考翻译的n-gram（通常1-4元组）精确率的几何平均，加简短惩罚（防止短句得高分）。范围0-1，越接近1越好。</p>
+
+    <p><strong>ROUGE（Recall-Oriented Understudy for Gisting Evaluation）</strong>：主要用于摘要任务，计算召回率（n-gram重叠度）。</p>
+
+    <p><strong>文本生成解码策略</strong>：
+    <ul>
+        <li><strong>Greedy Decoding</strong>：每步选择概率最高的词。简单但容易陷入局部最优。</li>
+        <li><strong>Beam Search</strong>：维护k个最有可能的部分序列，平衡质量和多样性。</li>
+        <li><strong>Sampling</strong>：从概率分布中随机采样，引入温度参数T控制随机性。Top-k和Top-p（Nucleus）采样限制候选词范围，避免生成无意义词。</li>
+    </ul>
+    </p>
+
+    <h2>6.7 项目实践：端到端NLP系统开发</h2>
+
+    <h3>任务一：基于BERT的新闻文本分类</h3>
+
+    <p>使用THUCNews或AG News数据集，基于BERT-base-Chinese构建分类器。包括数据预处理（Tokenizer）、模型微调（不同学习率设置）、评估（准确率、F1、混淆矩阵）和注意力可视化。</p>
+
+    <h3>任务二：基于BiLSTM-CRF的命名实体识别</h3>
+
+    <p>在MSRA或People's Daily NER数据集上，实现BiLSTM-CRF模型。包括BIO标签编码、CRF损失计算、维特比解码，以及错误分析（如边界识别错误、类型混淆）。</p>
+
+    <h3>任务三：基于Seq2Seq+Attention的机器翻译</h3>
+
+    <p>实现中英翻译系统，包括注意力可视化、BLEU评估，以及对比有/无注意力机制的差异。</p>
+
+    <div class="exercise">
+        <div class="exercise-title">模块六综合练习</div>
+
+        <div class="question">
+            <div class="question-title">一、理论分析（40分）</div>
+            <ol>
+                <li>深入比较LSTM和GRU的门控机制，分析为什么GRU参数量更少但性能往往相当。推导LSTM细胞状态更新中的梯度流动，解释为什么能解决梯度消失问题。</li>
+                <li>Word2Vec的Skip-gram模型使用负采样加速训练。解释为什么负采样有效？采样分布为什么要使用词频的3/4次幂？</li>
+                <li>比较BERT的MLM目标与GPT的自回归目标。分析为什么BERT不适合直接用于文本生成？为什么GPT是单向的？</li>
+                <li>在机器翻译中，为什么需要注意力机制？分析点积注意力（Dot-Product Attention）与加性注意力（Additive Attention）的计算复杂度与适用场景。</li>
+            </ol>
+        </div>
+
+        <div class="question">
+            <div class="question-title">二、编程实践（60分）</div>
+            <p>选择以下任务之一完成：</p>
+            <ol>
+                <li><strong>命名实体识别（NER）</strong>：使用BiLSTM-CRF或BERT在中文NER数据集上训练模型，识别人名、地名、机构名。实现CRF层的维特比解码，分析错误案例。</li>
+                <li><strong>文本情感分析对比实验</strong>：在相同数据集上，分别实现TextCNN、BiLSTM+Attention、BERT三种模型，比较准确率、训练时间和推理速度。</li>
+                <li><strong>Seq2Seq机器翻译</strong>：实现基于注意力机制的Encoder-Decoder模型，进行中英翻译。可视化注意力权重，分析对齐质量，计算BLEU分数。</li>
+            </ol>
+            <p>要求：提交完整代码、训练曲线、评估指标和详细的错误分析报告。</p>
+        </div>
+    </div>
+
+    <div class="highlight-box">
+        <p><strong>本章小结</strong></p>
+        <p>本模块系统阐述了序列建模的理论与技术体系。从RNN的循环结构出发，我们理解了通过时间反向传播的训练机制及其梯度困境；LSTM和GRU通过精妙的门控设计，为神经网络赋予了长期记忆能力；Word2Vec和GloVe将离散的词汇映射到连续的语义空间；而BERT等预训练模型通过大规模无监督学习和Transformer架构，将NLP推向了新高度。
+        </p>
+        <p>自然语言处理的未来趋势包括：更大规模的预训练模型、多模态融合、检索增强生成（RAG）以及低资源语言的迁移学习。掌握这些基础技术，是进入现代NLP领域的必经之路。</p>
+    </div>
+
+    <div style="page-break-before: always; text-align: center; padding-top: 10cm; font-size: 14pt; line-height: 2;">
+        <p><strong>模块六 完</strong></p>
+    </div>
+
+    <button class="download-btn" onclick="downloadDocx()">下载为Word文档</button>
+
+    <script>
+        function downloadDocx() {
+            var blob = new Blob([document.documentElement.outerHTML], {
+                type: 'application/msword'
+            });
+            saveAs(blob, '模块六_循环神经网络与自然语言处理.doc');
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>课程模块导航</title>
+    <style>
+      body {
+        font-family: "PingFang SC", "Microsoft Yahei", sans-serif;
+        margin: 0;
+        background: #f2f4f7;
+        color: #1f2a37;
+      }
+      header {
+        background: linear-gradient(135deg, #2f80ed, #56ccf2);
+        color: white;
+        padding: 32px 24px;
+        text-align: center;
+      }
+      main {
+        max-width: 980px;
+        margin: 24px auto;
+        padding: 0 16px 48px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 12px 25px rgba(31, 42, 55, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+      .card button,
+      .card a {
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: background 0.2s ease;
+      }
+      .card button {
+        background: #1d4ed8;
+        color: white;
+      }
+      .card button:hover {
+        background: #143c9f;
+      }
+      .card a {
+        background: #eff2ff;
+        color: #1d4ed8;
+      }
+      .card a:hover {
+        background: #dbe4ff;
+      }
+      .legend {
+        margin: 24px 0;
+        font-size: 0.9rem;
+        color: #5b6373;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>高级人工智能与深度学习项目化教程</h1>
+      <p>点击任意模块即可在新标签中预览该章节；下载按钮直接保存模块文件。</p>
+    </header>
+    <main>
+      <p class="legend">以下模块链接会在新窗口中打开：「预览」按钮；「下载」按钮直接获取 HTML 文件。</p>
+      <div class="grid">
+        <article class="card">
+          <h2>模块一 · 绪论与搭建</h2>
+          <button onclick="window.open('模块一.html', '_blank')">预览模块一</button>
+          <a href="模块一.html" download>下载模块一</a>
+        </article>
+        <article class="card">
+          <h2>模块二 · 数据采集</h2>
+          <button onclick="window.open('模块二.html', '_blank')">预览模块二</button>
+          <a href="模块二.html" download>下载模块二</a>
+        </article>
+        <article class="card">
+          <h2>模块三 · 数据预处理</h2>
+          <button onclick="window.open('模块三.html', '_blank')">预览模块三</button>
+          <a href="模块三.html" download>下载模块三</a>
+        </article>
+        <article class="card">
+          <h2>模块四 · 实验环境搭建</h2>
+          <button onclick="window.open('模块四.html', '_blank')">预览模块四</button>
+          <a href="模块四.html" download>下载模块四</a>
+        </article>
+        <article class="card">
+          <h2>模块五 · 模型设计</h2>
+          <button onclick="window.open('模块五.html', '_blank')">预览模块五</button>
+          <a href="模块五.html" download>下载模块五</a>
+        </article>
+        <article class="card">
+          <h2>模块六 · 训练技巧</h2>
+          <button onclick="window.open('模块六.html', '_blank')">预览模块六</button>
+          <a href="模块六.html" download>下载模块六</a>
+        </article>
+        <article class="card">
+          <h2>模块七 · 模型压缩</h2>
+          <button onclick="window.open('模块七.html', '_blank')">预览模块七</button>
+          <a href="模块七.html" download>下载模块七</a>
+        </article>
+        <article class="card">
+          <h2>模块八 · 模型部署</h2>
+          <button onclick="window.open('模块八.html', '_blank')">预览模块八</button>
+          <a href="模块八.html" download>下载模块八</a>
+        </article>
+        <article class="card">
+          <h2>模块九 · 在线服务搭建</h2>
+          <button onclick="window.open('模块九.html', '_blank')">预览模块九</button>
+          <a href="模块九.html" download>下载模块九</a>
+        </article>
+        <article class="card">
+          <h2>模块十 · 项目实战</h2>
+          <button onclick="window.open('模块十.html', '_blank')">预览模块十</button>
+          <a href="模块十.html" download>下载模块十</a>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
+

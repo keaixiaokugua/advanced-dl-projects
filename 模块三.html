@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级人工智能与深度学习项目化教程 - 模块三（神经网络初探）</title>
+    <style>
+        @page {
+            size: 21cm 29.7cm;
+            margin: 2.54cm 3.17cm 2.54cm 3.17cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SimSun", "宋体", serif;
+            font-size: 12pt;
+            line-height: 1.8;
+            color: #000;
+            width: 16cm;
+            margin: 0 auto;
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 24pt 0 12pt 0;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12pt;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 18pt 0 6pt 0;
+            border-left: 4px solid #000;
+            padding-left: 12pt;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 12pt 0 6pt 0;
+            page-break-after: avoid;
+        }
+
+        p {
+            text-indent: 2em;
+            margin-bottom: 6pt;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .no-indent {
+            text-indent: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12pt 0;
+            border: 1px solid #000;
+            font-size: 10.5pt;
+        }
+
+        th {
+            background: #e6e6e6;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid #000;
+            padding: 6pt;
+        }
+
+        td {
+            border: 1px solid #000;
+            padding: 6pt;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        pre {
+            font-family: "Courier New", monospace;
+            font-size: 10pt;
+            background: #f2f2f2;
+            border-left: 3px solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            text-indent: 0;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        code {
+            font-family: "Courier New", monospace;
+            background: #f2f2f2;
+            padding: 1pt 3pt;
+            font-size: 10pt;
+        }
+
+        .highlight-box {
+            border: 1px solid #000;
+            padding: 10pt;
+            margin: 12pt 0;
+            background: #f9f9f9;
+            text-indent: 0;
+        }
+
+        .highlight-box p {
+            text-indent: 0;
+            margin-bottom: 4pt;
+        }
+
+        .case-box {
+            border-left: 3pt solid #666;
+            padding: 8pt;
+            margin: 12pt 0;
+            background: #fafafa;
+            text-indent: 0;
+        }
+
+        .case-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        .formula {
+            text-align: center;
+            margin: 12pt 0;
+            font-style: italic;
+            text-indent: 0;
+            font-family: "Times New Roman", serif;
+        }
+
+        ul,
+        ol {
+            margin: 6pt 0 6pt 24pt;
+            padding-left: 24pt;
+        }
+
+        li {
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        dl {
+            margin: 8pt 0;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 6pt;
+            margin-bottom: 2pt;
+            font-family: "SimHei", "黑体";
+        }
+
+        dd {
+            margin-left: 24pt;
+            margin-bottom: 4pt;
+            text-align: justify;
+        }
+
+        .exercise {
+            border: 1px solid #000;
+            padding: 12pt;
+            margin: 18pt 0;
+            background: #f9f9f9;
+            page-break-inside: avoid;
+        }
+
+        .exercise-title {
+            font-weight: bold;
+            font-size: 14pt;
+            margin-bottom: 8pt;
+            text-align: center;
+            font-family: "SimHei", "黑体";
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4pt;
+        }
+
+        .question {
+            margin-bottom: 10pt;
+        }
+
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 4pt;
+        }
+
+        .tip-box {
+            border: 1px solid #0066cc;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #e6f2ff;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .warning-box {
+            border: 1px solid #cc0000;
+            padding: 6pt;
+            margin: 8pt 0;
+            background: #ffe4e1;
+            font-size: 10.5pt;
+            text-indent: 0;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0066cc;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14pt;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            background: #0052a3;
+        }
+    </style>
+    <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+</head>
+
+<body>
+
+    <button class="download-btn" onclick="exportToDocx()">下载为Word文档</button>
+
+    <div id="content-to-export">
+
+    <h1>模块三 神经网络初探</h1>
+
+    <p>从本章开始，我们正式进入深度学习的技术核心。神经网络是深度学习的基石，理解其工作原理、训练机制和优化方法，是掌握现代AI技术的必经之路。与模块二的经典机器学习算法不同，神经网络通过可微分的计算图和端到端的梯度下降，实现了特征的自动学习和复杂模式的建模。
+    </p>
+
+    <p>本模块将从生物启发出发，逐步构建人工神经元的数学模型，深入剖析多层感知机的结构，详细讲解前向传播与反向传播的数学原理，系统对比各类激活函数与优化器，并探讨防止过拟合的正则化技术。通过本模块学习，读者将具备从零实现神经网络的能力，并为后续卷积神经网络和循环神经网络的学习奠定坚实基础。
+    </p>
+
+    <div class="highlight-box">
+        <p><strong>模块学习目标：</strong></p>
+        <ol>
+            <li>理解生物神经元到人工神经元的数学抽象，掌握MP模型与感知机原理</li>
+            <li>掌握多层感知机（MLP）的架构设计，理解万能逼近定理的理论意义</li>
+            <li>深入理解激活函数的作用与选择策略，掌握Sigmoid、ReLU、Swish等核心函数</li>
+            <li>掌握前向传播与计算图原理，熟练运用链式法则进行梯度计算</li>
+            <li>深入理解反向传播算法，能够手动推导简单网络的梯度更新公式</li>
+            <li>掌握各类损失函数的设计哲学与适用场景</li>
+            <li>理解优化器的数学原理，掌握SGD、Momentum、AdaGrad、RMSProp、Adam的差异与选择</li>
+            <li>掌握L1/L2正则化、Dropout、早停、数据增强等防止过拟合的技术</li>
+            <li>完成MNIST手写数字识别项目，实现从数据加载到模型训练的完整流程</li>
+        </ol>
+    </div>
+
+    <h2>3.1 神经网络结构设计</h2>
+
+    <p>神经网络的设计既是一门科学，也是一门艺术。从生物神经系统的启发到现代深度架构的演进，本节将系统介绍神经网络的核心组件与设计原则。</p>
+
+    <h3>3.1.1 生物神经元到人工神经元：从启发到抽象</h3>
+
+    <p>人工神经网络（Artificial Neural Networks, ANN）的灵感来源于生物神经系统，但其数学模型已经远远简化了生物神经元的复杂性。理解这一抽象过程，有助于我们把握神经网络的能力边界与设计理念。</p>
+
+    <h4>生物神经元的复杂性</h4>
+
+    <p>生物神经元是高度复杂的细胞，其主要组成部分包括：</p>
+
+    <ul>
+        <li><strong>树突（Dendrites）</strong>：复杂的分支结构，接收来自其他数千个神经元的信号，通过神经递质（如谷氨酸、GABA）进行化学传递</li>
+        <li><strong>胞体（Soma）</strong>：整合输入信号，进行复杂的生物化学计算</li>
+        <li><strong>轴突（Axon）</strong>：长距离信号传递，通过动作电位（Action Potential）进行电信号传输，速度可达120米/秒</li>
+        <li><strong>突触（Synapse）</strong>：连接强度可通过长时程增强（LTP）和长时程抑制（LTD）调节，这是学习和记忆的生物学基础</li>
+    </ul>
+
+    <p>生物神经元的激活具有<strong>全或无（All-or-None）</strong>特性，且存在复杂的时序动态（Spike Timing Dependent Plasticity,
+        STDP）。然而，这些生物学细节在人工神经网络中被极大简化。</p>
+
+    <h4>MP模型：第一个数学抽象</h4>
+
+    <p>1943年，McCulloch和Pitts提出了第一个数学神经元模型（MP模型），将生物神经元抽象为逻辑门：</p>
+
+    <div class="formula">
+        y = f(∑<sub>i</sub> w<sub>i</sub>x<sub>i</sub> - θ)
+    </div>
+
+    <p>其中f是阶跃函数：f(z) = 1 if z ≥ 0 else 0。</p>
+
+    <p>MP模型证明：通过适当连接，这些简单单元可以实现任何逻辑函数（与、或、非、异或等），从而具备通用计算能力（图灵完备）。然而，MP模型的权重是固定的，无法学习。</p>
+
+    <h4>现代人工神经元：可学习的计算单元</h4>
+
+    <p>现代人工神经元在MP模型基础上进行了关键扩展：</p>
+
+    <ol>
+        <li><strong>实值输入与输出</strong>：x<sub>i</sub> ∈ ℝ，y ∈ ℝ，而非仅限于0/1</li>
+        <li><strong>可学习的权重</strong>：w<sub>i</sub>通过算法从数据中自动学习，而非人工设定</li>
+        <li><strong>偏置项（Bias）</strong>：引入偏置b，使决策边界可以平移，增加模型灵活性</li>
+        <li><strong>可微的激活函数</strong>：使用Sigmoid、ReLU等平滑函数，使梯度下降成为可能</li>
+    </ol>
+
+    <p>数学表达：</p>
+
+    <div class="formula">
+        z = ∑<sub>i=1</sub><sup>n</sup> w<sub>i</sub>x<sub>i</sub> + b =
+        <strong>w</strong><sup>T</sup><strong>x</strong> + b
+    </div>
+
+    <div class="formula">
+        a = f(z)
+    </div>
+
+    <p>其中z称为净输入（Net Input），a是激活值（Activation），f是非线性激活函数。</p>
+
+    <h3>3.1.2 感知机与线性可分性：历史的教训</h3>
+
+    <p>1958年，Rosenblatt提出了<strong>感知机（Perceptron）</strong>，这是第一个具有学习能力的神经网络模型。</p>
+
+    <h4>感知机学习规则</h4>
+
+    <p>对于二分类问题（y ∈ {+1, -1}），预测：</p>
+
+    <div class="formula">
+        ŷ = sign(<strong>w</strong><sup>T</sup><strong>x</strong> + b)
+    </div>
+
+    <p>更新规则（误差驱动）：</p>
+
+    <div class="formula">
+        w<sub>i</sub> ← w<sub>i</sub> + η(y - ŷ)x<sub>i</sub>
+    </div>
+
+    <div class="formula">
+        b ← b + η(y - ŷ)
+    </div>
+
+    <p>当预测正确时（y = ŷ），权重不更新；当错误时，权重向正确方向调整。</p>
+
+    <p>Rosenblatt证明了<strong>感知机收敛定理</strong>：如果数据是线性可分的，感知机算法保证在有限步内收敛。但是，</p>
+
+    <h4>线性不可分与第一次AI寒冬</h4>
+
+    <p>感知机无法解决<strong>XOR问题</strong>（异或问题）：</p>
+
+    <ul>
+        <li>输入(0,0) → 输出0</li>
+        <li>输入(0,1) → 输出1</li>
+        <li>输入(1,0) → 输出1</li>
+        <li>输入(1,1) → 输出0</li>
+    </ul>
+
+    <p>在二维平面上，这四个点构成正方形的四个角，(0,0)和(1,1)为一类，(0,1)和(1,0)为另一类。<strong>不存在一条直线能够将这两类分开</strong>。</p>
+
+    <p>1969年，Minsky和Papert在《感知机》一书中严格证明了单层感知机的局限性，导致神经网络研究陷入长达近二十年的低谷（第一次AI寒冬）。然而，他们同时也指出：<strong>多层感知机（添加隐藏层）可以解决XOR问题</strong>，只是当时缺乏有效的训练算法。
+    </p>
+
+    <h3>3.1.3 多层感知机（MLP）：深度学习的基石</h3>
+
+    <p>为了克服感知机的局限，研究者提出了<strong>多层感知机（Multilayer Perceptron, MLP）</strong>，也称为前馈神经网络（Feedforward Neural Network）。</p>
+
+    <h4>MLP的架构</h4>
+
+    <p>MLP由三层组成：</p>
+
+    <ul>
+        <li><strong>输入层（Input Layer）</strong>：接收输入特征，不进行计算，仅传递数据。神经元数量等于特征维度。</li>
+        <li><strong>隐藏层（Hidden Layer）</strong>：一个或多个，每个隐藏层包含多个神经元。隐藏层对输入进行非线性变换，提取层次化特征。</li>
+        <li><strong>输出层（Output Layer）</strong>：产生最终预测。二分类通常1个神经元（Sigmoid输出概率），多分类K个神经元（Softmax输出概率分布），回归1个神经元（线性输出）。
+        </li>
+    </ul>
+
+    <p>关键特征：<strong>全连接（Fully Connected）</strong>。每一层的每个神经元与前一层的所有神经元相连（也称为稠密层，Dense Layer）。</p>
+
+    <h4>万能逼近定理（Universal Approximation Theorem）</h4>
+
+    <p>1989年，Cybenko和Hornik等人证明了著名的万能逼近定理：</p>
+
+    <div class="case-box">
+        <div class="case-title">万能逼近定理</div>
+        <p>一个具有至少一个隐藏层的前馈神经网络，如果包含足够数量的神经元，并使用非线性激活函数（如Sigmoid或ReLU），那么它可以以任意精度逼近任何连续函数。</p>
+        <p>形式化：对于任意连续函数f: [0,1]<sup>d</sup> → ℝ和任意ε > 0，存在一个具有隐藏层的MLP F，使得对于所有x ∈ [0,1]<sup>d</sup>，有|F(x) - f(x)| <
+                ε。</p>
+    </div>
+
+    <p>这一定理的理论意义深远：它证明了神经网络的表达能力是通用的，原则上可以表示任何复杂映射。然而，定理也有重要的局限性：</p>
+
+    <ol>
+        <li><strong>存在性而非构造性</strong>：定理只保证这样的网络存在，没有告诉我们如何找到这些权重</li>
+        <li><strong>规模未知</strong>：没有说明需要多少神经元，可能需要指数级数量</li>
+        <li><strong>泛化不保</strong>：没有保证网络能够泛化到训练数据之外</li>
+    </ol>
+
+    <p>在实践中，深层网络（多个隐藏层）通常比浅层宽网络（单层但神经元很多）更有效率，能够以更少的参数学习复杂的层次化表示。这解释了为什么深度学习（Deep Learning，即深层神经网络）在近年来取得巨大成功。</p>
+
+    <h3>3.1.4 激活函数：非线性能力的源泉</h3>
+
+    <p>激活函数是神经网络的核心组件，为网络引入非线性能力。没有激活函数（或使用线性激活f(x)=x），无论网络多深，都等价于单层线性变换，无法解决非线性问题。</p>
+
+    <h4>Sigmoid与Tanh：早期的选择</h4>
+
+    <p><strong>Sigmoid函数</strong>：</p>
+
+    <div class="formula">
+        σ(x) = 1 / (1 + e<sup>-x</sup>)
+    </div>
+
+    <p>特性：</p>
+    <ul>
+        <li>输出范围(0,1)，可解释为概率</li>
+        <li>平滑可导，导数σ'(x) = σ(x)(1-σ(x))</li>
+        <li><strong>缺点1：梯度消失</strong>。当|x|很大时，σ(x)接近0或1，导数接近0。在深层网络中，梯度连乘导致前面的层几乎无法更新</li>
+        <li><strong>缺点2：输出非零中心化</strong>。输出总是正的，导致梯度更新总是同向（Zig Zag现象），收敛速度慢</li>
+        <li><strong>缺点3：计算涉及指数</strong>，相对较慢</li>
+    </ul>
+
+    <p><strong>双曲正切（Tanh）</strong>：</p>
+
+    <div class="formula">
+        tanh(x) = (e<sup>x</sup> - e<sup>-x</sup>) / (e<sup>x</sup> + e<sup>-x</sup>)
+    </div>
+
+    <p>特性：</p>
+    <ul>
+        <li>输出范围(-1,1)，以0为中心，收敛速度比Sigmoid快</li>
+        <li>仍然存在梯度消失问题</li>
+        <li>在RNN（循环神经网络）中仍常用，但在CNN和MLP中已被ReLU取代</li>
+    </ul>
+
+    <h4>ReLU及其变体：现代深度学习的主流</h4>
+
+    <p><strong>ReLU（Rectified Linear Unit，整流线性单元）</strong>：</p>
+
+    <div class="formula">
+        f(x) = max(0, x)
+    </div>
+
+    <p>特性：</p>
+    <ul>
+        <li>计算简单（阈值操作），速度快</li>
+        <li>在正区间导数为1，有效缓解梯度消失问题</li>
+        <li>生物学合理性（神经元稀疏激活）</li>
+        <li><strong>缺点：死亡ReLU问题（Dying
+                ReLU）</strong>。如果学习率太高或初始化不好，某些神经元可能永远输出0（永远不激活），梯度永远为0，无法更新。研究表明，在训练中可能有高达40%的神经元会死亡</li>
+    </ul>
+
+    <p><strong>Leaky ReLU与Parametric ReLU（PReLU）</strong>：</p>
+
+    <div class="formula">
+        f(x) = max(αx, x)
+    </div>
+
+    <p>其中α是很小的常数（如0.01），为负输入提供小的梯度，缓解死亡问题。PReLU将α作为可学习参数。</p>
+
+    <p><strong>Exponential Linear Unit（ELU）</strong>：</p>
+
+    <div class="formula">
+        f(x) = x if x ≥ 0 else α(e<sup>x</sup> - 1)
+    </div>
+
+    <p>平滑负值部分，零均值化（接近0），训练时比ReLU更稳定，但计算稍慢。</p>
+
+    <h4>Swish与GELU：大模型的选择</h4>
+
+    <p><strong>Swish（Self-Gated）</strong>：</p>
+
+    <div class="formula">
+        f(x) = x · σ(x)
+    </div>
+
+    <p>Google Brain搜索发现的激活函数，在深层网络中表现优于ReLU。是Sigmoid和线性函数的乘积，具有非单调性（在x<0时先降后升）。< /p>
+
+            <p><strong>GELU（Gaussian Error Linear Unit）</strong>：</p>
+
+            <div class="formula">
+                GELU(x) = x · Φ(x) = x · (1/2)[1 + erf(x/√2)]
+            </div>
+
+            <p>其中Φ(x)是标准正态分布的累积分布函数。GELU在BERT、GPT、Transformer等现代大模型中广泛使用，表现优于ReLU和Swish。</p>
+
+            <h4>激活函数选择指南</h4>
+
+            <table>
+                <tr>
+                    <th>场景</th>
+                    <th>推荐激活函数</th>
+                    <th>理由</th>
+                </tr>
+                <tr>
+                    <td>隐藏层（通用）</td>
+                    <td>ReLU / Leaky ReLU</td>
+                    <td>计算快，缓解梯度消失</td>
+                </tr>
+                <tr>
+                    <td>深层网络（>50层）</td>
+                    <td>Swish / GELU / ELU</td>
+                    <td>更平滑，训练更稳定</td>
+                </tr>
+                <tr>
+                    <td>二分类输出</td>
+                    <td>Sigmoid</td>
+                    <td>输出概率(0,1)</td>
+                </tr>
+                <tr>
+                    <td>多分类输出</td>
+                    <td>Softmax</td>
+                    <td>输出概率分布（和为1）</td>
+                </tr>
+                <tr>
+                    <td>回归输出</td>
+                    <td>Linear（无激活）</td>
+                    <td>输出任意实值</td>
+                </tr>
+                <tr>
+                    <td>RNN/LSTM</td>
+                    <td>Tanh / Sigmoid</td>
+                    <td>控制信息流（门控机制）</td>
+                </tr>
+            </table>
+
+            <h3>3.1.5 超参数设计原则：层数、节点数与初始化策略</h3>
+
+            <h4>网络深度与宽度的权衡</h4>
+
+            <p>设计神经网络架构时面临的第一个问题是：需要多少层？每层多少神经元？</p>
+
+            <p><strong>深度（Depth）</strong>：隐藏层数量。</p>
+            <ul>
+                <li>浅层网络（1-2层）：适合简单问题，易训练，但表达能力有限</li>
+                <li>中等深度（3-10层）：适合大多数实际问题</li>
+                <li>深层网络（>10层）：适合复杂模式识别（图像、语音），但训练困难（需要残差连接、批量归一化等技术）</li>
+            </ul>
+
+            <p>经验法则：</p>
+            <ul>
+                <li>从1-2个隐藏层开始，逐步增加深度直到验证集性能不再提升</li>
+                <li>对于结构化数据（表格数据），通常1-3层足够</li>
+                <li>对于图像数据，需要深层卷积网络（ResNet-152等）</li>
+            </ul>
+
+            <p><strong>宽度（Width）</strong>：每层神经元数量。</p>
+            <ul>
+                <li>输入层宽度 = 特征维度</li>
+                <li>输出层宽度 = 类别数（分类）或1（回归）</li>
+                <li>隐藏层宽度：通常介于输入和输出宽度之间，或更大（如1024、2048）</li>
+            </ul>
+
+            <p>经验法则：</p>
+            <ul>
+                <li>第一层可以较宽（如输入维度的2-3倍），后续层逐渐变窄（金字塔结构）</li>
+                <li>或过参数化（Over-parameterization）：使用比理论需要更多的神经元，配合强正则化（Dropout），通常效果较好</li>
+            </ul>
+
+            <h4>权重初始化：打破对称性</h4>
+
+            <p>如果所有权重初始化为0（或相同值），那么所有神经元计算相同输出，获得相同梯度，永远保持相同，网络退化（Symmetry Breaking问题）。因此需要<strong>随机初始化</strong>。</p>
+
+            <p><strong>Xavier/Glorot初始化</strong>（适用于Sigmoid/Tanh）：</p>
+
+            <div class="formula">
+                W ~ U[-√(6/(n<sub>in</sub> + n<sub>out</sub>)), √(6/(n<sub>in</sub> + n<sub>out</sub>))]
+            </div>
+
+            <p>或正态分布N(0, 2/(n<sub>in</sub> + n<sub>out</sub>))。保持前向传播和反向传播的方差一致，防止信号爆炸或消失。</p>
+
+            <p><strong>He初始化</strong>（适用于ReLU）：</p>
+
+            <div class="formula">
+                W ~ N(0, 2/n<sub>in</sub>)
+            </div>
+
+            <p>考虑到ReLU丢弃一半负值，需要更大的初始方差。这是训练深度ReLU网络的标准选择。</p>
+
+            <h4>偏置初始化</h4>
+
+            <p>偏置通常初始化为0（或小的正值，如0.01，用于ReLU以避免初始死亡）。</p>
+
+            <div class="exercise">
+                <div class="exercise-title">练习一：神经网络结构设计</div>
+
+                <div class="question">
+                    <div class="question-title">一、理论分析（40分）</div>
+                    <ol>
+                        <li>解释为什么单层感知机无法解决XOR问题？绘制几何图形说明。</li>
+                        <li>万能逼近定理说明了什么？它有哪些局限性？浅层宽网络与深层窄网络各有什么优缺点？</li>
+                        <li>比较ReLU和Sigmoid激活函数。为什么ReLU能缓解梯度消失问题？什么情况下ReLU会"死亡"？</li>
+                    </ol>
+                </div>
+
+                <div class="question">
+                    <div class="question-title">二、编程实践（60分）</div>
+                    <p>使用NumPy实现一个多层感知机的初始化：</p>
+                    <ol>
+                        <li>编写函数实现Xavier初始化和He初始化。</li>
+                        <li>对于一个输入维度784（MNIST）、隐藏层[256, 128]、输出维度10的网络，分别使用两种初始化生成权重矩阵。</li>
+                        <li>计算各层权重的均值和方差，验证是否符合理论预期。</li>
+                        <li>可视化权重分布（直方图），比较两种初始化的差异。</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h2>3.2 前向传播与计算图</h2>
+
+            <p>前向传播（Forward Propagation）是神经网络进行预测的过程，也是反向传播计算梯度的基础。理解计算图（Computational Graph）有助于掌握自动微分（Autograd）机制。</p>
+
+            <h3>3.2.1 计算图原理与张量操作</h3>
+
+            <p><strong>计算图</strong>是将数学计算表示为有向图的数据结构，节点表示变量（张量），边表示操作（运算）。</p>
+
+            <p>例如，表达式 z = (x + y) × w 的计算图：</p>
+            <ul>
+                <li>输入节点：x, y, w</li>
+                <li>操作节点：+(加法), ×(乘法)</li>
+                <li>输出节点：z</li>
+            </ul>
+
+            <p>在深度学习中，计算图分为：</p>
+            <ul>
+                <li><strong>静态图（Static Graph）</strong>：先定义图结构，后执行计算。TensorFlow 1.x使用。优点是优化机会多（图优化、并行化），缺点是调试困难。</li>
+                <li><strong>动态图（Dynamic Graph）</strong>：边执行边构建。PyTorch使用。优点是灵活、易调试、Pythonic，缺点是优化机会较少（JIT编译可部分解决）。</li>
+            </ul>
+
+            <h3>3.2.2 前向传播的数学实现</h3>
+
+            <p>对于一个L层MLP，前向传播过程如下：</p>
+
+            <p>对于第l层（l = 1, ..., L）：</p>
+
+            <div class="formula">
+                <strong>z</strong><sup>[l]</sup> = <strong>W</strong><sup>[l]</sup> <strong>a</strong><sup>[l-1]</sup> +
+                <strong>b</strong><sup>[l]</sup>
+            </div>
+
+            <div class="formula">
+                <strong>a</strong><sup>[l]</sup> = f<sup>[l]</sup>(<strong>z</strong><sup>[l]</sup>)
+            </div>
+
+            <p>其中：</p>
+            <ul>
+                <li><strong>a</strong><sup>[0]</sup> = <strong>x</strong>（输入）</li>
+                <li><strong>W</strong><sup>[l]</sup> 是第l层的权重矩阵，形状(n<sup>[l]</sup>, n<sup>[l-1]</sup>)</li>
+                <li><strong>b</strong><sup>[l]</sup> 是偏置向量，形状(n<sup>[l]</sup>, 1)</li>
+                <li>f<sup>[l]</sup> 是第l层的激活函数</li>
+                <li><strong>a</strong><sup>[L]</sup> = ŷ（最终预测输出）</li>
+            </ul>
+
+            <p>向量化（Vectorization）：对于m个样本的批量处理，将输入堆叠为矩阵<strong>X</strong>（形状n<sup>[0]</sup> ×
+                m），使用矩阵运算一次性计算所有样本，充分利用GPU并行计算能力。</p>
+
+            <h3>3.2.3 自动微分（Autograd）机制解析</h3>
+
+            <p>现代深度学习框架（PyTorch、TensorFlow）使用自动微分自动计算梯度，无需手动推导。</p>
+
+            <p><strong>Autograd原理</strong>：</p>
+            <ol>
+                <li>在前向传播时，框架记录每个操作的计算图。</li>
+                <li>当调用.backward()时，从输出节点开始，根据链式法则（Chain Rule）反向遍历计算图，计算每个中间变量对输出的梯度。</li>
+                <li>使用<strong>反向模式自动微分（Reverse Mode Autodiff）</strong>，对于标量输出（如损失），计算复杂度与正传播相同，远优于数值微分。</li>
+            </ol>
+
+            <p>PyTorch示例：</p>
+
+            <pre>
+import torch
+
+# 创建张量，requires_grad=True表示需要计算梯度
+x = torch.tensor([2.0], requires_grad=True)
+w = torch.tensor([3.0], requires_grad=True)
+b = torch.tensor([1.0], requires_grad=True)
+
+# 前向传播
+y = w * x + b  # y = 3*2 + 1 = 7
+
+# 反向传播
+y.backward()
+
+# 查看梯度
+print(x.grad)  # dy/dx = w = 3.0
+print(w.grad)  # dy/dw = x = 2.0
+print(b.grad)  # dy/db = 1.0
+</pre>
+
+            <h2>3.3 损失函数与反向传播</h2>
+
+            <p>损失函数（Loss Function）衡量模型预测与真实标签的差异，是优化的目标。反向传播（Backpropagation）算法高效计算损失函数对各参数的梯度，是神经网络训练的核心。</p>
+
+            <h3>3.3.1 损失函数的设计哲学</h3>
+
+            <h4>回归问题损失</h4>
+
+            <p><strong>L1损失（Mean Absolute Error, MAE）</strong>：</p>
+
+            <div class="formula">
+                L = (1/n) Σ|y<sub>i</sub> - ŷ<sub>i</sub>|
+            </div>
+
+            <p>对异常值不敏感，但在0点不可导。</p>
+
+            <p><strong>L2损失（Mean Squared Error, MSE）</strong>：</p>
+
+            <div class="formula">
+                L = (1/n) Σ(y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>
+            </div>
+
+            <p>对大误差惩罚重，可导，最常用。对应高斯噪声假设下的最大似然估计。</p>
+
+            <p><strong>Huber损失</strong>：</p>
+
+            <div class="formula">
+                L<sub>δ</sub>(y, ŷ) = {(1/2)(y-ŷ)<sup>2</sup> if |y-ŷ| ≤ δ else δ|y-ŷ| - (1/2)δ<sup>2</sup>}
+            </div>
+
+            <p>结合L1和L2优点：小误差时二次（稳定），大误差时线性（抗异常值）。</p>
+
+            <h4>分类问题损失</h4>
+
+            <p><strong>二元交叉熵（Binary Cross-Entropy, BCE）</strong>：</p>
+
+            <div class="formula">
+                L = -(1/n) Σ [y<sub>i</sub> log(ŷ<sub>i</sub>) + (1-y<sub>i</sub>) log(1-ŷ<sub>i</sub>)]
+            </div>
+
+            <p>其中ŷ是Sigmoid输出的概率，y ∈ {0,1}。对应伯努利分布的负对数似然。</p>
+
+            <p><strong>多元交叉熵（Categorical Cross-Entropy）</strong>：</p>
+
+            <div class="formula">
+                L = -(1/n) Σ Σ<sub>j</sub> y<sub>i,j</sub> log(ŷ<sub>i,j</sub>)
+            </div>
+
+            <p>其中ŷ是Softmax输出的概率分布，y是one-hot编码的真实标签。对应多项分布的负对数似然。</p>
+
+            <p><strong>为什么使用交叉熵而非MSE分类？</strong></p>
+            <ul>
+                <li>MSE用于分类时，当预测严重错误（如真实为1，预测接近0），梯度很小（Sigmoid导数在饱和区接近0），学习缓慢</li>
+                <li>交叉熵的梯度与误差(y-ŷ)成正比，即使预测错误很大也有较大梯度，学习更快</li>
+            </ul>
+
+            <h3>3.3.2 反向传播的链式法则推导</h3>
+
+            <p>反向传播本质上是链式法则（Chain Rule）的系统性应用。考虑简单网络：输入x → 线性层z = wx + b → 激活a = σ(z) → 损失L。</p>
+
+            <p>计算∂L/∂w：</p>
+
+            <div class="formula">
+                ∂L/∂w = (∂L/∂a) × (∂a/∂z) × (∂z/∂w)
+            </div>
+
+            <p>其中：</p>
+            <ul>
+                <li>∂z/∂w = x（线性）</li>
+                <li>∂a/∂z = σ'(z) = σ(z)(1-σ(z))（Sigmoid导数）</li>
+                <li>∂L/∂a = 取决于损失函数，如MSE时为2(a-y)</li>
+            </ul>
+
+            <p>对于多层网络，梯度从输出层逐层向后传递。</p>
+
+            <h4>矩阵形式推导</h4>
+
+            <p>对于第l层：</p>
+            <ul>
+                <li>输入误差：<strong>δ</strong><sup>[l]</sup> = ∂L/∂<strong>z</strong><sup>[l]</sup> (形状 n<sup>[l]</sup> ×
+                    m)</li>
+                <li>权重梯度：∂L/∂<strong>W</strong><sup>[l]</sup> = (1/m) <strong>δ</strong><sup>[l]</sup>
+                    (<strong>a</strong><sup>[l-1]</sup>)<sup>T</sup> (形状 n<sup>[l]</sup> × n<sup>[l-1]</sup>)</li>
+                <li>偏置梯度：∂L/∂<strong>b</strong><sup>[l]</sup> = (1/m) Σ<sub>i</sub>
+                    <strong>δ</strong><sup>[l]</sup><sub>,i</sub> (对batch求平均)</li>
+                <li>误差反向传播：<strong>δ</strong><sup>[l-1]</sup> = (<strong>W</strong><sup>[l]</sup>)<sup>T</sup>
+                    <strong>δ</strong><sup>[l]</sup> ⊙ f'<sup>[l-1]</sup>(<strong>z</strong><sup>[l-1]</sup>)</li>
+            </ul>
+
+            <p>其中⊙表示逐元素乘法（Hadamard积）。</p>
+
+            <h3>3.3.3 梯度消失/爆炸问题根源</h3>
+
+            <p>在深层网络中，梯度从输出层向输入层传播时，会经历多次连乘。</p>
+
+            <p>对于第l层：</p>
+
+            <div class="formula">
+                ∂L/∂<strong>W</strong><sup>[l]</sup> ∝ Π<sub>k=l</sub><sup>L</sup>
+                (<strong>W</strong><sup>[k]</sup>)<sup>T</sup> f'(<strong>z</strong><sup>[k]</sup>)
+            </div>
+
+            <p>如果权重W的特征值<1，且激活函数导数<1（如Sigmoid最大0.25），多次连乘导致梯度指数级衰减（梯度消失）。< /p>
+
+                    <p>如果权重W的特征值>1，梯度指数级增长（梯度爆炸）。</p>
+
+                    <p><strong>解决方案</strong>：</p>
+                    <ul>
+                        <li>使用ReLU激活（导数为0或1，不缩小梯度）</li>
+                        <li>残差连接（Residual Connections，跳跃连接）</li>
+                        <li>批量归一化（Batch Normalization）</li>
+                        <li>梯度裁剪（Gradient Clipping，针对RNN）</li>
+                        <li>更优的初始化（He/Xavier）</li>
+                    </ul>
+
+                    <h2>3.4 优化器与训练技术</h2>
+
+                    <p>优化器决定如何根据梯度更新权重，对训练速度和最终性能至关重要。</p>
+
+                    <h3>3.4.1 梯度下降系列算法</h3>
+
+                    <h4>批量梯度下降（BGD）</h4>
+
+                    <p>使用全部训练数据计算梯度，更新一次。稳定但慢，不适合大数据。</p>
+
+                    <h4>随机梯度下降（SGD）</h4>
+
+                    <p>每个样本更新一次。快，但噪声大，波动剧烈。</p>
+
+                    <h4>小批量梯度下降（Mini-batch GD）</h4>
+
+                    <p>折中方案：使用小批量（如32、64、128个样本）计算梯度。平衡了计算效率和梯度稳定性，是现代标准。</p>
+
+                    <h3>3.4.2 动量法与加速收敛</h3>
+
+                    <p><strong>Momentum（动量）</strong>：累积历史梯度方向，加速收敛，抑制震荡。</p>
+
+                    <div class="formula">
+                        <strong>v</strong><sub>t</sub> = γ<strong>v</strong><sub>t-1</sub> + η∇L(θ<sub>t</sub>)
+                    </div>
+
+                    <div class="formula">
+                        θ<sub>t+1</sub> = θ<sub>t</sub> - <strong>v</strong><sub>t</sub>
+                    </div>
+
+                    <p>其中γ是动量系数（通常0.9），v是速度（累积梯度）。</p>
+
+                    <p>物理类比：小球滚下山坡，动量使其越过小坑洼（局部最优），在平坦区域加速。</p>
+
+                    <p><strong>Nesterov加速梯度（NAG）</strong>：</p>
+
+                    <p>先按动量方向"展望"一步，再计算梯度并修正。</p>
+
+                    <div class="formula">
+                        <strong>v</strong><sub>t</sub> = γ<strong>v</strong><sub>t-1</sub> + η∇L(θ<sub>t</sub> -
+                        γ<strong>v</strong><sub>t-1</sub>)
+                    </div>
+
+                    <p>更稳定，收敛更快。</p>
+
+                    <h3>3.4.3 自适应学习率优化器</h3>
+
+                    <p>不同参数可能需要不同学习率（如稀疏特征需要大更新，频繁特征需要小更新）。</p>
+
+                    <h4>AdaGrad</h4>
+
+                    <p>累积历史梯度平方，对频繁出现的特征用小学习率，稀疏特征用大学习率。</p>
+
+                    <div class="formula">
+                        G<sub>t</sub> = G<sub>t-1</sub> + (∇L)<sup>2</sup>
+                    </div>
+
+                    <div class="formula">
+                        θ<sub>t+1</sub> = θ<sub>t</sub> - (η/√(G<sub>t</sub> + ε)) ∇L
+                    </div>
+
+                    <p>缺点：学习率单调递减，可能过早停止。</p>
+
+                    <h4>RMSProp</h4>
+
+                    <p>使用移动平均（指数衰减）而非累积，学习率不再单调递减。</p>
+
+                    <div class="formula">
+                        E[g<sup>2</sup>]<sub>t</sub> = βE[g<sup>2</sup>]<sub>t-1</sub> + (1-β)(∇L)<sup>2</sup>
+                    </div>
+
+                    <h4>Adam（Adaptive Moment Estimation）</h4>
+
+                    <p>结合动量和自适应学习率，目前最常用。</p>
+
+                    <div class="formula">
+                        m<sub>t</sub> = β<sub>1</sub>m<sub>t-1</sub> + (1-β<sub>1</sub>)∇L （一阶矩估计，动量）
+                    </div>
+
+                    <div class="formula">
+                        v<sub>t</sub> = β<sub>2</sub>v<sub>t-1</sub> + (1-β<sub>2</sub>)(∇L)<sup>2</sup> （二阶矩估计，自适应）
+                    </div>
+
+                    <p>偏差修正（初始化为0，前几步偏小）：</p>
+
+                    <div class="formula">
+                        m̂<sub>t</sub> = m<sub>t</sub> / (1-β<sub>1</sub><sup>t</sup>)
+                    </div>
+
+                    <div class="formula">
+                        v̂<sub>t</sub> = v<sub>t</sub> / (1-β<sub>2</sub><sup>t</sup>)
+                    </div>
+
+                    <p>更新：</p>
+
+                    <div class="formula">
+                        θ<sub>t+1</sub> = θ<sub>t</sub> - η·m̂<sub>t</sub> / (√v̂<sub>t</sub> + ε)
+                    </div>
+
+                    <p>默认超参数：β<sub>1</sub>=0.9, β<sub>2</sub>=0.999, ε=10<sup>-8</sup>。</p>
+
+                    <h4>优化器选择指南</h4>
+
+                    <table>
+                        <tr>
+                            <th>场景</th>
+                            <th>推荐</th>
+                            <th>学习率</th>
+                        </tr>
+                        <tr>
+                            <td>通用首选</td>
+                            <td>Adam</td>
+                            <td>3e-4 (Karpathy定律)</td>
+                        </tr>
+                        <tr>
+                            <td>计算机视觉</td>
+                            <td>SGD+Momentum</td>
+                            <td>1e-2 to 1e-1</td>
+                        </tr>
+                        <tr>
+                            <td>NLP/Transformer</td>
+                            <td>AdamW (带权重衰减的Adam)</td>
+                            <td>1e-4 to 5e-5</td>
+                        </tr>
+                        <tr>
+                            <td>RNN/LSTM</td>
+                            <td>RMSProp或Adam</td>
+                            <td>1e-3</td>
+                        </tr>
+                    </table>
+
+                    <h2>3.5 模型评估与调优实战</h2>
+
+                    <h3>3.5.1 评估指标陷阱</h3>
+
+                    <p>准确率（Accuracy）在不平衡数据（如99%负样本）时具有误导性。应综合使用精确率（Precision）、召回率（Recall）、F1分数、AUC-ROC、混淆矩阵。</p>
+
+                    <h3>3.5.2 过拟合/欠拟合的诊断</h3>
+
+                    <ul>
+                        <li><strong>欠拟合</strong>：训练误差高，验证误差高。对策：增加模型复杂度（更多层/神经元），减少正则化，训练更久。</li>
+                        <li><strong>过拟合</strong>：训练误差低，验证误差高。对策：增加数据，使用正则化（L1/L2、Dropout），早停，简化模型。</li>
+                    </ul>
+
+                    <h3>3.5.3 正则化技术全景</h3>
+
+                    <h4>L1/L2正则化</h4>
+
+                    <p>在损失函数中添加权重惩罚：</p>
+
+                    <div class="formula">
+                        L = L<sub>data</sub> + λ||w||<sup>2</sup> (L2)
+                    </div>
+
+                    <div class="formula">
+                        L = L<sub>data</sub> + λ|w| (L1)
+                    </div>
+
+                    <p>L1产生稀疏解（特征选择），L2使权重平滑小。</p>
+
+                    <h4>Dropout</h4>
+
+                    <p>训练时以概率p（如0.5）随机丢弃隐藏单元，防止共适应。相当于训练指数级数量的共享权重子网络（集成学习）。</p>
+
+                    <p>测试时使用所有神经元，但权重乘以p（或训练时除以p，inverted dropout）。</p>
+
+                    <h4>早停（Early Stopping）</h4>
+
+                    <p>监控验证集损失，当连续多轮（patience）不下降时停止训练，保存最佳模型。简单有效，省计算资源。</p>
+
+                    <h4>数据增强（Data Augmentation）</h4>
+
+                    <p>通过对训练数据进行变换（图像：翻转、旋转、裁剪、颜色抖动；文本：回译、同义词替换、随机删除）扩充数据集，提高泛化能力。</p>
+
+                    <h2>3.6 硬件加速与工程化基础</h2>
+
+                    <p>深度学习训练通常需要强大的计算能力。CPU适合串行任务，GPU适合大规模并行矩阵运算（CUDA核心），TPU（Google）专为矩阵运算优化。</p>
+
+                    <p>混合精度训练（FP16）加速计算并减少显存占用。分布式训练（Data Parallelism）使用多GPU同步训练。</p>
+
+                    <h2>项目实践3：手写数字识别（MNIST）</h2>
+
+                    <h3>项目目标</h3>
+                    <ol>
+                        <li>使用PyTorch或TensorFlow实现MLP，完成MNIST手写数字（0-9）分类</li>
+                        <li>达到>98%测试准确率</li>
+                        <li>可视化训练过程（损失曲线、权重可视化）</li>
+                        <li>分析错误案例</li>
+                    </ol>
+
+                    <h3>实现步骤</h3>
+
+                    <pre>
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torchvision import datasets, transforms
+
+# 1. 数据加载与预处理
+transform = transforms.Compose([
+    transforms.ToTensor(),  # 转张量并归一化到[0,1]
+    transforms.Normalize((0.1307,), (0.3081,))  # MNIST统计值标准化
+])
+
+train_dataset = datasets.MNIST('./data', train=True, download=True, transform=transform)
+test_dataset = datasets.MNIST('./data', train=False, transform=transform)
+train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=64, shuffle=True)
+test_loader = torch.utils.data.DataLoader(test_dataset, batch_size=1000)
+
+# 2. 定义MLP模型
+class MLP(nn.Module):
+    def __init__(self):
+        super(MLP, self).__init__()
+        self.fc1 = nn.Linear(784, 256)  # 28x28=784
+        self.fc2 = nn.Linear(256, 128)
+        self.fc3 = nn.Linear(128, 10)
+        self.dropout = nn.Dropout(0.2)
+        self.relu = nn.ReLU()
+        
+    def forward(self, x):
+        x = x.view(-1, 784)  # 展平
+        x = self.relu(self.fc1(x))
+        x = self.dropout(x)
+        x = self.relu(self.fc2(x))
+        x = self.dropout(x)
+        x = self.fc3(x)  # 输出层无激活，CrossEntropyLoss内含Softmax
+        return x
+
+model = MLP()
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+# 3. 训练循环
+for epoch in range(10):
+    model.train()
+    for batch_idx, (data, target) in enumerate(train_loader):
+        optimizer.zero_grad()
+        output = model(data)
+        loss = criterion(output, target)
+        loss.backward()
+        optimizer.step()
+        
+    # 验证
+    model.eval()
+    correct = 0
+    with torch.no_grad():
+        for data, target in test_loader:
+            output = model(data)
+            pred = output.argmax(dim=1)
+            correct += pred.eq(target).sum().item()
+    
+    accuracy = 100. * correct / len(test_loader.dataset)
+    print(f'Epoch {epoch}, Accuracy: {accuracy:.2f}%')
+
+# 4. 保存模型
+torch.save(model.state_dict(), 'mnist_mlp.pth')
+</pre>
+
+                    <div
+                        style="page-break-before: always; text-align: center; padding-top: 10cm; font-size: 14pt; line-height: 2;">
+                        <p><strong>模块三 完</strong></p>
+                    </div>
+
+    </div>
+
+    <script>
+        function exportToDocx() {
+            const content = document.getElementById("content-to-export").innerHTML;
+            const html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        body { font-family: "SimSun","宋体",serif; font-size: 12pt; line-height: 1.8; }
+                    </style>
+                </head>
+                <body>${content}</body>
+                </html>`;
+            const converted = htmlDocx.asBlob(html);
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(converted);
+            link.download = "模块三 神经网络初探.docx";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }
+    </script>
+
+</body>
+
+</html>
